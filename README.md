@@ -6,7 +6,7 @@
 
 [![Open Chapter 01 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/01-measuring-properties.ipynb) [![Validation](https://github.com/Dilawars9/molecular-properties/actions/workflows/validation.yml/badge.svg)](https://github.com/Dilawars9/molecular-properties/actions/workflows/validation.yml)
 
-**30 complete chapters** · [01–06 Foundations](chapters/01-foundations) · [07–12 Electrostatics and induction](chapters/02-electrostatics) · [13–18 Response and derivatives](chapters/03-response-and-derivatives) · [19–24 Vibrations and spectra](chapters/04-vibrations-and-spectra) · [25–30 Magnetic response](chapters/05-magnetic-response)
+**36 complete chapters** · [01–06 Foundations](chapters/01-foundations) · [07–12 Electrostatics and induction](chapters/02-electrostatics) · [13–18 Response and derivatives](chapters/03-response-and-derivatives) · [19–24 Vibrations and spectra](chapters/04-vibrations-and-spectra) · [25–30 Magnetic response](chapters/05-magnetic-response) · [31–36 Optical and nonlinear properties](chapters/06-optical-and-nonlinear-properties)
 
 ## What do molecular properties tell us?
 
@@ -82,6 +82,23 @@ A field can drive an orbital current, change the field at a nucleus or separate 
 
 **What is calculated and what is supplied?** Chapters 25–29 implement the response matrices, contractions and post-processing with PySCF integrals. An [optional reference script](tools/magnetic_references.py) checks selected results against a pinned PySCF Properties implementation. Chapter 30 calculates methyl contact density and diagonalizes the spin Hamiltonian. It uses published g values and trapped-NO hyperfine parameters. The [molecular inputs](molecules/README.md) and [numerical checkpoints](benchmarks/README.md) distinguish model calculations from experimental comparisons.
 
+## What can light tell us about a molecule?
+
+Send light through two pure samples of opposite handedness. An ordinary absorption measurement in an isotropic medium can give identical spectra. Measure the difference between absorption of left and right circularly polarized light and the two traces reverse sign. [Reproduce this experiment in Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/36-circular-dichroism.ipynb), then switch from methyloxirane to alanine and change the conformation while keeping the same stereocenter.
+
+![Methyloxirane enantiomers have overlapping absorption curves above and opposite electronic circular dichroism below](chapters/06-optical-and-nonlinear-properties/figures/36-circular-dichroism-1.png)
+
+| Question | Molecular property | What to try |
+|:---|:---|:---|
+| [How quickly can the electrons follow a field?](chapters/06-optical-and-nonlinear-properties/31-dynamic-polarizability.md) | Dynamic polarizability relates the induced dipole to an oscillating field. Its real and imaginary parts describe dispersion and absorption. | Change the linewidth. Compare a direct linear solve with a sum over excitations near a resonance. |
+| [How much does a gas delay light?](chapters/06-optical-and-nonlinear-properties/32-refractive-index.md) | Refractive index connects molecular response to phase accumulation at a specified number density. | Predict the fringe shift in a 10 cm cell. Check argon and nitrogen against dispersion measurements. |
+| [Can a molecule double the frequency?](chapters/06-optical-and-nonlinear-properties/33-second-harmonic-generation.md) | The first hyperpolarizability couples two input fields to an output dipole. | Rotate a 1064 nm field and inspect the 532 nm projection. Explain the zero in CO₂. |
+| [What survives inversion symmetry?](chapters/06-optical-and-nonlinear-properties/34-second-hyperpolarizability.md) | The second hyperpolarizability permits a cubic response even in H₂. | Compare a fourth energy derivative with a direct density calculation. Drive the molecule at a finite frequency to compute the third harmonic. |
+| [How far does linear polarization rotate?](chapters/06-optical-and-nonlinear-properties/35-optical-rotation.md) | Optical rotation arises from different phase velocities of the two circular polarizations. | Change the wavelength, move the origin and compare length and velocity gauges. |
+| [Which circular polarization is absorbed more strongly?](chapters/06-optical-and-nonlinear-properties/36-circular-dichroism.md) | Electronic circular dichroism (ECD) measures a signed absorption difference. | Broaden the sticks, compare conformers and test whether a change of orbital phase can reverse the spectrum. |
+
+**What you implement** · PySCF provides the restricted Hartree–Fock orbitals and integrals. The notebooks build the time-dependent Hartree–Fock matrices, solve for the response, and turn it into observables. Chapters 33–34 implement the density expansion through the second and third harmonics. Chapters 35–36 use electric and magnetic transition moments. These are fixed-geometry electronic calculations. [Check the basis sets, numerical limits and experimental comparisons](benchmarks/README.md) before using the numbers.
+
 ## Choose an experiment
 
 Start with [Chapter 01](chapters/01-foundations/01-measuring-properties.md) for the conventions. If you already know Hartree–Fock, try [Chapter 07](chapters/02-electrostatics/07-permanent-dipoles.md) and recover the same dipole from atomic orbitals, grid samples and energy derivatives. For a question about correlation, start with [Chapter 03](chapters/01-foundations/03-reduced-densities.md).
@@ -90,7 +107,7 @@ Start with [Chapter 01](chapters/01-foundations/01-measuring-properties.md) for 
 
 *In minimal-basis H₂ the restricted determinant keeps two electrons in one orbital. The exact finite-basis singlet develops two comparable occupations as the bond stretches. [Move the bond length in Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/03-reduced-densities.ipynb).*
 
-## Read or run Chapters 01–30
+## Read or run Chapters 01–36
 
 Chapter links open the full derivations, Python cells, numerical results, figures, exercises and source references on GitHub. Notebook links open the executed files. In Colab use a fresh CPU runtime and **Run all** to enable the controls. Each notebook includes its own functions and molecular inputs.
 
@@ -126,6 +143,12 @@ Chapter links open the full derivations, Python cells, numerical results, figure
 | [28 · From shielding to chemical shift](chapters/05-magnetic-response/28-chemical-shifts.md) | Predict ethanol carbon shifts with a TMS reference | [ipynb](notebooks/28-chemical-shifts.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/28-chemical-shifts.ipynb) |
 | [29 · Indirect nuclear spin couplings](chapters/05-magnetic-response/29-spin-spin-couplings.md) | Resolve the four Ramsey terms for HF and CH₃F | [ipynb](notebooks/29-spin-spin-couplings.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/29-spin-spin-couplings.ipynb) |
 | [30 · Electron paramagnetic resonance](chapters/05-magnetic-response/30-electron-paramagnetic-resonance.md) | Rotate the field in spectra of methyl and trapped NO | [ipynb](notebooks/30-electron-paramagnetic-resonance.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/30-electron-paramagnetic-resonance.ipynb) |
+| [31 · Frequency-dependent polarizability](chapters/06-optical-and-nonlinear-properties/31-dynamic-polarizability.md) | Scan through the absorption onset of H₂O and ethylene | [ipynb](notebooks/31-dynamic-polarizability.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/31-dynamic-polarizability.ipynb) |
+| [32 · From molecular response to refractive index](chapters/06-optical-and-nonlinear-properties/32-refractive-index.md) | Count interference fringes in Ne, Ar and N₂ | [ipynb](notebooks/32-refractive-index.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/32-refractive-index.ipynb) |
+| [33 · First hyperpolarizability and second-harmonic generation](chapters/06-optical-and-nonlinear-properties/33-second-harmonic-generation.md) | Rotate the polarization for water, CO₂ and urea | [ipynb](notebooks/33-second-harmonic-generation.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/33-second-harmonic-generation.ipynb) |
+| [34 · Second hyperpolarizability and nonlinear optics](chapters/06-optical-and-nonlinear-properties/34-second-hyperpolarizability.md) | Find a reliable field window for H₂ and ethylene | [ipynb](notebooks/34-second-hyperpolarizability.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/34-second-hyperpolarizability.ipynb) |
+| [35 · Optical rotation and dispersion](chapters/06-optical-and-nonlinear-properties/35-optical-rotation.md) | Move the origin in both enantiomers of methyloxirane | [ipynb](notebooks/35-optical-rotation.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/35-optical-rotation.ipynb) |
+| [36 · Circular dichroism](chapters/06-optical-and-nonlinear-properties/36-circular-dichroism.md) | Compare mirror spectra and two neutral alanine conformers | [ipynb](notebooks/36-circular-dichroism.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/36-circular-dichroism.ipynb) |
 
 ## Follow the electrostatics experiments
 
@@ -149,7 +172,7 @@ Chapter links open the full derivations, Python cells, numerical results, figure
 
 PySCF supplies Gaussian integrals, SCF orbitals and reference solvers. Libxc supplies local functional derivatives. Chapter 17 uses PySCF’s grid-weight derivatives. Chapter 18 uses its explicit Fock derivatives and partial electronic Hessian. You assemble quantities such as the spin density, two-electron configuration Hamiltonian, reduced resolvent and Cartesian moments. The [numerical kernels](src/molprops/core.py) are also available for reuse. A test checks their definitions against the standalone notebooks.
 
-- [Learning guide and 60-chapter roadmap](LEARNING.md) covers prerequisites, checkpoints and the planned sections. Chapters 31–60 are planned.
+- [Learning guide and 60-chapter roadmap](LEARNING.md) covers prerequisites, checkpoints and the planned sections. Chapters 37–60 are planned.
 - [Theory and conventions](THEORY.md) connects the equations to array shapes and implementation choices.
 - [Geometry records](molecules/README.md) and [numerical checkpoints](benchmarks/README.md) specify what to reproduce.
 - [Research exercises](RESEARCH.md) propose controlled extensions with diagnostic tests.

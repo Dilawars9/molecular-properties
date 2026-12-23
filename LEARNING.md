@@ -14,6 +14,7 @@ Bring basic matrix algebra, a working knowledge of orbital coefficients and the 
 - **Forces and curvature** · 06 → 14 → 17 → 18. Trace the moving overlap, the grid and the external null space.
 - **Vibrational spectroscopy** · 18 → 19 → 20, then 07 → 21 and 14 → 22. Compare what IR and Raman measure before combining line strengths with profiles in 23 and nuclear levels in 24.
 - **Magnetic response** · 04 → 14 → 25. Follow 26 for the molecular response, 27 → 28 for NMR assignments, 29 for coupling mechanisms and 30 for open-shell spectroscopy.
+- **Optical properties** · 05 → 14 → 31. Choose 32 for gas measurements, 13 → 33 → 34 for harmonic generation or 25 → 35 → 36 for optical activity.
 
 ## Published chapters
 
@@ -49,6 +50,12 @@ Bring basic matrix algebra, a working knowledge of orbital coefficients and the 
 | [28 · From shielding to chemical shift](chapters/05-magnetic-response/28-chemical-shifts.md) | Predict ethanol carbon shifts with a TMS reference | [ipynb](notebooks/28-chemical-shifts.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/28-chemical-shifts.ipynb) |
 | [29 · Indirect nuclear spin couplings](chapters/05-magnetic-response/29-spin-spin-couplings.md) | Resolve the four Ramsey terms for HF and CH₃F | [ipynb](notebooks/29-spin-spin-couplings.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/29-spin-spin-couplings.ipynb) |
 | [30 · Electron paramagnetic resonance](chapters/05-magnetic-response/30-electron-paramagnetic-resonance.md) | Rotate the field in spectra of methyl and trapped NO | [ipynb](notebooks/30-electron-paramagnetic-resonance.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/30-electron-paramagnetic-resonance.ipynb) |
+| [31 · Frequency-dependent polarizability](chapters/06-optical-and-nonlinear-properties/31-dynamic-polarizability.md) | Scan through the absorption onset of H₂O and ethylene | [ipynb](notebooks/31-dynamic-polarizability.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/31-dynamic-polarizability.ipynb) |
+| [32 · From molecular response to refractive index](chapters/06-optical-and-nonlinear-properties/32-refractive-index.md) | Count interference fringes in Ne, Ar and N₂ | [ipynb](notebooks/32-refractive-index.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/32-refractive-index.ipynb) |
+| [33 · First hyperpolarizability and second-harmonic generation](chapters/06-optical-and-nonlinear-properties/33-second-harmonic-generation.md) | Rotate the polarization for water, CO₂ and urea | [ipynb](notebooks/33-second-harmonic-generation.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/33-second-harmonic-generation.ipynb) |
+| [34 · Second hyperpolarizability and nonlinear optics](chapters/06-optical-and-nonlinear-properties/34-second-hyperpolarizability.md) | Find a reliable field window for H₂ and ethylene | [ipynb](notebooks/34-second-hyperpolarizability.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/34-second-hyperpolarizability.ipynb) |
+| [35 · Optical rotation and dispersion](chapters/06-optical-and-nonlinear-properties/35-optical-rotation.md) | Move the origin in both enantiomers of methyloxirane | [ipynb](notebooks/35-optical-rotation.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/35-optical-rotation.ipynb) |
+| [36 · Circular dichroism](chapters/06-optical-and-nonlinear-properties/36-circular-dichroism.md) | Compare mirror spectra and two neutral alanine conformers | [ipynb](notebooks/36-circular-dichroism.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/36-circular-dichroism.ipynb) |
 
 ## Check your understanding
 
@@ -232,20 +239,45 @@ CH₃ radical, NO · [25](chapters/05-magnetic-response/25-magnetic-gauge.md) ·
 
 Calculate methyl contact densities from UHF. Construct spin matrices, import specialist g values and a trapped-NO hyperfine model, and simulate field sweeps in two planes. Check the free-spin and spectator-spin limits.
 
-## Planned chapters 31–60
+### [31 · Frequency-dependent polarizability](chapters/06-optical-and-nonlinear-properties/31-dynamic-polarizability.md)
+
+H₂O, ethylene · [05](chapters/01-foundations/05-perturbation-theory.md) · [14](chapters/03-response-and-derivatives/14-coupled-perturbed-hf.md)
+
+Build both singlet response blocks from transformed electron repulsion integrals. Solve at a complex frequency and recover the same tensor from paired modes. How much oscillator strength is missing when the two agree?
+
+### [32 · From molecular response to refractive index](chapters/06-optical-and-nonlinear-properties/32-refractive-index.md)
+
+Ne, Ar, dilute N₂ · [31](chapters/06-optical-and-nonlinear-properties/31-dynamic-polarizability.md)
+
+Start from the molecular tensor, perform the orientational average and derive the local field. Convert atomic units to a fringe count. Match pressure, temperature and vacuum wavelength before calculating a percentage error.
+
+### [33 · First hyperpolarizability and second-harmonic generation](chapters/06-optical-and-nonlinear-properties/33-second-harmonic-generation.md)
+
+H₂O, CO₂, urea · [13](chapters/03-response-and-derivatives/13-numerical-differentiation.md) · [14](chapters/03-response-and-derivatives/14-coupled-perturbed-hf.md) · [31](chapters/06-optical-and-nonlinear-properties/31-dynamic-polarizability.md)
+
+Differentiate every static polarizability component and check index permutations before averaging. Use idempotency to obtain the diagonal second-order density blocks. Drive the remaining blocks at twice the input frequency and test the inversion zero.
+
+### [34 · Second hyperpolarizability and nonlinear optics](chapters/06-optical-and-nonlinear-properties/34-second-hyperpolarizability.md)
+
+H₂, ethylene · [13](chapters/03-response-and-derivatives/13-numerical-differentiation.md) · [31](chapters/06-optical-and-nonlinear-properties/31-dynamic-polarizability.md) · [33](chapters/06-optical-and-nonlinear-properties/33-second-harmonic-generation.md)
+
+Reconstruct a fourth energy derivative three ways. Explain the sign change after rounding, then compute the third harmonic. Identify which part of a published isotope effect a fixed-nuclei calculation cannot predict.
+
+### [35 · Optical rotation and dispersion](chapters/06-optical-and-nonlinear-properties/35-optical-rotation.md)
+
+Propylene oxide enantiomers · [25](chapters/05-magnetic-response/25-magnetic-gauge.md) · [31](chapters/06-optical-and-nonlinear-properties/31-dynamic-polarizability.md)
+
+Contract the sum and difference of excitation amplitudes with electric and magnetic integrals. Derive the specific rotation conversion. Compare reflected samples at corresponding origins, then change the origin alone.
+
+### [36 · Circular dichroism](chapters/06-optical-and-nonlinear-properties/36-circular-dichroism.md)
+
+Methyloxirane, alanine · [31](chapters/06-optical-and-nonlinear-properties/31-dynamic-polarizability.md) · [35](chapters/06-optical-and-nonlinear-properties/35-optical-rotation.md)
+
+Build ordinary and differential absorption from the same states. Check eigenvalues, operator conventions, arbitrary phases and spectral integrals. Compare the effect of changing a conformer with the effect of changing handedness.
+
+## Planned chapters 37–60
 
 The following are proposed experiments. **Build** means implementing the central algorithm here. **Hybrid** combines a local implementation with a specialist calculation. **Specialist** uses a dedicated program and focuses on interpretation and independent checks. Each row describes the intended test before the chapter can be published.
-
-### Optical and nonlinear properties
-
-| No. | Topic | Approach | Prerequisites | Molecular test |
-|---|---|---|---|---|
-| 31 | Frequency-dependent polarizability | Build | 05 14 | H₂O, ethylene · Recover the static tensor and test off-resonant frequency symmetry. Flag poles and record the chosen linewidth. |
-| 32 | From molecular response to refractive index | Build | 31 | Ne, Ar, dilute N₂ · Recover the vacuum and low-density limits. Compare to gas data only at matched temperature, pressure and frequency. |
-| 33 | First hyperpolarizability and second-harmonic generation | Build | 13 14 31 | H₂O, CO₂, urea · Test the inversion zero, static permutation symmetry and Richardson extrapolation. Compare dynamic SHG to published tensors separately. |
-| 34 | Second hyperpolarizability and nonlinear optics | Hybrid | 13 31 33 | H₂, ethylene · Check polynomial convention and origin, precision and diffuse-basis convergence. Distinguish γ from two-photon transition strengths. |
-| 35 | Optical rotation and dispersion | Specialist | 25 31 | Propylene oxide enantiomers · Mirror both structures, compare equal magnitudes and opposite signs, then translate the origin and compare gauges. |
-| 36 | Circular dichroism | Specialist | 31 35 | Methyloxirane, alanine · Reverse handedness and test phase invariance. Check gauge and conformer dependence separately for ECD and VCD. |
 
 ### Real-space analysis and bonding
 

@@ -182,3 +182,49 @@ H_\mathrm{EPR}/h=(\mu_B/h)B^T g S-\sum_A(g_A\mu_N/h)B^T I_A+\sum_A S^T A_A I_A.
 ```
 
 A density at a nucleus supplies a contact estimate. It cannot supply the spin–orbit correction to the g tensor. The measured environment and the orientation conventions of both tensors are part of a spectrum's inputs.
+
+## How does an oscillating field change the response?
+
+Start with the occupied–virtual pair space from [Chapter 14](chapters/03-response-and-derivatives/14-coupled-perturbed-hf.md). In a real restricted singlet calculation the two response blocks are symmetric. The positive and negative frequency amplitudes combine into $P=X+Y$ and $Q=X-Y$. Adding and subtracting the two equations gives
+
+```math
+(A+B)P=Q\Omega,\qquad (A-B)Q=P\Omega,\qquad P^T Q=I .
+```
+
+For a stable reference, factor $A-B=LL^T$. The symmetric eigenproblem for $`L^T(A+B)L`$ gives squared frequencies. Its orthonormal eigenvectors $Z$ give $`P=LZ\Omega^{-1/2}`$. With $d$ the three occupied–virtual position columns, the electric transition moments are $`\mu=-\sqrt{2}P^T d`$. The two poles of each real oscillator combine to give
+
+```math
+\alpha_{ab}(z)=\sum_n\frac{2\Omega_n\mu_{na}\mu_{nb}}{\Omega_n^2-z^2},
+\qquad z=\omega+i\eta .
+```
+
+[Chapter 31](chapters/06-optical-and-nonlinear-properties/31-dynamic-polarizability.md) also solves the driven linear system. Agreement at zero frequency alone leaves the signs of the frequency shifts untested. Use a complex frequency and compare the imaginary parts too. In a transparent isotropic dilute gas, [Chapter 32](chapters/06-optical-and-nonlinear-properties/32-refractive-index.md) uses the real trace average $`\bar\alpha`$ in atomic units and number density $N$ in inverse cubic metres.
+
+```math
+x=\frac{4\pi}{3}N a_0^3\bar\alpha,\qquad
+n^2=\frac{1+2x}{1-x},\qquad n-1=\frac32 x+O(x^2).
+```
+
+### Why does each harmonic need another solve?
+
+For a single positive frequency write the one-spin density as $`D(t)=\sum_{n\ge0}D_n F^n e^{-in\omega t}`$. Denote the induced Fock operator by $G$ and the position integral along the drive by $r$. Insert the expansion into the equation of motion and match coefficients. For positive orders,
+
+```math
+n\omega D_n=[F_0,D_n]+[G(D_n),D_0]+[r,D_{n-1}]
++\sum_{k=1}^{n-1}[G(D_k),D_{n-k}].
+```
+
+At each order the first two terms are linear in the unknown density. The last two use lower orders. Idempotency supplies the occupied and virtual diagonal blocks through $`S_n=\sum_{k=1}^{n-1}D_kD_{n-k}`$, with $`D_n^{oo}=-S_n^{oo}`$ and $`D_n^{vv}=S_n^{vv}`$. Include their induced field in the source before solving the off-diagonal equations. In the derivative convention the projected response is $`-2n!\,\mathrm{Tr}(rD_n)`$. The two counts spin and the factorial converts a power-series coefficient into a derivative.
+
+[Chapter 33](chapters/06-optical-and-nonlinear-properties/33-second-harmonic-generation.md) follows the second harmonic and [Chapter 34](chapters/06-optical-and-nonlinear-properties/34-second-hyperpolarizability.md) the third. All input frequencies have the same sign here. A process with an incoming negative frequency needs different source terms. At zero frequency both calculations can be tested against derivatives of a stationary energy.
+
+### What changes under reflection?
+
+Use the same ground-to-state convention for both transition moments. Conjugating one factor cancels a common arbitrary state phase.
+
+```math
+R_n=\mathrm{Im}(\boldsymbol\mu_{0n}\cdot\mathbf m_{0n}^{*}),\qquad
+f_n=\frac{2}{3}\Omega_n\lVert\boldsymbol\mu_{0n}\rVert^2 .
+```
+
+An orthogonal transformation $U$ maps a polar vector by $U$ and an axial vector by $`(\det U)U`$. Thus the signed strength changes sign for a reflection while the oscillator strength is invariant. [Optical rotation](chapters/06-optical-and-nonlinear-properties/35-optical-rotation.md) combines the signed strengths with dispersive denominators. [Electronic circular dichroism](chapters/06-optical-and-nonlinear-properties/36-circular-dichroism.md) places them at the transition energies with a frequency factor and a normalized line shape. Gauge agreement, origin dependence and mirror symmetry answer three different questions.

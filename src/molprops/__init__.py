@@ -14,3 +14,6 @@ from .core import (magnetic_drive, exchange_block, magnetic_response, magnetic_c
                    shielding_terms, shielding_axes, susceptibility, chemical_shift,
                    conformer_populations, fit_shifts, ramsey_terms, coupling_hz, contact_mhz,
                    spin_operators, spin_system, epr_sweep)
+from .core import (optical_blocks, paired_modes, driven_alpha, spectral_alpha, gas_index,
+                   harmonic_response, energy_derivatives, chiral_moments, rotatory_strength,
+                   specific_rotation, ecd_bands)

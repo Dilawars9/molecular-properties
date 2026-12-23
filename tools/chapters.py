@@ -13,8 +13,15 @@ sections = {
     18: "03-response-and-derivatives",
     24: "04-vibrations-and-spectra",
     30: "05-magnetic-response",
+    36: "06-optical-and-nonlinear-properties",
 }
 alt = {
+    "31": "Real and absorptive parts of a damped water polarizability with a selected photon energy",
+    "32": "Gas refractivity as a function of wavelength and pressure",
+    "33": "Projected first hyperpolarizability of water for static and second-harmonic fields",
+    "34": "Sensitivity of the fourth energy derivative to the field window and polynomial order",
+    "35": "Opposite optical rotations of propylene oxide enantiomers and finite basis gauge differences",
+    "36": "Absorption and signed circular dichroism of mirror-related methyloxirane structures",
     "25": "Change in water shielding as the common gauge origin moves, with the London result for comparison",
     "26": "Principal magnetizabilities and field direction response of benzene",
     "27": "Water shielding along rotating field directions and its tensor components",

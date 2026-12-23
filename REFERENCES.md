@@ -72,3 +72,14 @@ Start with E. B. Wilson, J. C. Decius and P. C. Cross, *Molecular Vibrations* (1
 | 30 | [Benetis et al., 2015](https://doi.org/10.1021/acs.jpca.5b05648) and [Gorman et al., 2021](https://doi.org/10.3390/catal11111305) | Use the calculated vacuum methyl g values and section 3.2's trapped NO parameters for their respective examples. The [hyperfine implementation](https://github.com/pyscf/properties/blob/4eee5a430fb47eca5962f36fdcaf75c2b87e7ede/pyscf/prop/hfc/uhf.py) gives the spin-density normalization. |
 
 The [optional reproduction script](tools/magnetic_references.py) uses the [pinned PySCF Properties revision](https://github.com/pyscf/properties/tree/4eee5a430fb47eca5962f36fdcaf75c2b87e7ede). It shares Libcint integrals with the teaching implementations. See [validation instructions](VALIDATION.md) for the scope of the comparison.
+
+## Optical response, harmonic generation and chirality
+
+| Chapter | Reading | What to check |
+|:---|:---|:---|
+| 31 | [PySCF RHF excitation code](https://pyscf.org/_modules/pyscf/tdscf/rhf.html) and [VeloxChem polarizability](https://veloxchem.org/docs/polarizability/) | Trace occupied–virtual ordering in `get_ab`. Match the normalization of the paired amplitudes before comparing oscillator strengths. |
+| 32 | [Peck and Fisher on argon](https://doi.org/10.1364/JOSA.54.001362), [Peck and Khanna on nitrogen](https://doi.org/10.1364/JOSA.56.001059) and [Polyanskiy's optical constants database](https://doi.org/10.1038/s41597-023-02898-2) | Which temperature does each dispersion formula assume? The fit uses vacuum wavelengths in micrometres. |
+| 33 | [Jensen, van Duijnen and Snijders, Table I](https://doi.org/10.1063/1.1627760) and [nonlinear response theory](https://veloxchem.org/docs/nlo/) | Select the vacuum HF column. Compare the static component and its relative dispersion with the same axis orientation and Taylor convention. |
+| 34 | [Shelton on homonuclear molecules](https://doi.org/10.1080/00268978700100051) | Track the frequency arguments and the vibrational contribution in Table 4 before comparing hydrogen isotopes. |
+| 35 | [Parsons, Balduf and Caricato](https://doi.org/10.1002/chir.23575) and [Summa and colleagues](https://doi.org/10.1039/D3CP01814H) | What changes when the common origin moves? Distinguish the molecular position operator from an origin-independent description of currents. |
+| 36 | [Optical activity theory](https://veloxchem.org/docs/opt-act/), [gas-phase amino acid spectra](https://doi.org/10.1038/s41467-022-28184-0) and [vibrational circular dichroism](https://pubmed.ncbi.nlm.nih.gov/41870167/) | Identify the sign convention for differential absorption, the conformer ensemble and the extra magnetic derivatives needed for vibrations. |

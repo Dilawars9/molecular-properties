@@ -44,7 +44,7 @@ python tools/check_published_math.py README.md THEORY.md chapters/*/[0-9][0-9]-*
 
 ## SCF extrapolation on different LAPACK builds
 
-During a small-field scan, SciPy's default symmetric eigensolver can signal an internal LAPACK error while PySCF diagonalizes the small DIIS history matrix. Chapters 13–30 use a local subclass of PySCF's SCF DIIS accelerator. It runs PySCF's usual implementation first. Only an internal linear algebra error in that extrapolation selects the alternate `evd` driver for the history matrix. The fallback retains PySCF's linear-dependence cutoff, SCF settings and electronic model. Unrelated failures propagate. The regression test exercises the fallback for regular and linearly dependent histories.
+During a small-field scan, SciPy's default symmetric eigensolver can signal an internal LAPACK error while PySCF diagonalizes the small DIIS history matrix. Chapters 13–36 use a local subclass of PySCF's SCF DIIS accelerator. It runs PySCF's usual implementation first. Only an internal linear algebra error in that extrapolation selects the alternate `evd` driver for the history matrix. The fallback retains PySCF's linear-dependence cutoff, SCF settings and electronic model. Unrelated failures propagate. The regression test exercises the fallback for regular and linearly dependent histories.
 
 The helper uses the history layout of the pinned PySCF version. Review [PySCF's DIIS implementation](https://github.com/pyscf/pyscf/blob/v2.15.0/pyscf/lib/diis.py) before changing versions.
 
@@ -62,3 +62,9 @@ PYSCF_EXT_PATH="$tempdir/properties" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 py
 The script runs the extension's iterative solvers on the matched structures. The extension labels several modules under testing. The reference calculations share the integral backend with the chapters. Separate tests include a complex finite-field curvature, a local inverse-distance trace, isotope scaling and the zero-coupling limit. Automated replay uses the saved reference values and does not fetch the extension.
 
 The dense response matrices and four-index derivative integrals are designed for the listed molecules. Storage for a three-component AO derivative alone is about 24 times the fourth power of the AO count in bytes. Increasing basis size on TMS or benzene can exceed notebook memory. Keep the original sizes for the first run.
+
+## Optical calculations
+
+Run `python -m unittest discover -s tests -p 'test_optics.py' -v` for the short checks. These include the exact static response of an occupied two-level system, a molecular comparison of driven and spectral solves with the first step of the harmonic recursion, and Gaussian area and phase tests. The notebooks add full molecular comparisons and alternate widget settings through `tools/replay.py`.
+
+Chapter 36 checks the lowest epoxide roots with a dense generalized eigenproblem built from PySCF's response blocks. Its transition-operator checks use the chapter's own excitation vectors with PySCF's restricted normalization. This comparison isolates operator signs and factors of two. It does not provide a second electronic structure model. No external excitation files, geometry packages or online spectral data are needed during replay.

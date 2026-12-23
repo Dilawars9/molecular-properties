@@ -65,3 +65,18 @@ The tests use tolerances on physical quantities, matrix entries and residuals. A
 | 28 | Two-site ethanol MAE about 4.50 ppm directly and 2.83 ppm calibrated | Reference scenario at 297.15 K and a gauche gap of 1 kJ/mol. This small holdout cannot establish transferable accuracy. |
 | 29 | HF 524.585 Hz. CH₃F C–F −66.130, C–H 163.450 and F–H 57.700 Hz | The independent comparison is for traces. The ordered DSO dyad uses a transpose relative to the extension on non-collinear pairs. |
 | 30 | Methyl proton contact about −113.26 MHz. Four model resonances near 332.90, 336.95, 341.00 and 345.05 mT. | UHF contact-only model with supplied g, 9.5 GHz and field along z. These are simulated lines. |
+
+## Optical and nonlinear properties · 31–36
+
+These are rounded **reproduction targets** at the [specified geometries and bases](../molecules/README.md). Use the notebook assertions to check residuals and symmetries. Raw orbital phases and individual vectors in degenerate subspaces can differ between eigensolvers.
+
+| Chapter | Quantity to reproduce | Independent check or limitation |
+|:---|:---|:---|
+| 31 | Lowest singlet roots of water and ethylene near 8.6390 and 8.1216 eV. Oscillator sums near 8.204 and 9.740. | Compare a complex driven solve with all paired modes. Compare the sums with 10 and 16 electrons to expose basis incompleteness. |
+| 32 | At 632.8 nm, 101325 Pa, refractivity in ppm is 241.61 for Ar at 273.15 K and 271.19 for N₂ at 288.15 K. | The experimental fits give 281.17 and 282.20 ppm. Check the pressure derivative at zero density separately. |
+| 33 | Water βzzz in atomic units is −5.01315 at zero frequency and −5.32005 for SHG at input energy 0.0428 hartree. | Verify static permutation symmetry before averaging. The published HF comparison gives −7.30 and −7.81 with a different calculation. CO₂ remains zero by inversion. |
+| 34 | Longitudinal H₂ γ in atomic units is 570.1254 from response, 570.1211 from the extrapolated second derivative of α and about 570.1252 from a degree-six fit at maximum field 0.006 au. | Third harmonic generation at 1064 nm gives about 657.27. The change to aug-cc-pVTZ shifts the static value to about 603.98. |
+| 35 | S-methyloxirane at 589.3 nm gives specific rotations of −40.09 and −48.39 in length and velocity forms, in degrees per dm per g/mL at the coordinate origin. | At (2, −3, 1) bohr the length result becomes −109.90 while the velocity result remains −48.39. Use corresponding origins for the mirror comparison. |
+| 36 | First four methyloxirane singlet energies in eV are 9.67341, 10.26146, 10.68821 and 11.22648. The two alanine first roots are 5.25734 and 5.32658. | Check a separate generalized eigenproblem for the epoxide, compare transition operators and integrate broadened sticks. The conformer differences depend on the small basis. |
+
+For 35–36 the reflected molecule should reverse signed quantities and preserve ordinary absorption. Agreement with that identity alone cannot validate the absolute sign convention or the location of an experimental band.

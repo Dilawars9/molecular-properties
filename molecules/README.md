@@ -72,3 +72,21 @@ The notebooks generate the coordinates from the following parameters. Geometry i
 | 28 | Idealized TMS (Si–C 1.87), methanol, acetonitrile, acetone and ethanol. C–H 1.09, ethanol C–C 1.51 and C–O 1.43. | Gas-phase RHF/STO-3G. Compare with carbon shifts in CDCl₃. Ethanol torsions 180°, +60°, −60°. The adjustable per-member free energy gap is a scenario input. |
 | 29 | HF 0.917 and CH₃F with C–F 1.382, C–H 1.09, ideal tetrahedral directions. | RHF/cc-pVDZ including a second HF solve with uncontracted H. The isotope test holds the electronic model fixed. |
 | 30 | Planar ¹²CH₃ with C–H 1.079, spin doublet. Trapped ¹⁴N¹⁶O is a separate spin model with no gas-phase geometry. | UHF/cc-pVDZ contact estimate for methyl. Both examples use published g values. NO uses reported hyperfine magnitudes with the unresolved first component set to zero, coaxial tensors and no quadrupole term. |
+
+## Optical response · 31–36
+
+All geometries are neutral singlets with coordinates in ångström. The notebooks include the exact inputs and can run without this directory. All runs start from RHF.
+
+| System | Geometry and frame | Orbital basis |
+|:---|:---|:---|
+| H₂O | O at zero, O–H 0.9572, angle 104.5°, xz plane with both H at positive z | aug-cc-pVDZ |
+| Ethylene | C at z = ±0.669, H at x = ±0.923 and z = ±1.236 in the same plane | 6-31G |
+| Ne, Ar, N₂ | Atoms at zero, N–N 1.0977 along z centered at zero | aug-cc-pVDZ |
+| CO₂, urea | O–C–O on z with C–O 1.16. Idealized planar urea with C=O 1.22 along positive z. See `urea()` in Chapter 33 for each N and H. | 6-31G |
+| H₂ | H–H 0.740 along z | aug-cc-pVDZ and basis scan in Chapter 34 |
+| [S-methyloxirane](S-methyloxirane.xyz) | Propylene oxide, the same structure for rotation and absorption | 6-31G |
+| [S-alanine A](S-alanine-A.xyz), [S-alanine B](S-alanine-B.xyz) | Two neutral gas-phase conformers. The N–Cα–C–O carbonyl torsions are approximately −159.1° and −144.6°. | STO-3G |
+
+The XYZ files preserve the coordinates used for the spectra to eight decimal places. To generate candidates, start from `C[C@H]1CO1` or `N[C@@H](C)C(=O)O` in RDKit 2026.09.3, add explicit hydrogens and embed 24 structures with ETKDGv3, seed 338, one thread. Minimize with MMFF94 for up to 600 iterations. Sort converged structures by energy and skip candidates within 0.001 kcal/mol of any retained energy. The selected conformer IDs in this run were 22 for methyloxirane and 8 and 22 for alanine. This selection supplies distinct examples without specifying equilibrium populations.
+
+Generate the opposite enantiomer by negating every x coordinate. Reflect a displaced origin as well when testing parity. A new geometry optimization could change the conformation and obscure the symmetry test.

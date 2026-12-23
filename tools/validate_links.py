@@ -14,6 +14,8 @@ count = 0
 def validate(source, text):
     global count
     text = re.sub(r"^```.*?^```[ \t]*$", "", text, flags=re.M | re.S)
+    # Inline code can contain link-like SMILES branches, for example N[C@@H](C)C(=O)O.
+    text = re.sub(r"`[^`\n]*`", "", text)
     for address in re.findall(r"\]\(([^)\s]+)\)", text):
         relative = address
         base = source.parent
