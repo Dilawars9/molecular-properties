@@ -27,3 +27,15 @@ Use [Chapter 05](chapters/01-foundations/05-perturbation-theory.md). Repeat the 
 Use [Chapter 08](chapters/02-electrostatics/08-higher-moments.md). Place probes on a sphere of radius 6, 12 and 24 bohr around water and CO₂. Sample uniformly in azimuth and cosine of polar angle. For each origin and truncation report RMS and maximum absolute errors against the direct Coulomb potential.
 
 **Control.** Fix the probe in the laboratory when translating the expansion center. Plot the error distribution and mark the axial value. A small axial error can come from cancellation. Explain why relative errors become unstable near a nodal direction.
+
+## How transferable is a distributed electrostatic model?
+
+Start with [Chapter 10](chapters/02-electrostatics/10-distributed-multipoles.md). Choose the site weights on one shell. Freeze the parameters, rotate the direction sample and evaluate on two larger shells. Compare the RMS and maximum error with a single-center multipole expansion through rank two. Also assess electric-field errors using [Chapter 09](chapters/02-electrostatics/09-potential-and-field.md).
+
+**Control.** Preserve the same electronic density, geometry and Cartesian origin. Report charge and dipole closure before interpreting the external errors. Distinguish a failure of the partition from a truncation error by adding local second moments.
+
+## Where does the water-dimer model break down?
+
+Repeat [Chapter 12](chapters/02-electrostatics/12-induction.md) at O–O separations of 2.8, 3.0, 3.5 and 4.0 Å. Keep the orientations fixed. Repeat the monomer-in-dimer-basis calculations at every geometry. Record spectral radius, least stiffness, residual, point electrostatics, mutual induction and counterpoise-corrected RHF interaction separately.
+
+**Control.** Replace only the permanent dipole fields with direct monomer density fields at the partner sites. Preserve the same polarizabilities. Compare the two induction curves. An improvement in the total interaction can arise from compensating errors, so report the field errors independently.

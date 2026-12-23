@@ -19,3 +19,14 @@ These are rounded values from the executed examples. Test the full-precision ide
 | 08 | CO₂ potential at z = 12 bohr in au | −0.0023187584 | Compare the monopole through octupole partial sums |
 
 Revisit [the research exercises](../RESEARCH.md) to test whether apparent agreement survives a change of basis, geometry or probe direction.
+
+## Field and induction checkpoints
+
+| Chapter | Reproduce | Approximate result | Diagnostic |
+|---|---|---:|---|
+| 09 | Formaldehyde potential at (2.4, 3.3, 4.1) bohr | −0.02341648 au | Differentiate along all three axes and compare with the electronic integral derivative |
+| 10 | Water, decay 1.5 per bohr, 64 probes at 6 bohr | RMS 0.00646929 au | With amplitudes proportional to nuclear charge, RMS falls to 0.00232925 au with the same first moment |
+| 11 | Water mean polarizability, cc-pVDZ to aug-cc-pVDZ | 5.01059 to 8.13432 au | Separate basis effects from field-step errors |
+| 11 | Tilted N₂, xz response | 1.14796 au | Four mixed field energies, a dipole derivative and a rotated tensor |
+| 12 | Ne at 6 bohr from F, permanent HF dipole only | −45.3116 microhartree | Doubling the separation divides the magnitude by 64 |
+| 12 | Water dimer at 3 Å, point induction and CP-corrected RHF interaction | −0.46823 and −4.73046 millihartree | Distinct observables. Check the induction solver against the variational energy, and the RHF interaction against calculations with ghost atoms. |

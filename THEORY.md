@@ -64,3 +64,26 @@ Use signed charge moments. Electronic number density is positive. Its contributi
 | Force | hartree per bohr | Using the sign of the gradient |
 
 See [Chapter 04](chapters/01-foundations/04-frames-and-origins.md) for the symmetry tests and [Chapter 08](chapters/02-electrostatics/08-higher-moments.md) for a physical check using the potential.
+
+## 4. From a field to an interaction
+
+Moving a probe P at fixed density measures a spatial derivative. Changing the applied field F at fixed nuclei measures an electronic response. The first involves a three-component gradient. The second uses three columns of dipole changes.
+
+```math
+\mathbf E(P)=-\nabla_P V(P),\qquad
+\alpha_{ij}=\left.\frac{\partial\mu_i}{\partial F_j}\right|_{F=0}.
+```
+
+[Chapter 09](chapters/02-electrostatics/09-potential-and-field.md) evaluates the first quantity by differentiating the Coulomb operator. [Chapter 10](chapters/02-electrostatics/10-distributed-multipoles.md) approximates its source by distributed moments. To translate local dipoles to the common origin retain both terms in the sum below.
+
+```math
+\mu=\sum_A(q_A R_A+p_A).
+```
+
+[Chapter 11](chapters/02-electrostatics/11-static-polarizability.md) calculates the response of one isolated molecule. For a pair with isolated response blocks A, off-diagonal dipolar coupling B and permanent fields f, [Chapter 12](chapters/02-electrostatics/12-induction.md) solves
+
+```math
+K=A^{-1}-B,\qquad Kp=f,\qquad U_{\min}=-\tfrac12p^{\mathsf T}f .
+```
+
+The final equality assumes positive definite stiffness K. An invertible K guarantees a unique stationary point but does not ensure a minimum. Test the smallest eigenvalue as well as the residual. The energy above excludes permanent electrostatics and deformation of nuclear geometry.

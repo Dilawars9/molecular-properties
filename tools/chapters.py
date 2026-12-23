@@ -8,6 +8,10 @@ import nbformat
 root = Path(__file__).resolve().parents[1]
 destination = root / "chapters"
 alt = {
+    "09": "Electrostatic potential and axial field along a probe path outside formaldehyde",
+    "10": "Water site charges and potential errors with all sites and with one omitted",
+    "11": "Water response ellipsoid and direction-dependent polarizability in two bases",
+    "12": "Mutual induction energy and stability boundary for a water dimer",
     "01": "Rotating the molecule changes its projection on the detector",
     "02": "A density slice and line through triplet oxygen",
     "03": "H₂ restricted and exact finite-basis energies with natural occupations",

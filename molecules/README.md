@@ -19,3 +19,19 @@ The executable definitions live in each notebook so the initial geometry and uni
 | H₂⁺ | +1 | 1 | First H at origin, second along +z at 1.4–3.8 **bohr** | One electron/cc-pVDZ | 06 |
 
 PySCF's spin input is the alpha minus beta electron count for these highest-weight states. The unrestricted determinant can have spin contamination. Chapter 02 prints its spin diagnostic. The charged H₂⁺ calculations have different origins **and** bases. A shift of origin changes a permanent ionic dipole while the clamped-nuclei polarizability is unchanged at fixed basis and geometry.
+
+## Additional systems for Chapters 09–12
+
+All are neutral closed-shell RHF models. Coordinates below are in ångström. Probe displacements, tensor calculations and point-site separations in the notebooks use bohr.
+
+| System | Geometry | Basis | Chapters |
+|---|---|---|---|
+| Hydrogen fluoride | F at origin, H at z = 0.9168 | cc-pVDZ in 09, aug-cc-pVDZ in 12 | 09, 12 |
+| Formaldehyde | C at origin, O at z = 1.208, H at (±0.943, 0, −0.587) | cc-pVDZ | 09 |
+| Benzene | Regular xy hexagon, C radius 1.397, H radius 2.477 | 6-31G | 10 |
+| Water | Chapter 01 geometry | cc-pVDZ in 10 and 11, aug-cc-pVDZ in 11 and 12 | 10–12 |
+| N₂ | At ±0.54885 on z, also aligned along normalized (1, 2, 3) | cc-pVDZ and aug-cc-pVDZ, augmented for tilted case | 11 |
+| HF with Ne | Ne on the positive z ray from F beyond H for the one-site examples | Isolated aug-cc-pVDZ inputs | 12 |
+| Water dimer | Rotate the donor by −52.25° and acceptor by +25° around y. Translate acceptor by +3.00 along z. | aug-cc-pVDZ, including ghost calculations | 12 |
+
+The dimer is a fixed hydrogen-bond geometry. The stability scan changes point-site separations at fixed monomer tensors, extending deliberately into the unphysical short-range regime.

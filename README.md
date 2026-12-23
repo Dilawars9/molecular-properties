@@ -14,7 +14,7 @@ Start with [Chapter 01](chapters/01-foundations/01-measuring-properties.md) for 
 
 *In minimal-basis H₂ the restricted determinant keeps two electrons in one orbital. The exact finite-basis singlet develops two comparable occupations as the bond stretches. [Move the bond length in Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/03-reduced-densities.ipynb).*
 
-## Read or run Chapters 01–08
+## Read or run Chapters 01–12
 
 Chapter links open the full derivations, Python cells, numerical results, figures, exercises and source references on GitHub. Notebook links open the executed files. In Colab use a fresh CPU runtime and **Run all** to enable the controls. Each notebook includes its own functions and molecular inputs.
 
@@ -28,12 +28,24 @@ Chapter links open the full derivations, Python cells, numerical results, figure
 | [06 · What survives at stationarity?](chapters/01-foundations/06-stationarity.md) | Switch off the moving-basis correction in H₂⁺ | [ipynb](notebooks/06-stationarity.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/06-stationarity.ipynb) |
 | [07 · A dipole from three independent routes](chapters/02-electrostatics/07-permanent-dipoles.md) | Bend H₂O and audit the small residual in CO | [ipynb](notebooks/07-permanent-dipoles.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/07-permanent-dipoles.ipynb) |
 | [08 · Quadrupoles and the origin of higher moments](chapters/02-electrostatics/08-higher-moments.md) | Move a multipole center while holding a probe fixed | [ipynb](notebooks/08-higher-moments.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/08-higher-moments.ipynb) |
+| [09 · Electrostatic potential and electric field](chapters/02-electrostatics/09-potential-and-field.md) | Trace the field and potential along HF and formaldehyde | [ipynb](notebooks/09-potential-and-field.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/09-potential-and-field.ipynb) |
+| [10 · Distributed multipoles](chapters/02-electrostatics/10-distributed-multipoles.md) | Partition water and benzene, then test 64 exterior probes | [ipynb](notebooks/10-distributed-multipoles.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/10-distributed-multipoles.ipynb) |
+| [11 · Static polarizability from finite fields](chapters/02-electrostatics/11-static-polarizability.md) | Rotate the applied field in H₂O and N₂ | [ipynb](notebooks/11-static-polarizability.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/11-static-polarizability.ipynb) |
+| [12 · Induction and the limits of a point model](chapters/02-electrostatics/12-induction.md) | Change the separation in a water dimer and HF with Ne | [ipynb](notebooks/12-induction.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/12-induction.ipynb) |
+
+## Follow the electrostatics experiments
+
+[09](chapters/02-electrostatics/09-potential-and-field.md) starts from a density and moves a passive charge around it. [10](chapters/02-electrostatics/10-distributed-multipoles.md) replaces the density with atomic moments and tests what is lost. [11](chapters/02-electrostatics/11-static-polarizability.md) lets the density relax in an electric field. [12](chapters/02-electrostatics/12-induction.md) couples two polarizable molecules and asks when the model fails.
+
+![Water response ellipsoid and the change in directional response on adding diffuse functions](chapters/02-electrostatics/figures/11-static-polarizability-1.png)
+
+*The arrow shows the induced dipole per unit field amplitude. [Change the field direction in Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/11-static-polarizability.ipynb) and compare the vector length with the component along the field.*
 
 ## Where the calculations come from
 
 PySCF supplies Gaussian integrals, SCF orbitals and reference solvers. You assemble quantities such as the spin density, two-electron configuration Hamiltonian, reduced resolvent and Cartesian moments. The [numerical kernels](src/molprops/core.py) are also available for reuse. A test checks their definitions against the standalone notebooks.
 
-- [Learning guide and 60-chapter roadmap](LEARNING.md) covers prerequisites, checkpoints and the planned sections. Chapters 09–60 are future work.
+- [Learning guide and 60-chapter roadmap](LEARNING.md) covers prerequisites, checkpoints and the planned sections. Chapters 13–60 are future work.
 - [Theory and conventions](THEORY.md) connects the equations to array shapes and implementation choices.
 - [Geometry records](molecules/README.md) and [numerical checkpoints](benchmarks/README.md) specify what to reproduce.
 - [Research exercises](RESEARCH.md) propose controlled extensions with diagnostic tests.

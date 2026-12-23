@@ -8,7 +8,8 @@ Bring basic matrix algebra, a working knowledge of orbital coefficients and the 
 
 - **Density to dipole** · 01 → 02 → 04 → 06 → 07. Check the sign, electron count, frame and energy derivative.
 - **Wavefunction to response** · 02 → 03 → 05 → 06. Compare an expectation value with a sum over virtual orbitals and a variational derivative.
-- **Electrostatics** · 01 → 04 → 07 → 08. Predict which moments change before touching the origin control.
+- **Electrostatics** · 01 → 04 → 07 → 08 → 09 → 10. Predict which moments change before touching the origin control.
+- **Induction** · 05 → 07 → 09 → 11 → 12. Distinguish an isolated field, a single-site response and mutual polarization. Check the stability of the energy before interpreting a converged solve.
 
 ## Published chapters
 
@@ -22,6 +23,10 @@ Bring basic matrix algebra, a working knowledge of orbital coefficients and the 
 | [06 · What survives at stationarity?](chapters/01-foundations/06-stationarity.md) | Switch off the moving-basis correction in H₂⁺ | [ipynb](notebooks/06-stationarity.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/06-stationarity.ipynb) |
 | [07 · A dipole from three independent routes](chapters/02-electrostatics/07-permanent-dipoles.md) | Bend H₂O and audit the small residual in CO | [ipynb](notebooks/07-permanent-dipoles.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/07-permanent-dipoles.ipynb) |
 | [08 · Quadrupoles and the origin of higher moments](chapters/02-electrostatics/08-higher-moments.md) | Move a multipole center while holding a probe fixed | [ipynb](notebooks/08-higher-moments.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/08-higher-moments.ipynb) |
+| [09 · Electrostatic potential and electric field](chapters/02-electrostatics/09-potential-and-field.md) | Trace the field and potential along HF and formaldehyde | [ipynb](notebooks/09-potential-and-field.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/09-potential-and-field.ipynb) |
+| [10 · Distributed multipoles](chapters/02-electrostatics/10-distributed-multipoles.md) | Partition water and benzene, then test 64 exterior probes | [ipynb](notebooks/10-distributed-multipoles.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/10-distributed-multipoles.ipynb) |
+| [11 · Static polarizability from finite fields](chapters/02-electrostatics/11-static-polarizability.md) | Rotate the applied field in H₂O and N₂ | [ipynb](notebooks/11-static-polarizability.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/11-static-polarizability.ipynb) |
+| [12 · Induction and the limits of a point model](chapters/02-electrostatics/12-induction.md) | Change the separation in a water dimer and HF with Ne | [ipynb](notebooks/12-induction.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/12-induction.ipynb) |
 
 ## Check your understanding
 
@@ -73,19 +78,33 @@ CO₂, H₂O · [04](chapters/01-foundations/04-frames-and-origins.md) · [07](c
 
 Construct raw second moments and the traceless Buckingham tensor with its one-half factor. Derive the octupole translation rule. Compare the quadrupole with PySCF. Check axial degeneracy and trace, then translate polar water.
 
-## Planned chapters 09–60
+### [09 · Electrostatic potential and electric field](chapters/02-electrostatics/09-potential-and-field.md)
+
+HF, formaldehyde · [02](chapters/01-foundations/02-orbital-density.md) · [07](chapters/02-electrostatics/07-permanent-dipoles.md)
+
+Evaluate nuclear and AO Coulomb potentials on accessible points. Differentiate to obtain the electric field. Compare against grid integration away from singularities. Check far-field decay and finite-difference sign.
+
+### [10 · Distributed multipoles](chapters/02-electrostatics/10-distributed-multipoles.md)
+
+H₂O, benzene · [08](chapters/02-electrostatics/08-higher-moments.md) · [09](chapters/02-electrostatics/09-potential-and-field.md)
+
+Integrate atomic monopoles and dipoles with explicit smooth weights. Translate and recombine into molecular moments. Require charge and dipole closure, then test on unseen exterior points. Distinguish this partition from Stone DMA.
+
+### [11 · Static polarizability from finite fields](chapters/02-electrostatics/11-static-polarizability.md)
+
+H₂O, N₂ · [05](chapters/01-foundations/05-perturbation-theory.md) · [07](chapters/02-electrostatics/07-permanent-dipoles.md)
+
+Calculate all nine dipole derivatives and selected energy curvatures at fixed geometry. Extract isotropic and anisotropic invariants. Check tensor symmetry, step convergence, diffuse functions and rotational covariance. Chapter 14 will add an analytic comparison.
+
+### [12 · Induction and the limits of a point model](chapters/02-electrostatics/12-induction.md)
+
+H₂O dimer, Ne near HF · [09](chapters/02-electrostatics/09-potential-and-field.md) · [11](chapters/02-electrostatics/11-static-polarizability.md)
+
+Build the leading induced dipole and its energy with the work-of-polarization factor. Iterate two coupled sites. Recover the one-site limit and compare with a direct block solve. Separate induction from the total binding energy.
+
+## Planned chapters 13–60
 
 The following are proposed experiments. **Build** means implementing the central algorithm here. **Hybrid** combines a local implementation with a specialist calculation. **Specialist** uses a dedicated program and focuses on interpretation and independent checks. Each row describes the intended test before the chapter can be published.
-
-
-### Electrostatics and induction
-
-| No. | Topic | Approach | Prerequisites | Molecular test |
-|---|---|---|---|---|
-| 09 | Electrostatic potential and electric field | Build | 02 07 | HF, formaldehyde · Compare against grid integration away from singularities. Check far-field decay and finite-difference sign. |
-| 10 | Distributed multipoles | Build | 08 09 | H₂O, benzene · Require charge and dipole closure, then test on unseen exterior points. Distinguish this partition from Stone DMA. |
-| 11 | Static polarizability from finite fields | Build | 05 07 | H₂O, N₂ · Check tensor symmetry, step convergence, diffuse functions and later the 14 response solve. |
-| 12 | Induction and the limits of a point model | Build | 09 11 | H₂O dimer, Ne near HF · Recover the one-site limit and compare with a direct block solve. Separate induction from the total binding energy. |
 
 ### Response and analytic derivatives
 

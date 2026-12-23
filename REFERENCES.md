@@ -27,3 +27,12 @@ Consult the [PySCF methods paper](https://doi.org/10.1063/5.0006074) for the arc
 ## Experimental context
 
 The NIST Computational Chemistry Comparison and Benchmark Database provides [dipole magnitudes and measurement labels](https://cccbdb.nist.gov/diplistx.asp), a [quadrupole tutorial](https://cccbdb.nist.gov/quadrupolex.asp) and [experimental quadrupole data](https://cccbdb.nist.gov/quadlistx.asp). Record the species, electronic and vibrational state, origin and component before comparing. Benchmarks in this repository test computational reproducibility separately.
+
+## Electrostatics and induction
+
+| Chapter | Sources | Question for the reader |
+|---|---|---|
+| 09 | [Psi4 electrostatic probes](https://psicode.org/psi4manual/master/oeprop.html) and [PySCF point-charge derivatives](https://pyscf.org/pyscf_api_docs/pyscf.qmmm.html) | Which center is displaced, and does the reported vector represent a potential gradient or an electric field? |
+| 10 | [Hirshfeld, 1977](https://doi.org/10.1007/BF00549096), [Stone, 2005](https://doi.org/10.1021/ct050190%2B) and [HORTON-PART](https://github.com/LISA-partitioning-method/horton-part) | How are sites defined and how much of the atomic density is retained? The chapter's geometric weights are an independent teaching model. |
+| 11 | [Hait and Head-Gordon, 2018](https://doi.org/10.1039/C8CP03569E), [NIST polarizabilities](https://cccbdb.nist.gov/Pollistx.Asp) and [PySCF CPHF](https://pyscf.org/_modules/pyscf/scf/cphf.html) | Is the comparison at fixed nuclei and zero frequency? Is the quoted quantity a tensor component, average or volume? |
+| 12 | [Thole, 1981](https://doi.org/10.1016/0301-0104%2881%2985176-2), [Tinker polarization theory](https://tinkerdoc.readthedocs.io/en/latest/text/forcefield/polarize.html) and [Boys and Bernardi, 1970](https://doi.org/10.1080/00268977000101561) | What does short-range damping change? Which energy is corrected by adding ghost basis functions? |
