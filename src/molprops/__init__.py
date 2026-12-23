@@ -10,3 +10,7 @@ from .core import (stencil, occupied_match, orbital_space, singlet_blocks, pair_
 from .core import (normal_modes, inertia_constants, align_frame, match_modes,
                    ir_strengths, raman_measures, stokes_weights, band_profile,
                    wavelength_density, grid_levels, stretch_pt2, fermi_pair)
+from .core import (magnetic_drive, exchange_block, magnetic_response, magnetic_curvature,
+                   shielding_terms, shielding_axes, susceptibility, chemical_shift,
+                   conformer_populations, fit_shifts, ramsey_terms, coupling_hz, contact_mhz,
+                   spin_operators, spin_system, epr_sweep)

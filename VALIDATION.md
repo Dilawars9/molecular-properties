@@ -16,7 +16,7 @@ python tools/replay.py
 
 - The unit suite exercises numerical kernels including complex orbitals, charged translations and a molecular CO₂ regression. It also compares syntax trees of the reusable definitions with the copies embedded in the notebooks.
 - The export check rebuilds Markdown and figure bytes in memory from saved outputs. The link check resolves local paths and the repository targets behind Colab links. It does not sign into Google.
-- Replay starts a fresh Jupyter kernel per notebook with cleared outputs. It runs the scientific assertions and requires a live widget representation. It calls the figure function at a second setting and checks for a changed PNG. It leaves tracked files untouched. Browser layout and the hosted Colab environment need separate inspection. Chapters 13 and 15–24 repeat many small SCF calculations. Let the numerical cells finish before using their controls.
+- Replay starts a fresh Jupyter kernel per notebook with cleared outputs. It runs the scientific assertions and requires a live widget representation. It calls the figure function at a second setting and checks for a changed PNG. It leaves tracked files untouched. Browser layout and the hosted Colab environment need separate inspection. Chapters 13 and 15–29 repeat many small SCF calculations. Let the numerical cells finish before using their controls.
 - Floating-point differences are tested using explicit tolerances in the cells. Replay does not require pixel identity across platforms.
 
 ## Edit a chapter
@@ -44,6 +44,21 @@ python tools/check_published_math.py README.md THEORY.md chapters/*/[0-9][0-9]-*
 
 ## SCF extrapolation on different LAPACK builds
 
-During a small-field scan, SciPy's default symmetric eigensolver can signal an internal LAPACK error while PySCF diagonalizes the small DIIS history matrix. Chapters 13–24 use a local subclass of PySCF's closed-shell DIIS accelerator. It runs PySCF's usual implementation first. Only an internal linear algebra error in that extrapolation selects the alternate `evd` driver for the history matrix. The fallback retains PySCF's linear-dependence cutoff, SCF settings and electronic model. Unrelated failures propagate. The regression test exercises the fallback for regular and linearly dependent histories.
+During a small-field scan, SciPy's default symmetric eigensolver can signal an internal LAPACK error while PySCF diagonalizes the small DIIS history matrix. Chapters 13–30 use a local subclass of PySCF's SCF DIIS accelerator. It runs PySCF's usual implementation first. Only an internal linear algebra error in that extrapolation selects the alternate `evd` driver for the history matrix. The fallback retains PySCF's linear-dependence cutoff, SCF settings and electronic model. Unrelated failures propagate. The regression test exercises the fallback for regular and linearly dependent histories.
 
 The helper uses the history layout of the pinned PySCF version. Review [PySCF's DIIS implementation](https://github.com/pyscf/pyscf/blob/v2.15.0/pyscf/lib/diis.py) before changing versions.
+
+## Optional comparison with PySCF Properties
+
+The six magnetic notebooks run without the external properties extension. To regenerate the comparison values for Chapters 26, 27 and 29, use the reference environment and a separate temporary checkout of the extension. Run these commands from the repository root.
+
+```bash
+tempdir=$(mktemp -d)
+git clone https://github.com/pyscf/properties.git "$tempdir/properties"
+git -C "$tempdir/properties" checkout --detach 4eee5a430fb47eca5962f36fdcaf75c2b87e7ede
+PYSCF_EXT_PATH="$tempdir/properties" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python tools/magnetic_references.py
+```
+
+The script runs the extension's iterative solvers on the matched structures. The extension labels several modules under testing. The reference calculations share the integral backend with the chapters. Separate tests include a complex finite-field curvature, a local inverse-distance trace, isotope scaling and the zero-coupling limit. Automated replay uses the saved reference values and does not fetch the extension.
+
+The dense response matrices and four-index derivative integrals are designed for the listed molecules. Storage for a three-component AO derivative alone is about 24 times the fourth power of the AO count in bytes. Increasing basis size on TMS or benzene can exceed notebook memory. Keep the original sizes for the first run.

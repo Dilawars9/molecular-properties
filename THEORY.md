@@ -148,3 +148,37 @@ U^T H U=\mathrm{diag}(E_i),\qquad a'=U^Ta,\qquad
 ```
 
 The sum rule refers to squared amplitudes before energy-dependent factors. It is distinct from conservation of area under convolution. A useful diagnostic is to test each operation separately.
+
+## Which two magnetic perturbations are being differentiated?
+
+[25 · Magnetic response](chapters/05-magnetic-response/25-magnetic-gauge.md) · [26 · Magnetizability](chapters/05-magnetic-response/26-magnetizability.md) · [27 · Shielding](chapters/05-magnetic-response/27-nuclear-shielding.md)
+
+For the closed-shell orbital examples expand the energy using applied flux density B and nuclear magnetic moments. The bare nuclear Zeeman term is displayed separately. The last term represents an **indirect** interaction for one pair.
+
+```math
+E=E_0-\tfrac12 B^T\xi B-\sum_A B^T m_A+
+\sum_A B^T\sigma_A m_A+m_A^T K_{AB}m_B+\cdots.
+```
+
+| Variables | Derivative | Reading |
+|---|---|---|
+| Applied field twice | Negative of the magnetizability | The energy curvature is positive along a diamagnetic axis. |
+| Field and one nuclear moment | Electronic shielding after removing the bare nuclear term | Project along a field direction or take one third of the trace. |
+| Two different nuclear moments | Reduced coupling | Supply the two isotope factors and convert energy to frequency before quoting J in Hz. |
+
+At a real RHF reference write the field derivative of occupied coefficients as $iCU$. Orbital orthonormality fixes its occupied skew part. The induced spatial density is imaginary and has zero diagonal. The Hartree response vanishes while the exchange response remains. In a spin perturbation the opposite spin-density changes also cancel in the Hartree term, but now the separate spatial density derivatives are symmetric. Consequently the two exchange contractions change relative sign.
+
+```math
+L^\pm_{ai,bj}=(\epsilon_a-\epsilon_i)\delta_{ab}\delta_{ij}
+-(ab|ij)\mp(aj|ib).
+```
+
+[28 · Chemical shifts](chapters/05-magnetic-response/28-chemical-shifts.md) · [29 · Spin coupling](chapters/05-magnetic-response/29-spin-spin-couplings.md) · [30 · EPR](chapters/05-magnetic-response/30-electron-paramagnetic-resonance.md)
+
+Shifts require a reference for the same isotope. Rapid interconversion averages frequencies with thermodynamic populations. Couplings require a signed product of nuclear g factors. Hyperfine interactions instead couple a nuclear spin to an **electron** spin. In Chapter 30 magnetic fields are in tesla, hyperfine constants in MHz and spin matrices dimensionless.
+
+```math
+H_\mathrm{EPR}/h=(\mu_B/h)B^T g S-\sum_A(g_A\mu_N/h)B^T I_A+\sum_A S^T A_A I_A.
+```
+
+A density at a nucleus supplies a contact estimate. It cannot supply the spin–orbit correction to the g tensor. The measured environment and the orientation conventions of both tensors are part of a spectrum's inputs.

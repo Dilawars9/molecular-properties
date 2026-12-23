@@ -54,3 +54,14 @@ The tests use tolerances on physical quantities, matrix entries and residuals. A
 | 22 | CO₂ symmetric stretch activity 12.014 Å⁴/u and depolarization ratio 0.2040 | Static RHF/6-31G. The other vibrations have negligible Raman activity in this approximation. |
 | 23 | Acetone carbonyl mode around 2130 cm⁻¹. Water stick sum 180.32 km/mol. | Minimal basis for acetone. Compare areas over identical windows after transformation. |
 | 24 | HF fundamental 4266.77 cm⁻¹ from PT2 and 4271.50 cm⁻¹ on a grid. CO₂ cubic coupling magnitude 55.94 cm⁻¹. | The effective 53.31 cm⁻¹ coupling inferred from the published doublet is a separate reconstruction. |
+
+## Magnetic response checkpoints
+
+| Chapter | Result | Validation boundary |
+|---|---|---|
+| 25 | Water oxygen at RHF/cc-pVDZ, common origin on O 293.703 ppm, London 347.960 ppm | Translating molecule and common origin together leaves their relative coordinates unchanged. |
+| 26 | N₂ perpendicular and parallel −1.80381 and −3.76974 au. Benzene in-plane and normal −7.32742 and −24.93145 au. | Matched GIAO calculations with the iterative extension. The separate N₂ finite-field comparison uses ordinary AOs. |
+| 27 | Isotropic proton shielding in water, methane and ammonia 31.382, 31.614 and 32.123 ppm | Compare every equivalent site and check the full water tensor after translation. |
+| 28 | Two-site ethanol MAE about 4.50 ppm directly and 2.83 ppm calibrated | Reference scenario at 297.15 K and a gauche gap of 1 kJ/mol. This small holdout cannot establish transferable accuracy. |
+| 29 | HF 524.585 Hz. CH₃F C–F −66.130, C–H 163.450 and F–H 57.700 Hz | The independent comparison is for traces. The ordered DSO dyad uses a transpose relative to the extension on non-collinear pairs. |
+| 30 | Methyl proton contact about −113.26 MHz. Four model resonances near 332.90, 336.95, 341.00 and 345.05 mT. | UHF contact-only model with supplied g, 9.5 GHz and field along z. These are simulated lines. |

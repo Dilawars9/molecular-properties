@@ -7,7 +7,20 @@ import nbformat
 
 root = Path(__file__).resolve().parents[1]
 destination = root / "chapters"
+sections = {
+    6: "01-foundations",
+    12: "02-electrostatics",
+    18: "03-response-and-derivatives",
+    24: "04-vibrations-and-spectra",
+    30: "05-magnetic-response",
+}
 alt = {
+    "25": "Change in water shielding as the common gauge origin moves, with the London result for comparison",
+    "26": "Principal magnetizabilities and field direction response of benzene",
+    "27": "Water shielding along rotating field directions and its tensor components",
+    "28": "Ethanol carbon shifts from TMS referencing and a held-out calibration",
+    "29": "Contact, spin dipole and orbital contributions to a fluoromethane coupling",
+    "30": "Field-swept spin Hamiltonian spectrum and angle dependence of trapped nitric oxide",
     "19": "Water equilibrium and signed bending displacement with a harmonic energy profile",
     "20": "Matched water isotope frequencies and overlaps between Cartesian mode directions",
     "21": "Infrared sticks and dipole change along a water normal mode",
@@ -115,8 +128,12 @@ def main():
                             raise RuntimeError(f"Inspect widget output in {path}")
                         cell.outputs = []
             nbformat.write(book, path)
+        number = int(path.stem[:2])
+        section = next((folder for last, folder in sections.items() if number <= last), None)
+        if section is None:
+            parser.error(f"Define a section for Chapter {number}")
         for name, data in render(path).items():
-            file = destination / ("01-foundations" if int(path.stem[:2]) <= 6 else "02-electrostatics" if int(path.stem[:2]) <= 12 else "03-response-and-derivatives" if int(path.stem[:2]) <= 18 else "04-vibrations-and-spectra") / name
+            file = destination / section / name
             if args.check:
                 if not file.exists() or file.read_bytes() != data:
                     raise SystemExit(f"Out of date: {name}")

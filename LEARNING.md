@@ -13,6 +13,7 @@ Bring basic matrix algebra, a working knowledge of orbital coefficients and the 
 - **Analytic response** · 11 → 13 → 14 → 15 → 16. Compare finite fields with orbital response and decide when the adjoint saves work.
 - **Forces and curvature** · 06 → 14 → 17 → 18. Trace the moving overlap, the grid and the external null space.
 - **Vibrational spectroscopy** · 18 → 19 → 20, then 07 → 21 and 14 → 22. Compare what IR and Raman measure before combining line strengths with profiles in 23 and nuclear levels in 24.
+- **Magnetic response** · 04 → 14 → 25. Follow 26 for the molecular response, 27 → 28 for NMR assignments, 29 for coupling mechanisms and 30 for open-shell spectroscopy.
 
 ## Published chapters
 
@@ -42,6 +43,12 @@ Bring basic matrix algebra, a working knowledge of orbital coefficients and the 
 | [22 · Raman activities and polarization](chapters/04-vibrations-and-spectra/22-raman-activities.md) | Rotate a Raman analyzer and change the laser | [ipynb](notebooks/22-raman-activities.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/22-raman-activities.ipynb) |
 | [23 · From sticks to measured spectra](chapters/04-vibrations-and-spectra/23-spectral-lineshapes.md) | Broaden water and acetone bands at fixed integrated intensity | [ipynb](notebooks/23-spectral-lineshapes.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/23-spectral-lineshapes.ipynb) |
 | [24 · Anharmonicity and resonances](chapters/04-vibrations-and-spectra/24-anharmonicity-and-resonances.md) | Tune a Fermi resonance and follow the borrowed intensity | [ipynb](notebooks/24-anharmonicity-and-resonances.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/24-anharmonicity-and-resonances.ipynb) |
+| [25 · Magnetic perturbations and gauge origin](chapters/05-magnetic-response/25-magnetic-gauge.md) | Translate water and benzene and move the gauge origin | [ipynb](notebooks/25-magnetic-gauge.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/25-magnetic-gauge.ipynb) |
+| [26 · Magnetizability tensors](chapters/05-magnetic-response/26-magnetizability.md) | Rotate a magnetic field around N₂ and benzene | [ipynb](notebooks/26-magnetizability.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/26-magnetizability.ipynb) |
+| [27 · Absolute nuclear shielding](chapters/05-magnetic-response/27-nuclear-shielding.md) | Select a nucleus in H₂O, CH₄ or NH₃ | [ipynb](notebooks/27-nuclear-shielding.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/27-nuclear-shielding.ipynb) |
+| [28 · From shielding to chemical shift](chapters/05-magnetic-response/28-chemical-shifts.md) | Predict ethanol carbon shifts with a TMS reference | [ipynb](notebooks/28-chemical-shifts.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/28-chemical-shifts.ipynb) |
+| [29 · Indirect nuclear spin couplings](chapters/05-magnetic-response/29-spin-spin-couplings.md) | Resolve the four Ramsey terms for HF and CH₃F | [ipynb](notebooks/29-spin-spin-couplings.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/29-spin-spin-couplings.ipynb) |
+| [30 · Electron paramagnetic resonance](chapters/05-magnetic-response/30-electron-paramagnetic-resonance.md) | Rotate the field in spectra of methyl and trapped NO | [ipynb](notebooks/30-electron-paramagnetic-resonance.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/30-electron-paramagnetic-resonance.ipynb) |
 
 ## Check your understanding
 
@@ -189,20 +196,45 @@ HF, CO₂, water dimer · [19](chapters/04-vibrations-and-spectra/19-harmonic-mo
 
 Fit a hydrogen fluoride potential and compare perturbative corrections with a grid solution. Calculate a CO₂ cubic interaction and independently reconstruct a published doublet. Diagnose the limitations of a constrained dimer curvature.
 
-## Planned chapters 25–60
+### [25 · Magnetic perturbations and gauge origin](chapters/05-magnetic-response/25-magnetic-gauge.md)
+
+H₂O, benzene · [04](chapters/01-foundations/04-frames-and-origins.md) · [14](chapters/03-response-and-derivatives/14-coupled-perturbed-hf.md)
+
+Derive the phase of a London orbital and solve the imaginary response problem. Compare translation with a change of gauge at several water basis sizes and check a benzene carbon.
+
+### [26 · Magnetizability tensors](chapters/05-magnetic-response/26-magnetizability.md)
+
+N₂, benzene · [25](chapters/05-magnetic-response/25-magnetic-gauge.md)
+
+Rebuild explicit and relaxed magnetic energy derivatives. Check a common-gauge curvature with a complex finite-field calculation, then convert GIAO tensors to molar susceptibility.
+
+### [27 · Absolute nuclear shielding](chapters/05-magnetic-response/27-nuclear-shielding.md)
+
+H₂O, CH₄, NH₃ · [25](chapters/05-magnetic-response/25-magnetic-gauge.md)
+
+Reuse one field solution for all nuclei. Recover a trace from the inverse-distance potential, compare symmetry-related protons and separate basis sensitivity from origin invariance.
+
+### [28 · From shielding to chemical shift](chapters/05-magnetic-response/28-chemical-shifts.md)
+
+Ethanol, acetone, TMS · [27](chapters/05-magnetic-response/27-nuclear-shielding.md)
+
+Build TMS, calculate isotope-specific references and fit four training sites. Predict ethanol CH₃ and CH₂ as a held-out molecule and vary a model gauche free energy.
+
+### [29 · Indirect nuclear spin couplings](chapters/05-magnetic-response/29-spin-spin-couplings.md)
+
+HF, CH₃F · [25](chapters/05-magnetic-response/25-magnetic-gauge.md) · [27](chapters/05-magnetic-response/27-nuclear-shielding.md)
+
+Use separate orbital and spin response matrices and a numerical DSO integral. Test reversed pairs, compare with the PySCF extension, change hydrogen contraction and inspect gas-phase signs.
+
+### [30 · Electron paramagnetic resonance](chapters/05-magnetic-response/30-electron-paramagnetic-resonance.md)
+
+CH₃ radical, NO · [25](chapters/05-magnetic-response/25-magnetic-gauge.md) · [27](chapters/05-magnetic-response/27-nuclear-shielding.md)
+
+Calculate methyl contact densities from UHF. Construct spin matrices, import specialist g values and a trapped-NO hyperfine model, and simulate field sweeps in two planes. Check the free-spin and spectator-spin limits.
+
+## Planned chapters 31–60
 
 The following are proposed experiments. **Build** means implementing the central algorithm here. **Hybrid** combines a local implementation with a specialist calculation. **Specialist** uses a dedicated program and focuses on interpretation and independent checks. Each row describes the intended test before the chapter can be published.
-
-### Magnetic response
-
-| No. | Topic | Approach | Prerequisites | Molecular test |
-|---|---|---|---|---|
-| 25 | Magnetic perturbations and gauge origin | Hybrid | 04 14 | H₂O, benzene · Translate the molecule and vary gauge origin independently. Compare totals at several basis sizes. |
-| 26 | Magnetizability tensors | Hybrid | 25 | N₂, benzene · Test linear-molecule symmetry and signs. Compare with a matched benchmark, retaining the diamagnetic convention. |
-| 27 | Absolute nuclear shielding | Hybrid | 25 | H₂O, CH₄, NH₃ · Test equivalent nuclei, translation and basis convergence. Cross-check an independent GIAO calculation. |
-| 28 | From shielding to chemical shift | Build | 27 | Ethanol, acetone, TMS · Validate by held-out molecule with solvent, temperature, stereochemical assignment and reference recorded. |
-| 29 | Indirect nuclear spin couplings | Hybrid | 25 27 | HF, CH₃F · Check pair reciprocity, isotope scaling and units. Match published signs and element-specific basis conventions. |
-| 30 | Electron paramagnetic resonance | Specialist | 25 27 | CH₃ radical, NO · Check the free-spin and zero-coupling limits, equivalent protons and isotope labels. Require a specialist reference for spin–orbit terms. |
 
 ### Optical and nonlinear properties
 

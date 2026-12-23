@@ -6,7 +6,7 @@
 
 [![Open Chapter 01 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/01-measuring-properties.ipynb) [![Validation](https://github.com/Dilawars9/molecular-properties/actions/workflows/validation.yml/badge.svg)](https://github.com/Dilawars9/molecular-properties/actions/workflows/validation.yml)
 
-**24 complete chapters** · [01–06 Foundations](chapters/01-foundations) · [07–12 Electrostatics and induction](chapters/02-electrostatics) · [13–18 Response and derivatives](chapters/03-response-and-derivatives) · [19–24 Vibrations and spectra](chapters/04-vibrations-and-spectra)
+**30 complete chapters** · [01–06 Foundations](chapters/01-foundations) · [07–12 Electrostatics and induction](chapters/02-electrostatics) · [13–18 Response and derivatives](chapters/03-response-and-derivatives) · [19–24 Vibrations and spectra](chapters/04-vibrations-and-spectra) · [25–30 Magnetic response](chapters/05-magnetic-response)
 
 ## What do molecular properties tell us?
 
@@ -63,6 +63,25 @@ Take CO₂. A symmetric stretch moves the two oxygens away from the carbon toget
 
 **What is calculated here?** PySCF supplies the stationary electronic states, derivative integrals and response building blocks. The notebooks implement mass projection, mode matching, IR and Raman contractions, spectral profiles and nuclear solvers in readable Python. Chapter 24 uses published energies for one explicitly labeled reconstruction alongside a separately calculated coupling. Each notebook includes a static figure for GitHub, live controls, numerical checks and readings.
 
+## What changes in a magnetic field?
+
+A field can drive an orbital current, change the field at a nucleus or separate electron spin levels. The new experiments follow those effects to three different measurements. Magnetic susceptibility describes the sample's response. Nuclear magnetic resonance (NMR) resolves local environments and interactions between nuclei. Electron paramagnetic resonance (EPR) probes unpaired electrons.
+
+| Concept or property | What it means | Experiment to run |
+|---|---|---|
+| [Gauge origin and London orbitals](chapters/05-magnetic-response/25-magnetic-gauge.md) | Different vector potentials can describe the same uniform field. A finite orbital basis may introduce a dependence on the arbitrary origin. A phase on each basis function restores the required transformation. | Move the origin and the nuclei separately. Watch the oxygen shielding in water or a benzene carbon. |
+| [Magnetizability](chapters/05-magnetic-response/26-magnetizability.md) | The induced molecular magnetic moment per applied field. Negative components mean the induced moment opposes the field along that axis. Molar susceptibility also includes the magnetic constant and Avogadro's number. | Turn the field from the benzene plane to its normal. Check the sign with a separate energy curvature in nitrogen. |
+| [Absolute shielding](chapters/05-magnetic-response/27-nuclear-shielding.md) | A local tensor describes how electronic response changes the field at one nucleus. Its orientational mean is one third of the trace. | Compare methane's nearly isotropic carbon with a proton, then switch to ammonia and water. |
+| [Chemical shift](chapters/05-magnetic-response/28-chemical-shifts.md) | The resonance frequency relative to a standard for the same isotope, expressed in ppm. Conformations, environment and calibration all influence predictions. | Compute tetramethylsilane (TMS), fit three training molecules and test both ethanol carbon sites. |
+| [Indirect spin coupling](chapters/05-magnetic-response/29-spin-spin-couplings.md) | An electron-mediated interaction between nuclear spins, usually reported as an isotropic coupling in Hz. Contact, spin dipole and two orbital terms can reinforce or cancel. | Compare the signs of C–F and C–H in fluoromethane. Replace a proton by deuterium at fixed geometry. |
+| [Electron paramagnetic resonance](chapters/05-magnetic-response/30-electron-paramagnetic-resonance.md) | The g tensor sets the field scale for the transition. Hyperfine interactions split the resonance according to nearby nuclear spins. | Resolve four methyl features and rotate the field between two planes for trapped nitric oxide. |
+
+![Origin dependence of a common-gauge water shielding and the origin-independent London value](chapters/05-magnetic-response/figures/25-magnetic-gauge-1.png)
+
+**Start with the puzzle.** [Move the gauge origin in Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/25-magnetic-gauge.ipynb). The oxygen stays fixed. Its common-gauge prediction changes while the London value stays constant. Then [select a nucleus](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/27-nuclear-shielding.ipynb) to see a genuine directional dependence as the applied field rotates.
+
+**What is calculated and what is supplied?** Chapters 25–29 implement the response matrices, contractions and post-processing with PySCF integrals. An [optional reference script](tools/magnetic_references.py) checks selected results against a pinned PySCF Properties implementation. Chapter 30 calculates methyl contact density and diagonalizes the spin Hamiltonian. It uses published g values and trapped-NO hyperfine parameters. The [molecular inputs](molecules/README.md) and [numerical checkpoints](benchmarks/README.md) distinguish model calculations from experimental comparisons.
+
 ## Choose an experiment
 
 Start with [Chapter 01](chapters/01-foundations/01-measuring-properties.md) for the conventions. If you already know Hartree–Fock, try [Chapter 07](chapters/02-electrostatics/07-permanent-dipoles.md) and recover the same dipole from atomic orbitals, grid samples and energy derivatives. For a question about correlation, start with [Chapter 03](chapters/01-foundations/03-reduced-densities.md).
@@ -71,7 +90,7 @@ Start with [Chapter 01](chapters/01-foundations/01-measuring-properties.md) for 
 
 *In minimal-basis H₂ the restricted determinant keeps two electrons in one orbital. The exact finite-basis singlet develops two comparable occupations as the bond stretches. [Move the bond length in Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/03-reduced-densities.ipynb).*
 
-## Read or run Chapters 01–24
+## Read or run Chapters 01–30
 
 Chapter links open the full derivations, Python cells, numerical results, figures, exercises and source references on GitHub. Notebook links open the executed files. In Colab use a fresh CPU runtime and **Run all** to enable the controls. Each notebook includes its own functions and molecular inputs.
 
@@ -101,6 +120,12 @@ Chapter links open the full derivations, Python cells, numerical results, figure
 | [22 · Raman activities and polarization](chapters/04-vibrations-and-spectra/22-raman-activities.md) | Rotate a Raman analyzer and change the laser | [ipynb](notebooks/22-raman-activities.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/22-raman-activities.ipynb) |
 | [23 · From sticks to measured spectra](chapters/04-vibrations-and-spectra/23-spectral-lineshapes.md) | Broaden water and acetone bands at fixed integrated intensity | [ipynb](notebooks/23-spectral-lineshapes.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/23-spectral-lineshapes.ipynb) |
 | [24 · Anharmonicity and resonances](chapters/04-vibrations-and-spectra/24-anharmonicity-and-resonances.md) | Tune a Fermi resonance and follow the borrowed intensity | [ipynb](notebooks/24-anharmonicity-and-resonances.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/24-anharmonicity-and-resonances.ipynb) |
+| [25 · Magnetic perturbations and gauge origin](chapters/05-magnetic-response/25-magnetic-gauge.md) | Translate water and benzene and move the gauge origin | [ipynb](notebooks/25-magnetic-gauge.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/25-magnetic-gauge.ipynb) |
+| [26 · Magnetizability tensors](chapters/05-magnetic-response/26-magnetizability.md) | Rotate a magnetic field around N₂ and benzene | [ipynb](notebooks/26-magnetizability.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/26-magnetizability.ipynb) |
+| [27 · Absolute nuclear shielding](chapters/05-magnetic-response/27-nuclear-shielding.md) | Select a nucleus in H₂O, CH₄ or NH₃ | [ipynb](notebooks/27-nuclear-shielding.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/27-nuclear-shielding.ipynb) |
+| [28 · From shielding to chemical shift](chapters/05-magnetic-response/28-chemical-shifts.md) | Predict ethanol carbon shifts with a TMS reference | [ipynb](notebooks/28-chemical-shifts.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/28-chemical-shifts.ipynb) |
+| [29 · Indirect nuclear spin couplings](chapters/05-magnetic-response/29-spin-spin-couplings.md) | Resolve the four Ramsey terms for HF and CH₃F | [ipynb](notebooks/29-spin-spin-couplings.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/29-spin-spin-couplings.ipynb) |
+| [30 · Electron paramagnetic resonance](chapters/05-magnetic-response/30-electron-paramagnetic-resonance.md) | Rotate the field in spectra of methyl and trapped NO | [ipynb](notebooks/30-electron-paramagnetic-resonance.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/30-electron-paramagnetic-resonance.ipynb) |
 
 ## Follow the electrostatics experiments
 
@@ -124,7 +149,7 @@ Chapter links open the full derivations, Python cells, numerical results, figure
 
 PySCF supplies Gaussian integrals, SCF orbitals and reference solvers. Libxc supplies local functional derivatives. Chapter 17 uses PySCF’s grid-weight derivatives. Chapter 18 uses its explicit Fock derivatives and partial electronic Hessian. You assemble quantities such as the spin density, two-electron configuration Hamiltonian, reduced resolvent and Cartesian moments. The [numerical kernels](src/molprops/core.py) are also available for reuse. A test checks their definitions against the standalone notebooks.
 
-- [Learning guide and 60-chapter roadmap](LEARNING.md) covers prerequisites, checkpoints and the planned sections. Chapters 25–60 are future work.
+- [Learning guide and 60-chapter roadmap](LEARNING.md) covers prerequisites, checkpoints and the planned sections. Chapters 31–60 are planned.
 - [Theory and conventions](THEORY.md) connects the equations to array shapes and implementation choices.
 - [Geometry records](molecules/README.md) and [numerical checkpoints](benchmarks/README.md) specify what to reproduce.
 - [Research exercises](RESEARCH.md) propose controlled extensions with diagnostic tests.

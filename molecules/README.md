@@ -59,3 +59,16 @@ Chapter 18 displaces each stationary geometry along all nine Cartesian coordinat
 | 20 | HDO, D₂O | Replace hydrogen masses by 2.01410177812 u at the positive and/or negative x sites. Keep electronic charges and Cartesian force constants. |
 | 23 | Water and acetone | Water as above. In acetone place oxygen first, the carbonyl carbon second and build two methyl groups from tetrahedral directions. Optimize all ten atoms at RHF/STO-3G. |
 | 24 | ¹H¹⁹F, CO₂, (H₂O)₂ | Minimize the HF bond at RHF/cc-pVDZ. Sample from 0.65 bohr inward to 1.15 bohr outward. Use RHF/6-31G for CO₂ and two rigid waters. Point a donor O–H along +z and rotate the acceptor by 25° about y. Vary only O···O separation. |
+
+## Magnetic response and spin systems
+
+The notebooks generate the coordinates from the following parameters. Geometry inputs are in ångström and magnetic gauge origins are in bohr. All sites use the stated basis unless a sensitivity experiment changes it.
+
+| Chapter | Molecular input | Model and interpretation |
+|---|---|---|
+| 25 | H₂O, O–H 0.9572 and angle 104.5°. Benzene in xy with C and H radii 1.397 and 2.483. | RHF. Water STO-3G, 6-31G and cc-pVDZ. Benzene STO-3G. The common origin scan follows (0.8, 0, 0.6). |
+| 26 | N₂ centered on z with bond length 1.09770. Same benzene as 25. | RHF/cc-pVDZ for nitrogen. London tensors and a separate common-origin finite-field N₂ check. |
+| 27 | Water as in 25, tetrahedral CH₄ with C–H 1.087 and pyramidal NH₃ with N–H 1.012 and angle 106.7°. | RHF/cc-pVDZ comparison with a four-basis survey on water. Central atom first. |
+| 28 | Idealized TMS (Si–C 1.87), methanol, acetonitrile, acetone and ethanol. C–H 1.09, ethanol C–C 1.51 and C–O 1.43. | Gas-phase RHF/STO-3G. Compare with carbon shifts in CDCl₃. Ethanol torsions 180°, +60°, −60°. The adjustable per-member free energy gap is a scenario input. |
+| 29 | HF 0.917 and CH₃F with C–F 1.382, C–H 1.09, ideal tetrahedral directions. | RHF/cc-pVDZ including a second HF solve with uncontracted H. The isotope test holds the electronic model fixed. |
+| 30 | Planar ¹²CH₃ with C–H 1.079, spin doublet. Trapped ¹⁴N¹⁶O is a separate spin model with no gas-phase geometry. | UHF/cc-pVDZ contact estimate for methyl. Both examples use published g values. NO uses reported hyperfine magnitudes with the unresolved first component set to zero, coaxial tensors and no quadrupole term. |
