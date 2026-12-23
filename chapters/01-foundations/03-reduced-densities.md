@@ -269,6 +269,6 @@ _ = widgets.interact(bond_view,R=widgets.FloatSlider(value=2.4,min=.6,max=3.2,st
 
 **Exercise.** Replace STO-3G by cc-pVDZ. Why might the smaller plotted occupation now appear to violate the count? The sweep unpacks just two eigenvalues. Sum the tail explicitly and plot it as a third curve. Keep the full trace check. At large separation the singlet and triplet become close, so inspect the gap and exchange symmetry before assigning the state.
 
-**Source tour.** Follow [PySCF's direct spin solver and RDM reordering](https://pyscf.org/_modules/pyscf/fci/direct_spin1.html#make_rdm12) and [AO to MO integral transformations](https://pyscf.org/user/ao2mo.html). Compare with the discussion of expectation values in [Helgaker et al.](https://doi.org/10.1021/cr2002239).
+**Source tour.** Follow [PySCF's direct spin solver and RDM reordering](https://pyscf.org/_modules/pyscf/fci/direct_spin1.html#make_rdm12) and [AO to MO integral transformations](https://pyscf.org/contributor/ao2mo_developer.html). Compare with the discussion of expectation values in [Helgaker et al.](https://doi.org/10.1021/cr2002239).
 
 [02 · From orbital coefficients to charge and spin](https://github.com/Dilawars9/molecular-properties/blob/main/chapters/01-foundations/02-orbital-density.md) · [All chapters](https://github.com/Dilawars9/molecular-properties/blob/main/LEARNING.md) · [04 · Rotate the molecule or move the origin?](https://github.com/Dilawars9/molecular-properties/blob/main/chapters/01-foundations/04-frames-and-origins.md)

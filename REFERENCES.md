@@ -19,7 +19,7 @@ Consult the [PySCF methods paper](https://doi.org/10.1063/5.0006074) for the arc
 |---|---|---|
 | 01, 02, 07 | [scf.hf](https://pyscf.org/_modules/pyscf/scf/hf.html) | Occupation weighting, signs and units in `make_rdm1` and `dip_moment` |
 | 02, 07 | [numint](https://pyscf.org/_modules/pyscf/dft/numint.html) and [gen_grid](https://pyscf.org/_modules/pyscf/dft/gen_grid.html) | AO axes, weights, blocks and density evaluation |
-| 03 | [AO transformations](https://pyscf.org/user/ao2mo.html) and [direct_spin1](https://pyscf.org/_modules/pyscf/fci/direct_spin1.html) | Packed integrals, CI vector layout and reordered RDMs |
+| 03 | [AO transformations](https://pyscf.org/contributor/ao2mo_developer.html) and [direct_spin1](https://pyscf.org/_modules/pyscf/fci/direct_spin1.html) | Packed integrals, CI vector layout and reordered RDMs |
 | 04, 08 | [Molecule API](https://pyscf.org/pyscf_api_docs/pyscf.gto.html) and [quad_moment](https://pyscf.org/_modules/pyscf/scf/hf.html#quad_moment) | Two different origin contexts and the trace subtraction |
 | 05 | [cphf](https://pyscf.org/_modules/pyscf/scf/cphf.html) | Where the induced potential enters a coupled solve |
 | 06 | [grad.rhf](https://pyscf.org/_modules/pyscf/grad/rhf.html) | Bra-only derivatives, total core derivatives and energy weighting |
