@@ -43,3 +43,14 @@ Revisit [the research exercises](../RESEARCH.md) to test whether apparent agreem
 | 18 | RHF/6-31G stationary water and carbon dioxide | Water has six independent external directions. CO₂ has five, with a repeated internal bending curvature near 0.21355 hartree per bohr squared. |
 
 The tests use tolerances on physical quantities, matrix entries and residuals. A solver iteration count, an arbitrary MO phase or a particular basis within a degenerate eigenspace is not a reference value.
+
+## Vibrational checkpoints
+
+| Chapter | Numerical result | What limits the comparison |
+|---|---|---|
+| 19 | Water modes at 1737.01, 3988.50 and 4145.43 cm⁻¹. The CO₂ bend occurs twice at 656.57 cm⁻¹. | Compare PySCF projectors with the same isotope masses. |
+| 20 | HDO modes at 1524.60, 2950.88 and 4071.73 cm⁻¹ | Either site yields the same frequencies. The signed displacement vectors depend on labeling. |
+| 21 | CO₂ asymmetric stretch about 918.78 km/mol. Each bend about 67.16 km/mol. | Check the complete Cartesian tensor before squaring. |
+| 22 | CO₂ symmetric stretch activity 12.014 Å⁴/u and depolarization ratio 0.2040 | Static RHF/6-31G. The other vibrations have negligible Raman activity in this approximation. |
+| 23 | Acetone carbonyl mode around 2130 cm⁻¹. Water stick sum 180.32 km/mol. | Minimal basis for acetone. Compare areas over identical windows after transformation. |
+| 24 | HF fundamental 4266.77 cm⁻¹ from PT2 and 4271.50 cm⁻¹ on a grid. CO₂ cubic coupling magnitude 55.94 cm⁻¹. | The effective 53.31 cm⁻¹ coupling inferred from the published doublet is a separate reconstruction. |

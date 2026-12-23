@@ -50,3 +50,12 @@ Positions in this table refer to the geometry definitions above unless a station
 | 18 | H₂O and CO₂, RHF/6-31G | Solve symmetry-reduced stationarity equations. Initial water H positions are (±1.43, 0, 1.10) bohr and initial CO₂ oxygen positions are (0, 0, ±2.18) bohr. The central atom is at the origin. |
 
 Chapter 18 displaces each stationary geometry along all nine Cartesian coordinates. Do not reuse the original unoptimized coordinates to check for rotational zero modes.
+
+## Isotopes and vibrational surfaces
+
+| Chapter | System | Construction |
+|---|---|---|
+| 19–22 | H₂O, CO₂ | Re-solve Chapter 18 stationarity conditions at RHF/6-31G. Coordinates in bohr, water in xz, CO₂ along z, central atom first. Use ¹H, ¹²C and ¹⁶O masses. |
+| 20 | HDO, D₂O | Replace hydrogen masses by 2.01410177812 u at the positive and/or negative x sites. Keep electronic charges and Cartesian force constants. |
+| 23 | Water and acetone | Water as above. In acetone place oxygen first, the carbonyl carbon second and build two methyl groups from tetrahedral directions. Optimize all ten atoms at RHF/STO-3G. |
+| 24 | ¹H¹⁹F, CO₂, (H₂O)₂ | Minimize the HF bond at RHF/cc-pVDZ. Sample from 0.65 bohr inward to 1.15 bohr outward. Use RHF/6-31G for CO₂ and two rigid waters. Point a donor O–H along +z and rotate the acceptor by 25° about y. Vary only O···O separation. |

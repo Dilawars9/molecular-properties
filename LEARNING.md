@@ -12,6 +12,7 @@ Bring basic matrix algebra, a working knowledge of orbital coefficients and the 
 - **Induction** · 05 → 07 → 09 → 11 → 12. Distinguish an isolated field, a single-site response and mutual polarization. Check the stability of the energy before interpreting a converged solve.
 - **Analytic response** · 11 → 13 → 14 → 15 → 16. Compare finite fields with orbital response and decide when the adjoint saves work.
 - **Forces and curvature** · 06 → 14 → 17 → 18. Trace the moving overlap, the grid and the external null space.
+- **Vibrational spectroscopy** · 18 → 19 → 20, then 07 → 21 and 14 → 22. Compare what IR and Raman measure before combining line strengths with profiles in 23 and nuclear levels in 24.
 
 ## Published chapters
 
@@ -35,6 +36,12 @@ Bring basic matrix algebra, a working knowledge of orbital coefficients and the 
 | [16 · Adjoints, Lagrangians and Z-vectors](chapters/03-response-and-derivatives/16-adjoints-and-z-vectors.md) | Check nine derivatives of electronic size in LiH and CO | [ipynb](notebooks/16-adjoints-and-z-vectors.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/16-adjoints-and-z-vectors.ipynb) |
 | [17 · Analytical molecular forces](chapters/03-response-and-derivatives/17-analytical-forces.md) | Remove one force term in H₂O or NH₃ | [ipynb](notebooks/17-analytical-forces.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/17-analytical-forces.ipynb) |
 | [18 · Nuclear response and Cartesian Hessians](chapters/03-response-and-derivatives/18-cartesian-hessians.md) | Inspect atom-pair curvatures in H₂O and CO₂ | [ipynb](notebooks/18-cartesian-hessians.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/18-cartesian-hessians.ipynb) |
+| [19 · Harmonic normal modes](chapters/04-vibrations-and-spectra/19-harmonic-modes.md) | Play the signed bends and stretches of water and CO₂ | [ipynb](notebooks/19-harmonic-modes.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/19-harmonic-modes.ipynb) |
+| [20 · Isotopes, rotations and mode tracking](chapters/04-vibrations-and-spectra/20-isotopes-and-mode-tracking.md) | Substitute H or D and follow the stretch pair | [ipynb](notebooks/20-isotopes-and-mode-tracking.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/20-isotopes-and-mode-tracking.ipynb) |
+| [21 · Infrared intensities](chapters/04-vibrations-and-spectra/21-infrared-intensities.md) | Link an IR band to its dipole derivative | [ipynb](notebooks/21-infrared-intensities.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/21-infrared-intensities.ipynb) |
+| [22 · Raman activities and polarization](chapters/04-vibrations-and-spectra/22-raman-activities.md) | Rotate a Raman analyzer and change the laser | [ipynb](notebooks/22-raman-activities.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/22-raman-activities.ipynb) |
+| [23 · From sticks to measured spectra](chapters/04-vibrations-and-spectra/23-spectral-lineshapes.md) | Broaden water and acetone bands at fixed integrated intensity | [ipynb](notebooks/23-spectral-lineshapes.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/23-spectral-lineshapes.ipynb) |
+| [24 · Anharmonicity and resonances](chapters/04-vibrations-and-spectra/24-anharmonicity-and-resonances.md) | Tune a Fermi resonance and follow the borrowed intensity | [ipynb](notebooks/24-anharmonicity-and-resonances.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/24-anharmonicity-and-resonances.ipynb) |
 
 ## Check your understanding
 
@@ -146,20 +153,45 @@ H₂O, CO₂ · [14](chapters/03-response-and-derivatives/14-coupled-perturbed-h
 
 Reconstruct selected RHF Hessian blocks using first-order orbitals. Compute the full matrix by differencing gradients and compare the assembled result with PySCF. Compare to PySCF Hessians and test symmetry. At a stationary geometry check the external-mode null space.
 
-## Planned chapters 19–60
+### [19 · Harmonic normal modes](chapters/04-vibrations-and-spectra/19-harmonic-modes.md)
+
+H₂O, CO₂ · [18](chapters/03-response-and-derivatives/18-cartesian-hessians.md)
+
+Remove mass-weighted translations and rotations by SVD. Check mode normalization, the full eigen-residual and frequency-cluster projectors against PySCF. Explain why the two CO₂ bends need a subspace comparison.
+
+### [20 · Isotopes, rotations and mode tracking](chapters/04-vibrations-and-spectra/20-isotopes-and-mode-tracking.md)
+
+H₂O, HDO, D₂O · [19](chapters/04-vibrations-and-spectra/19-harmonic-modes.md)
+
+Predict small isotope shifts by differentiating the generalized eigenproblem. Recompute the principal moments and rotational constants. Register two frames and match individual vibrations in one metric, then rotate an entire degenerate pair.
+
+### [21 · Infrared intensities](chapters/04-vibrations-and-spectra/21-infrared-intensities.md)
+
+H₂O, CO₂ · [07](chapters/02-electrostatics/07-permanent-dipoles.md) · [19](chapters/04-vibrations-and-spectra/19-harmonic-modes.md)
+
+Construct the atomic polar tensor from nuclei, orbital response and moving basis terms. Check every component at displaced geometries and derive the km/mol factor. Find the CO₂ stretch with zero intensity.
+
+### [22 · Raman activities and polarization](chapters/04-vibrations-and-spectra/22-raman-activities.md)
+
+H₂O, CO₂ · [14](chapters/03-response-and-derivatives/14-coupled-perturbed-hf.md) · [19](chapters/04-vibrations-and-spectra/19-harmonic-modes.md)
+
+Differentiate a three-direction coupled response solve and cross-check one element with finite fields. Derive the isotropic and anisotropic contributions, then predict how the analyzer angle and laser affect the measured power.
+
+### [23 · From sticks to measured spectra](chapters/04-vibrations-and-spectra/23-spectral-lineshapes.md)
+
+H₂O, acetone · [21](chapters/04-vibrations-and-spectra/21-infrared-intensities.md) · [22](chapters/04-vibrations-and-spectra/22-raman-activities.md)
+
+Optimize acetone and assign the carbonyl stretch from the bond length derivative. Convolve normalized profiles with an instrument function. Account for missing tails, stimulated emission and the wavelength Jacobian.
+
+### [24 · Anharmonicity and resonances](chapters/04-vibrations-and-spectra/24-anharmonicity-and-resonances.md)
+
+HF, CO₂, water dimer · [19](chapters/04-vibrations-and-spectra/19-harmonic-modes.md) · [23](chapters/04-vibrations-and-spectra/23-spectral-lineshapes.md)
+
+Fit a hydrogen fluoride potential and compare perturbative corrections with a grid solution. Calculate a CO₂ cubic interaction and independently reconstruct a published doublet. Diagnose the limitations of a constrained dimer curvature.
+
+## Planned chapters 25–60
 
 The following are proposed experiments. **Build** means implementing the central algorithm here. **Hybrid** combines a local implementation with a specialist calculation. **Specialist** uses a dedicated program and focuses on interpretation and independent checks. Each row describes the intended test before the chapter can be published.
-
-### Vibrations and spectra
-
-| No. | Topic | Approach | Prerequisites | Molecular test |
-|---|---|---|---|---|
-| 19 | Harmonic normal modes | Build | 18 | H₂O, CO₂ · Recover three water and four linear CO₂ modes, counting degeneracies. Check PySCF with identical masses. |
-| 20 | Isotopes and mode tracking | Build | 19 | H₂O, HDO, D₂O · Verify uniform mass scaling and compare degenerate subspaces. Keep the Born–Oppenheimer limitation visible. |
-| 21 | Infrared intensities | Build | 07 19 | H₂O, CO₂ · Compare analytic and displaced derivatives with identical masses. Test charge conservation and the inactive CO₂ symmetric stretch. |
-| 22 | Raman activities and polarization | Build | 14 19 | H₂O, CO₂ · Test mode sign and rotational invariance. Compare analytic data when available. Separate activities from laser-dependent intensities. |
-| 23 | From sticks to measured spectra | Build | 21 22 | H₂O, acetone · Conserve integrated area with the proper Jacobian. Label phase, scaling and frequency assignment. |
-| 24 | Anharmonicity and resonances | Hybrid | 19 23 | HF, CO₂, water dimer · Compare selected bands with a VPT2 or GVPT2 reference. Follow near-resonant states and flag floppy modes. |
 
 ### Magnetic response
 

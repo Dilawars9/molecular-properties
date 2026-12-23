@@ -16,7 +16,7 @@ python tools/replay.py
 
 - The unit suite exercises numerical kernels including complex orbitals, charged translations and a molecular CO₂ regression. It also compares syntax trees of the reusable definitions with the copies embedded in the notebooks.
 - The export check rebuilds Markdown and figure bytes in memory from saved outputs. The link check resolves local paths and the repository targets behind Colab links. It does not sign into Google.
-- Replay starts a fresh Jupyter kernel per notebook with cleared outputs. It runs the scientific assertions and requires a live widget representation. It calls the figure function at a second setting and checks for a changed PNG. It leaves tracked files untouched. Browser layout and the hosted Colab environment need separate inspection. Chapters 13, 15, 16, 17 and 18 repeat many small SCF calculations. Let the numerical cells finish before using their controls.
+- Replay starts a fresh Jupyter kernel per notebook with cleared outputs. It runs the scientific assertions and requires a live widget representation. It calls the figure function at a second setting and checks for a changed PNG. It leaves tracked files untouched. Browser layout and the hosted Colab environment need separate inspection. Chapters 13 and 15–24 repeat many small SCF calculations. Let the numerical cells finish before using their controls.
 - Floating-point differences are tested using explicit tolerances in the cells. Replay does not require pixel identity across platforms.
 
 ## Edit a chapter
@@ -44,6 +44,6 @@ python tools/check_published_math.py README.md THEORY.md chapters/*/[0-9][0-9]-*
 
 ## SCF extrapolation on different LAPACK builds
 
-During a small-field scan, SciPy's default symmetric eigensolver can signal an internal LAPACK error while PySCF diagonalizes the small DIIS history matrix. Chapters 13–18 use a local subclass of PySCF's closed-shell DIIS accelerator. It runs PySCF's usual implementation first. Only an internal linear algebra error in that extrapolation selects the alternate `evd` driver for the history matrix. The fallback retains PySCF's linear-dependence cutoff, SCF settings and electronic model. Unrelated failures propagate. The regression test exercises the fallback for regular and linearly dependent histories.
+During a small-field scan, SciPy's default symmetric eigensolver can signal an internal LAPACK error while PySCF diagonalizes the small DIIS history matrix. Chapters 13–24 use a local subclass of PySCF's closed-shell DIIS accelerator. It runs PySCF's usual implementation first. Only an internal linear algebra error in that extrapolation selects the alternate `evd` driver for the history matrix. The fallback retains PySCF's linear-dependence cutoff, SCF settings and electronic model. Unrelated failures propagate. The regression test exercises the fallback for regular and linearly dependent histories.
 
 The helper uses the history layout of the pinned PySCF version. Review [PySCF's DIIS implementation](https://github.com/pyscf/pyscf/blob/v2.15.0/pyscf/lib/diis.py) before changing versions.

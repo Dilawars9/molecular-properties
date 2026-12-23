@@ -88,7 +88,7 @@ class Response(unittest.TestCase):
         import scipy
         books = Path(__file__).resolve().parents[1]/"notebooks"
         helpers = []
-        for path in sorted(books.glob("1[3-8]-*.ipynb")):
+        for path in sorted(books.glob("*.ipynb"))[12:]:
             cell = nbformat.read(path,as_version=4).cells[1]
             helpers.append(cell.source.split("class PortableDIIS",1)[1])
         self.assertEqual(len(set(helpers)),1)

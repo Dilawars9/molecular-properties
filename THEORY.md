@@ -115,3 +115,36 @@ D_y=2(O_yO^{\mathsf T}+OO_y^{\mathsf T}).
 ```
 
 Translating all nuclei together leaves an isolated molecular energy unchanged. A rotation also rotates its gradient. This is why the three translational directions can be checked everywhere, whereas the full rotational null-space test belongs at a stationary geometry.
+
+## From a Cartesian force constant to a spectral area
+
+[19 · Normal modes](chapters/04-vibrations-and-spectra/19-harmonic-modes.md) · [20 · Isotopes](chapters/04-vibrations-and-spectra/20-isotopes-and-mode-tracking.md)
+
+Let M repeat each isotope mass three times. Let B span the complement of the mass-weighted translations and rotations. Use the Hessian K of the **total** electronic plus nuclear repulsion energy at a stationary point.
+
+```math
+B^T M^{-1/2} K M^{-1/2} B V=V\Lambda,\quad
+D=M^{-1/2}BV,\qquad D^T M D=I,\qquad \Delta R=Dq.
+```
+
+The Cartesian columns D have inverse square root mass units. Their signs and bases within degenerate blocks are arbitrary. For isotope substitution, reuse K and rebuild M, the center of mass and B. To compare degenerate clusters compute principal angles after putting both in the same metric.
+
+[21 · Infrared](chapters/04-vibrations-and-spectra/21-infrared-intensities.md) · [22 · Raman](chapters/04-vibrations-and-spectra/22-raman-activities.md)
+
+```math
+g_{is}=\sum_{Ak}\frac{\partial\mu_i}{\partial R_{Ak}}D_{Ak,s},\quad
+R_{ijs}=\sum_{Ak}\frac{\partial\alpha_{ij}}{\partial R_{Ak}}D_{Ak,s}.
+```
+
+The first contraction takes a 3 by 3N derivative into a three-vector per vibration. The second makes a symmetric matrix per vibration in the static limit. Inverting the sign of one D column reverses both derivatives. Infrared intensity and rotationally averaged Raman activity are quadratic, so both survive that phase choice. For a degenerate set, sum the strengths before comparing with an unresolved band.
+
+[23 · Profiles](chapters/04-vibrations-and-spectra/23-spectral-lineshapes.md) · [24 · Resonances](chapters/04-vibrations-and-spectra/24-anharmonicity-and-resonances.md)
+
+A unit-area line profile changes the distribution in frequency while retaining integrated strength. A resonance instead changes the states. If a real orthogonal U diagonalizes an interacting block, transform transition amplitudes before forming areas.
+
+```math
+U^T H U=\mathrm{diag}(E_i),\qquad a'=U^Ta,\qquad
+\sum_i |a'_i|^2=\sum_i |a_i|^2.
+```
+
+The sum rule refers to squared amplitudes before energy-dependent factors. It is distinct from conservation of area under convolution. A useful diagnostic is to test each operation separately.

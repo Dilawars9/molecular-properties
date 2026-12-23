@@ -7,6 +7,12 @@ from nbclient import NotebookClient
 ROOT = Path(__file__).resolve().parents[1]
 # The calls exercise nondefault controls without requiring a running browser.
 CASES = {
+    "19": "mode_view('CO₂', 3, 4)",
+    "20": "isotope_view(True, True)",
+    "21": "ir_view('CO₂', 3)",
+    "22": "raman_view('H₂O', 785, 75)",
+    "23": "spectrum_view('Acetone', 'Lorentzian', 24, 12, 450)",
+    "24": "fermi_view(-65, 20)",
     "13": "step_view('HF', 'loose')",
     "14": "coupling_view(0.2, 'x')",
     "15": "kernel_view('H₂O', 0.5)",

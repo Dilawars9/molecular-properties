@@ -51,3 +51,9 @@ Use [13](chapters/03-response-and-derivatives/13-numerical-differentiation.md), 
 Using [17](chapters/03-response-and-derivatives/17-analytical-forces.md), suppress a single contribution and measure the net force, torque and maximum individual gradient error. For [18](chapters/03-response-and-derivatives/18-cartesian-hessians.md), compare raw translational and rotational residuals at the stationary structure and after bending the molecule.
 
 **Control.** Always compare the full component arrays before applying a symmetry projector. Report which implementation defects would have escaped an aggregate check.
+
+## Vibrational spectroscopy
+
+- **Track a labeled stretch.** Starting from [20](chapters/04-vibrations-and-spectra/20-isotopes-and-mode-tracking.md), compare matching directly from H₂O to HDO with matching through 40 intermediate masses. Report the overlap margin between the two best assignments. Use the [21](chapters/04-vibrations-and-spectra/21-infrared-intensities.md) tensor to follow IR intensity along the same path.
+- **Separate basis error from differentiation error.** Repeat the [Raman bend check](chapters/04-vibrations-and-spectra/22-raman-activities.md) with diffuse functions at the same geometry. Halve both field and displacement steps independently. Repeat at the new stationary point and report the geometry change separately.
+- **Test the resonance model.** Use the [CO₂ cubic projection](chapters/04-vibrations-and-spectra/24-anharmonicity-and-resonances.md) with ¹³C. Rebuild modes and oscillator lengths. Predict the splitting before looking up isotopologue data. Keep fitted and predicted couplings in separate columns.

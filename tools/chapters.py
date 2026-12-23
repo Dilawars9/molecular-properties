@@ -8,6 +8,12 @@ import nbformat
 root = Path(__file__).resolve().parents[1]
 destination = root / "chapters"
 alt = {
+    "19": "Water equilibrium and signed bending displacement with a harmonic energy profile",
+    "20": "Matched water isotope frequencies and overlaps between Cartesian mode directions",
+    "21": "Infrared sticks and dipole change along a water normal mode",
+    "22": "Raman polarization dependence and relative Stokes weights of carbon dioxide",
+    "23": "Broadened spectrum and integrated band areas in two spectral coordinates",
+    "24": "Avoided crossing and redistribution of intensity in a carbon dioxide Fermi doublet",
     "13": "Field-step errors in the signed dipole and static polarizability of carbon monoxide",
     "14": "Relaxation of the water polarizability and contributions of coupled orbital pairs",
     "15": "CO axial polarizability and kernel checks across grids and exact exchange fractions",
@@ -110,7 +116,7 @@ def main():
                         cell.outputs = []
             nbformat.write(book, path)
         for name, data in render(path).items():
-            file = destination / ("01-foundations" if int(path.stem[:2]) <= 6 else "02-electrostatics" if int(path.stem[:2]) <= 12 else "03-response-and-derivatives") / name
+            file = destination / ("01-foundations" if int(path.stem[:2]) <= 6 else "02-electrostatics" if int(path.stem[:2]) <= 12 else "03-response-and-derivatives" if int(path.stem[:2]) <= 18 else "04-vibrations-and-spectra") / name
             if args.check:
                 if not file.exists() or file.read_bytes() != data:
                     raise SystemExit(f"Out of date: {name}")

@@ -6,7 +6,7 @@
 
 [![Open Chapter 01 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/01-measuring-properties.ipynb) [![Validation](https://github.com/Dilawars9/molecular-properties/actions/workflows/validation.yml/badge.svg)](https://github.com/Dilawars9/molecular-properties/actions/workflows/validation.yml)
 
-**18 complete chapters** · [01–06 Foundations](chapters/01-foundations) · [07–12 Electrostatics and induction](chapters/02-electrostatics) · [13–18 Response and derivatives](chapters/03-response-and-derivatives)
+**24 complete chapters** · [01–06 Foundations](chapters/01-foundations) · [07–12 Electrostatics and induction](chapters/02-electrostatics) · [13–18 Response and derivatives](chapters/03-response-and-derivatives) · [19–24 Vibrations and spectra](chapters/04-vibrations-and-spectra)
 
 ## What do molecular properties tell us?
 
@@ -44,6 +44,25 @@ K_{A\alpha,B\beta}=\frac{\partial^2 E}{\partial R_{A\alpha}\partial R_{B\beta}} 
 
 **Try two independent routes.** For water at RHF/cc-pVDZ, [finite fields](chapters/02-electrostatics/11-static-polarizability.md) and [coupled orbital response](chapters/03-response-and-derivatives/14-coupled-perturbed-hf.md) both give about 5.0854 atomic units for the polarizability along the H–O–H bisector. Adding diffuse functions raises the finite-field value to about 8.0485. Algorithm agreement checks the implementation. Changing the basis tests a different source of error.
 
+## How does a molecular vibration become a spectral line?
+
+Take CO₂. A symmetric stretch moves the two oxygens away from the carbon together. Inversion symmetry survives, so the molecular dipole stays zero. The stretch changes how readily the electrons respond to light. That distinction puts the same vibration in the Raman spectrum and leaves it absent from the electric-dipole IR spectrum.
+
+| Property | What you calculate | What to look for |
+|---|---|---|
+| [Normal modes](chapters/04-vibrations-and-spectra/19-harmonic-modes.md) | A collective direction of atomic motion and its harmonic wavenumber in cm⁻¹. The Hessian supplies the restoring forces and the masses set the inertia. | Play both transverse CO₂ bends. They have equal frequencies and span a plane. |
+| [Isotope shifts and rotational constants](chapters/04-vibrations-and-spectra/20-isotopes-and-mode-tracking.md) | A change in vibration frequency at fixed electronic curvature, and the energy scale for rotation about each principal axis. | Deuterate one site. Watch the water stretches mix and the center of mass move. |
+| [Integrated infrared intensity](chapters/04-vibrations-and-spectra/21-infrared-intensities.md) | How strongly an electric field excites a vibration, from the squared change of dipole per normal coordinate. The area in km/mol survives a change in linewidth. | The antisymmetric stretch of CO₂ changes the dipole along the molecular axis. Both bends contribute to the same unresolved band. |
+| [Raman activity and depolarization](chapters/04-vibrations-and-spectra/22-raman-activities.md) | The change in the polarizability tensor, averaged over orientations. The ratio of crossed to parallel signal reveals how anisotropic that change is. | Change the incident wavelength. The power changes even with the static molecular activity held fixed. |
+| [Spectral density](chapters/04-vibrations-and-spectra/23-spectral-lineshapes.md) | Integrated strength distributed over a spectral coordinate. A finite instrument width changes heights. Wavelength and wavenumber densities require different units. | Assign the acetone carbonyl band by its atomic motion, then integrate it in two coordinates. |
+| [Anharmonic bands and resonances](chapters/04-vibrations-and-spectra/24-anharmonicity-and-resonances.md) | Energy differences between quantized nuclear levels. A fundamental and a nearby overtone of compatible symmetry can repel and share intensity. | Compare two nuclear solvers for HF. Change the CO₂ coupling and inspect a soft water dimer motion. |
+
+![Calculated CO₂ Raman analyzer response and Stokes spectrum](chapters/04-vibrations-and-spectra/figures/22-raman-activities-1.png)
+
+**Try the same molecule in two experiments.** Open [IR in Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/21-infrared-intensities.ipynb) and select CO₂ mode 2. At RHF/6-31G its harmonic wavenumber is about 1407 cm⁻¹ and its IR intensity vanishes. In [Raman in Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/22-raman-activities.ipynb) that mode has an activity near 12.01 Å⁴/u. The two numbers describe different observables. [Chapter 24](chapters/04-vibrations-and-spectra/24-anharmonicity-and-resonances.md) explains the extra structure that appears when the symmetric stretch interacts with the bend overtone.
+
+**What is calculated here?** PySCF supplies the stationary electronic states, derivative integrals and response building blocks. The notebooks implement mass projection, mode matching, IR and Raman contractions, spectral profiles and nuclear solvers in readable Python. Chapter 24 uses published energies for one explicitly labeled reconstruction alongside a separately calculated coupling. Each notebook includes a static figure for GitHub, live controls, numerical checks and readings.
+
 ## Choose an experiment
 
 Start with [Chapter 01](chapters/01-foundations/01-measuring-properties.md) for the conventions. If you already know Hartree–Fock, try [Chapter 07](chapters/02-electrostatics/07-permanent-dipoles.md) and recover the same dipole from atomic orbitals, grid samples and energy derivatives. For a question about correlation, start with [Chapter 03](chapters/01-foundations/03-reduced-densities.md).
@@ -52,7 +71,7 @@ Start with [Chapter 01](chapters/01-foundations/01-measuring-properties.md) for 
 
 *In minimal-basis H₂ the restricted determinant keeps two electrons in one orbital. The exact finite-basis singlet develops two comparable occupations as the bond stretches. [Move the bond length in Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/03-reduced-densities.ipynb).*
 
-## Read or run Chapters 01–18
+## Read or run Chapters 01–24
 
 Chapter links open the full derivations, Python cells, numerical results, figures, exercises and source references on GitHub. Notebook links open the executed files. In Colab use a fresh CPU runtime and **Run all** to enable the controls. Each notebook includes its own functions and molecular inputs.
 
@@ -76,6 +95,12 @@ Chapter links open the full derivations, Python cells, numerical results, figure
 | [16 · Adjoints, Lagrangians and Z-vectors](chapters/03-response-and-derivatives/16-adjoints-and-z-vectors.md) | Check nine derivatives of electronic size in LiH and CO | [ipynb](notebooks/16-adjoints-and-z-vectors.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/16-adjoints-and-z-vectors.ipynb) |
 | [17 · Analytical molecular forces](chapters/03-response-and-derivatives/17-analytical-forces.md) | Remove one force term in H₂O or NH₃ | [ipynb](notebooks/17-analytical-forces.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/17-analytical-forces.ipynb) |
 | [18 · Nuclear response and Cartesian Hessians](chapters/03-response-and-derivatives/18-cartesian-hessians.md) | Inspect atom-pair curvatures in H₂O and CO₂ | [ipynb](notebooks/18-cartesian-hessians.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/18-cartesian-hessians.ipynb) |
+| [19 · Harmonic normal modes](chapters/04-vibrations-and-spectra/19-harmonic-modes.md) | Play the signed bends and stretches of water and CO₂ | [ipynb](notebooks/19-harmonic-modes.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/19-harmonic-modes.ipynb) |
+| [20 · Isotopes, rotations and mode tracking](chapters/04-vibrations-and-spectra/20-isotopes-and-mode-tracking.md) | Substitute H or D and follow the stretch pair | [ipynb](notebooks/20-isotopes-and-mode-tracking.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/20-isotopes-and-mode-tracking.ipynb) |
+| [21 · Infrared intensities](chapters/04-vibrations-and-spectra/21-infrared-intensities.md) | Link an IR band to its dipole derivative | [ipynb](notebooks/21-infrared-intensities.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/21-infrared-intensities.ipynb) |
+| [22 · Raman activities and polarization](chapters/04-vibrations-and-spectra/22-raman-activities.md) | Rotate a Raman analyzer and change the laser | [ipynb](notebooks/22-raman-activities.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/22-raman-activities.ipynb) |
+| [23 · From sticks to measured spectra](chapters/04-vibrations-and-spectra/23-spectral-lineshapes.md) | Broaden water and acetone bands at fixed integrated intensity | [ipynb](notebooks/23-spectral-lineshapes.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/23-spectral-lineshapes.ipynb) |
+| [24 · Anharmonicity and resonances](chapters/04-vibrations-and-spectra/24-anharmonicity-and-resonances.md) | Tune a Fermi resonance and follow the borrowed intensity | [ipynb](notebooks/24-anharmonicity-and-resonances.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/24-anharmonicity-and-resonances.ipynb) |
 
 ## Follow the electrostatics experiments
 
@@ -99,7 +124,7 @@ Chapter links open the full derivations, Python cells, numerical results, figure
 
 PySCF supplies Gaussian integrals, SCF orbitals and reference solvers. Libxc supplies local functional derivatives. Chapter 17 uses PySCF’s grid-weight derivatives. Chapter 18 uses its explicit Fock derivatives and partial electronic Hessian. You assemble quantities such as the spin density, two-electron configuration Hamiltonian, reduced resolvent and Cartesian moments. The [numerical kernels](src/molprops/core.py) are also available for reuse. A test checks their definitions against the standalone notebooks.
 
-- [Learning guide and 60-chapter roadmap](LEARNING.md) covers prerequisites, checkpoints and the planned sections. Chapters 19–60 are future work.
+- [Learning guide and 60-chapter roadmap](LEARNING.md) covers prerequisites, checkpoints and the planned sections. Chapters 25–60 are future work.
 - [Theory and conventions](THEORY.md) connects the equations to array shapes and implementation choices.
 - [Geometry records](molecules/README.md) and [numerical checkpoints](benchmarks/README.md) specify what to reproduce.
 - [Research exercises](RESEARCH.md) propose controlled extensions with diagnostic tests.
@@ -117,4 +142,4 @@ python -m pip install -e .
 jupyter lab notebooks
 ```
 
-The [validation guide](VALIDATION.md) explains clean-kernel replay, figure generation and equation checks. The examples use clamped nuclei and finite basis sets. Numerical agreement across routes checks the specified model. Experimental accuracy is a separate question.
+The [validation guide](VALIDATION.md) explains clean-kernel replay, figure generation and equation checks. Electronic calculations use clamped nuclei and finite basis sets. Chapters 19–24 use these surfaces to model nuclear motion. Numerical agreement across routes checks the specified model. Experimental accuracy is a separate question.

@@ -46,3 +46,16 @@ The NIST Computational Chemistry Comparison and Benchmark Database provides [dip
 | 15 | [Perdew, Burke and Ernzerhof, 1996](https://doi.org/10.1103/PhysRevLett.77.3865) | Follow [density variables](https://pyscf.org/contributor/dft_developer.html), [kernel integration](https://pyscf.org/_modules/pyscf/dft/numint.html) and [induced potentials](https://pyscf.org/_modules/pyscf/scf/_response_functions.html). Which derivative contains the transverse gradient term? |
 | 16 | [Handy and Schaefer, 1984](https://doi.org/10.1063/1.447489) and [Helgaker et al., 2012](https://doi.org/10.1021/cr2002239) | Identify the orbital stationarity constraint in the teaching example. Which additional variables would a correlated target require? |
 | 17 | [Pulay, 1969](https://doi.org/10.1080/00268976900100941) and [Becke, 1988](https://doi.org/10.1063/1.454033) | Compare [RHF](https://pyscf.org/_modules/pyscf/grad/rhf.html) with [RKS](https://pyscf.org/_modules/pyscf/grad/rks.html). Separate the moving AO, grid center and weight derivatives. |
+
+## Vibrations and spectra
+
+Start with E. B. Wilson, J. C. Decius and P. C. Cross, *Molecular Vibrations* (1955). Keep the mass convention beside the force constant definition as you compare sources.
+
+| Chapter | Read | Reproduce or question |
+|---|---|---|
+| 19 | [PySCF harmonic analysis](https://pyscf.org/_modules/pyscf/hessian/thermo.html) and [NIST water](https://cccbdb.nist.gov/exp2x.asp?casno=7732185&charge=0) | Which masses are passed to the reference routine? Compare the harmonic and fundamental columns separately. |
+| 20 | [Kabsch, 1976](https://doi.org/10.1107/S0567739476001873) and [NIST isotope masses](https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ascii=ascii&ele=) | Align coordinates in a common frame. Identify the remaining rotational freedom for a linear system. |
+| 21 | [Andersen et al., 2026](https://doi.org/10.1021/acs.jpca.5c04510) and [PySCF occupied response](https://pyscf.org/_modules/pyscf/hessian/rhf.html) | Reproduce the SI conversion in Eq. 19. Compare the derivative organization in the DFT paper with the RHF treatment here. |
+| 22 | [Pikulová and Neese, 2026](https://doi.org/10.1063/5.0314723) and [scattering geometries](https://www.s-a-s.org/assets/docs/0470027320_Raman_Spectroscopy_Theory.pdf) | Which numerical displacements could be avoided with analytic Raman derivatives? Which polarization geometry defines the ratio? |
+| 23 | [Acetone assignments](https://cccbdb.nist.gov/exp2x.asp?casno=67641&charge=0) and [Voigt function](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.voigt_profile.html) | Match the carbonyl motion. Distinguish the Gaussian standard deviation from the Lorentzian half-width. |
+| 24 | [HF data](https://cccbdb.nist.gov/exp2x.asp?casno=7664393&charge=0), [Mendolicchio, Bloino and Barone, 2021](https://doi.org/10.1021/acs.jctc.1c00240) and [Hoja and Boese, 2024](https://doi.org/10.1063/5.0238491) | Use the B2D3/JnTZ rows of Table 2 for the CO₂ symmetric stretch and zero-angular-momentum overtone. Compare the rigid water dimer scan with the scope of V30. |
