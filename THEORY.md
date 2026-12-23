@@ -87,3 +87,31 @@ K=A^{-1}-B,\qquad Kp=f,\qquad U_{\min}=-\tfrac12p^{\mathsf T}f .
 ```
 
 The final equality assumes positive definite stiffness K. An invertible K guarantees a unique stationary point but does not ensure a minimum. Test the smallest eigenvalue as well as the residual. The energy above excludes permanent electrostatics and deformation of nuclear geometry.
+
+## 5. Which derivative requires orbital response?
+
+For real closed-shell orbitals let O and V hold occupied and virtual columns. Store a response amplitude in row i, column a. The independent pair index is i times the virtual count plus a. Each perturbation contributes a column to B. With zero metric derivative the unknown rotation X and the derivative of a scalar target obey
+
+```math
+H X=-B,\qquad T'=t+g^{\mathsf T}X=t-z^{\mathsf T}B,\qquad H^{\mathsf T}z=g .
+```
+
+Here g is the target gradient with respect to orbital rotations and t is its explicit partial derivative. H denotes the response matrix, distinct from the nuclear Cartesian Hessian K. For a field perturbation B contains position integrals in the occupied–virtual block. The static polarizability is obtained by contracting the induced density with the dipole operator.
+
+| Question | Appropriate calculation | Main failure to test |
+|---|---|---|
+| How large a field is weak enough? | [Generate a numerical derivative](chapters/03-response-and-derivatives/13-numerical-differentiation.md) | Noise amplification and changing electronic states |
+| How does the density relax? | Solve [CPHF](chapters/03-response-and-derivatives/14-coupled-perturbed-hf.md) or [CPKS](chapters/03-response-and-derivatives/15-coupled-perturbed-ks.md) | Exchange permutations, occupation factors and omitted kernel derivatives |
+| How sensitive is one observable to many operators? | Solve [one adjoint equation](chapters/03-response-and-derivatives/16-adjoints-and-z-vectors.md) | Wrong transpose or missing explicit derivative |
+| Which way do the nuclei move? | Compute [the negative stationary energy gradient](chapters/03-response-and-derivatives/17-analytical-forces.md) | Moving basis and quadrature terms |
+| How does a nuclear displacement change another force? | Build [the Cartesian Hessian](chapters/03-response-and-derivatives/18-cartesian-hessians.md) | Mixed atom and axis indexing, missing relaxation and nonstationary rotational residuals |
+
+For a nuclear displacement the AO overlap derivative fixes the symmetric occupied part of the orbital response. At fixed metric this term vanishes. At moving geometry it contributes to the density derivative and changes the driving term in the virtual equations.
+
+```math
+O_y=O U_y+V X_y^{\mathsf T},\qquad
+U_y=-\tfrac12 O^{\mathsf T}S_y O,\qquad
+D_y=2(O_yO^{\mathsf T}+OO_y^{\mathsf T}).
+```
+
+Translating all nuclei together leaves an isolated molecular energy unchanged. A rotation also rotates its gradient. This is why the three translational directions can be checked everywhere, whereas the full rotational null-space test belongs at a stationary geometry.

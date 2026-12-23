@@ -10,6 +10,8 @@ Bring basic matrix algebra, a working knowledge of orbital coefficients and the 
 - **Wavefunction to response** · 02 → 03 → 05 → 06. Compare an expectation value with a sum over virtual orbitals and a variational derivative.
 - **Electrostatics** · 01 → 04 → 07 → 08 → 09 → 10. Predict which moments change before touching the origin control.
 - **Induction** · 05 → 07 → 09 → 11 → 12. Distinguish an isolated field, a single-site response and mutual polarization. Check the stability of the energy before interpreting a converged solve.
+- **Analytic response** · 11 → 13 → 14 → 15 → 16. Compare finite fields with orbital response and decide when the adjoint saves work.
+- **Forces and curvature** · 06 → 14 → 17 → 18. Trace the moving overlap, the grid and the external null space.
 
 ## Published chapters
 
@@ -27,6 +29,12 @@ Bring basic matrix algebra, a working knowledge of orbital coefficients and the 
 | [10 · Distributed multipoles](chapters/02-electrostatics/10-distributed-multipoles.md) | Partition water and benzene, then test 64 exterior probes | [ipynb](notebooks/10-distributed-multipoles.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/10-distributed-multipoles.ipynb) |
 | [11 · Static polarizability from finite fields](chapters/02-electrostatics/11-static-polarizability.md) | Rotate the applied field in H₂O and N₂ | [ipynb](notebooks/11-static-polarizability.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/11-static-polarizability.ipynb) |
 | [12 · Induction and the limits of a point model](chapters/02-electrostatics/12-induction.md) | Change the separation in a water dimer and HF with Ne | [ipynb](notebooks/12-induction.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/12-induction.ipynb) |
+| [13 · Stable numerical differentiation](chapters/03-response-and-derivatives/13-numerical-differentiation.md) | Find a reliable field step for CO and HF | [ipynb](notebooks/13-numerical-differentiation.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/13-numerical-differentiation.ipynb) |
+| [14 · Coupled-perturbed Hartree–Fock](chapters/03-response-and-derivatives/14-coupled-perturbed-hf.md) | Turn orbital feedback on and off in H₂O | [ipynb](notebooks/14-coupled-perturbed-hf.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/14-coupled-perturbed-hf.ipynb) |
+| [15 · Coupled-perturbed Kohn–Sham](chapters/03-response-and-derivatives/15-coupled-perturbed-ks.md) | Change the integration grid and exact exchange in CO and H₂O | [ipynb](notebooks/15-coupled-perturbed-ks.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/15-coupled-perturbed-ks.ipynb) |
+| [16 · Adjoints, Lagrangians and Z-vectors](chapters/03-response-and-derivatives/16-adjoints-and-z-vectors.md) | Check nine derivatives of electronic size in LiH and CO | [ipynb](notebooks/16-adjoints-and-z-vectors.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/16-adjoints-and-z-vectors.ipynb) |
+| [17 · Analytical molecular forces](chapters/03-response-and-derivatives/17-analytical-forces.md) | Remove one force term in H₂O or NH₃ | [ipynb](notebooks/17-analytical-forces.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/17-analytical-forces.ipynb) |
+| [18 · Nuclear response and Cartesian Hessians](chapters/03-response-and-derivatives/18-cartesian-hessians.md) | Inspect atom-pair curvatures in H₂O and CO₂ | [ipynb](notebooks/18-cartesian-hessians.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/18-cartesian-hessians.ipynb) |
 
 ## Check your understanding
 
@@ -94,7 +102,7 @@ Integrate atomic monopoles and dipoles with explicit smooth weights. Translate a
 
 H₂O, N₂ · [05](chapters/01-foundations/05-perturbation-theory.md) · [07](chapters/02-electrostatics/07-permanent-dipoles.md)
 
-Calculate all nine dipole derivatives and selected energy curvatures at fixed geometry. Extract isotropic and anisotropic invariants. Check tensor symmetry, step convergence, diffuse functions and rotational covariance. Chapter 14 will add an analytic comparison.
+Calculate all nine dipole derivatives and selected energy curvatures at fixed geometry. Extract isotropic and anisotropic invariants. Check tensor symmetry, step convergence, diffuse functions and rotational covariance. Compare with the analytic response in Chapter 14.
 
 ### [12 · Induction and the limits of a point model](chapters/02-electrostatics/12-induction.md)
 
@@ -102,20 +110,45 @@ H₂O dimer, Ne near HF · [09](chapters/02-electrostatics/09-potential-and-fiel
 
 Build the leading induced dipole and its energy with the work-of-polarization factor. Iterate two coupled sites. Recover the one-site limit and compare with a direct block solve. Separate induction from the total binding energy.
 
-## Planned chapters 13–60
+### [13 · Stable numerical differentiation](chapters/03-response-and-derivatives/13-numerical-differentiation.md)
+
+CO, HF · [05](chapters/01-foundations/05-perturbation-theory.md) · [11](chapters/02-electrostatics/11-static-polarizability.md)
+
+Generate stencil weights from polynomial moments. Implement central derivatives and Richardson extrapolation for real SCF energies. Show a convergence window across step sizes and SCF tolerances. Test the occupied-space overlap before differencing.
+
+### [14 · Coupled-perturbed Hartree–Fock](chapters/03-response-and-derivatives/14-coupled-perturbed-hf.md)
+
+H₂O · [05](chapters/01-foundations/05-perturbation-theory.md) · [11](chapters/02-electrostatics/11-static-polarizability.md) · [13](chapters/03-response-and-derivatives/13-numerical-differentiation.md)
+
+Transform four-index integrals and assemble the closed-shell singlet orbital Hessian. Solve three right-hand sides and recover α. Test A and B against get_ab, then compare dipole differences, residuals and an iterative solver.
+
+### [15 · Coupled-perturbed Kohn–Sham](chapters/03-response-and-derivatives/15-coupled-perturbed-ks.md)
+
+CO, H₂O · [14](chapters/03-response-and-derivatives/14-coupled-perturbed-hf.md)
+
+Implement induced Coulomb and grid XC kernel actions for LDA, extend to GGA and hybrid exchange. Compare dense and iterative solves. Test directional changes of the Fock matrix and relaxed field derivatives. Inspect the sensitivity to grid resolution and solver tolerances.
+
+### [16 · Adjoints, Lagrangians and Z-vectors](chapters/03-response-and-derivatives/16-adjoints-and-z-vectors.md)
+
+LiH, CO · [14](chapters/03-response-and-derivatives/14-coupled-perturbed-hf.md) · [15](chapters/03-response-and-derivatives/15-coupled-perturbed-ks.md)
+
+Derive an adjoint for a nonstationary orbital-dependent target. Solve the transposed linear system once for several perturbations. Compare direct and adjoint contractions with numerical differentiation of the same target.
+
+### [17 · Analytical molecular forces](chapters/03-response-and-derivatives/17-analytical-forces.md)
+
+H₂O, NH₃ · [06](chapters/01-foundations/06-stationarity.md) · [15](chapters/03-response-and-derivatives/15-coupled-perturbed-ks.md) · [16](chapters/03-response-and-derivatives/16-adjoints-and-z-vectors.md)
+
+Assemble every RHF force term from derivative integrals. Add the GGA density and moving-grid terms as an extended example. Check all Cartesian components against displaced energies, PySCF gradients, net force and torque.
+
+### [18 · Nuclear response and Cartesian Hessians](chapters/03-response-and-derivatives/18-cartesian-hessians.md)
+
+H₂O, CO₂ · [14](chapters/03-response-and-derivatives/14-coupled-perturbed-hf.md) · [17](chapters/03-response-and-derivatives/17-analytical-forces.md)
+
+Reconstruct selected RHF Hessian blocks using first-order orbitals. Compute the full matrix by differencing gradients and compare the assembled result with PySCF. Compare to PySCF Hessians and test symmetry. At a stationary geometry check the external-mode null space.
+
+## Planned chapters 19–60
 
 The following are proposed experiments. **Build** means implementing the central algorithm here. **Hybrid** combines a local implementation with a specialist calculation. **Specialist** uses a dedicated program and focuses on interpretation and independent checks. Each row describes the intended test before the chapter can be published.
-
-### Response and analytic derivatives
-
-| No. | Topic | Approach | Prerequisites | Molecular test |
-|---|---|---|---|---|
-| 13 | Stable numerical differentiation | Build | 05 11 | CO, HF · Show a convergence window across step sizes and SCF tolerances. Reject state switches. |
-| 14 | Coupled-perturbed Hartree–Fock | Build | 05 11 13 | H₂O · Test A and B against get_ab, then compare dipole differences, residuals and the optional iterative solver. |
-| 15 | Coupled-perturbed Kohn–Sham | Build | 14 | CO, H₂O · Test directional changes of the Fock matrix and relaxed field derivatives. Converge both grids and response thresholds. |
-| 16 | Adjoints, Lagrangians and Z-vectors | Build | 14 15 | LiH, CO · Compare direct and adjoint contractions with numerical differentiation of the same target. |
-| 17 | Analytical molecular forces | Build | 06 15 16 | H₂O, NH₃ · Check all Cartesian components against displaced energies, PySCF gradients, net force and torque. |
-| 18 | Nuclear response and Cartesian Hessians | Hybrid | 14 17 | H₂O, CO₂ · Compare to PySCF Hessians and test symmetry. At a stationary geometry check the external-mode null space. |
 
 ### Vibrations and spectra
 

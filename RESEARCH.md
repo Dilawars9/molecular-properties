@@ -39,3 +39,15 @@ Start with [Chapter 10](chapters/02-electrostatics/10-distributed-multipoles.md)
 Repeat [Chapter 12](chapters/02-electrostatics/12-induction.md) at O–O separations of 2.8, 3.0, 3.5 and 4.0 Å. Keep the orientations fixed. Repeat the monomer-in-dimer-basis calculations at every geometry. Record spectral radius, least stiffness, residual, point electrostatics, mutual induction and counterpoise-corrected RHF interaction separately.
 
 **Control.** Replace only the permanent dipole fields with direct monomer density fields at the partner sites. Preserve the same polarizabilities. Compare the two induction curves. An improvement in the total interaction can arise from compensating errors, so report the field errors independently.
+
+## Which approximation controls a polarizability error?
+
+Use [13](chapters/03-response-and-derivatives/13-numerical-differentiation.md), [14](chapters/03-response-and-derivatives/14-coupled-perturbed-hf.md) and [15](chapters/03-response-and-derivatives/15-coupled-perturbed-ks.md). Freeze the water geometry and compare finite-field and analytical response at the **same** basis and electronic method. Vary the field step and solver tolerance independently, then add diffuse functions. For PBE repeat at fixed grid levels before comparing across grids.
+
+**Control.** Store the unsymmetrized tensor, maximum antisymmetric component, solver residual and discrepancy from the field derivative. A well-solved linear system can still be a poor physical model.
+
+## Can you identify a missing derivative from its symmetry?
+
+Using [17](chapters/03-response-and-derivatives/17-analytical-forces.md), suppress a single contribution and measure the net force, torque and maximum individual gradient error. For [18](chapters/03-response-and-derivatives/18-cartesian-hessians.md), compare raw translational and rotational residuals at the stationary structure and after bending the molecule.
+
+**Control.** Always compare the full component arrays before applying a symmetry projector. Report which implementation defects would have escaped an aggregate check.

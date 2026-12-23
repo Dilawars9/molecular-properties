@@ -16,7 +16,7 @@ python tools/replay.py
 
 - The unit suite exercises numerical kernels including complex orbitals, charged translations and a molecular CO₂ regression. It also compares syntax trees of the reusable definitions with the copies embedded in the notebooks.
 - The export check rebuilds Markdown and figure bytes in memory from saved outputs. The link check resolves local paths and the repository targets behind Colab links. It does not sign into Google.
-- Replay starts a fresh Jupyter kernel per notebook with cleared outputs. It runs the scientific assertions and requires a live widget representation. It calls the figure function at a second setting and checks for a changed PNG. It leaves tracked files untouched. Browser layout and the hosted Colab environment need separate inspection.
+- Replay starts a fresh Jupyter kernel per notebook with cleared outputs. It runs the scientific assertions and requires a live widget representation. It calls the figure function at a second setting and checks for a changed PNG. It leaves tracked files untouched. Browser layout and the hosted Colab environment need separate inspection. Chapters 13, 15, 16, 17 and 18 repeat many small SCF calculations. Let the numerical cells finish before using their controls.
 - Floating-point differences are tested using explicit tolerances in the cells. Replay does not require pixel identity across platforms.
 
 ## Edit a chapter
@@ -39,5 +39,5 @@ tmpdir=$(mktemp -d)
 npm install --ignore-scripts --no-save --prefix "$tmpdir" mathjax-full@3.2.2
 python tools/check_math.py > "$tmpdir/math.json"
 NODE_PATH="$tmpdir/node_modules" node tools/mathjax.cjs < "$tmpdir/math.json"
-python tools/check_published_math.py THEORY.md chapters/*/0*.md
+python tools/check_published_math.py README.md THEORY.md chapters/*/[0-9][0-9]-*.md
 ```

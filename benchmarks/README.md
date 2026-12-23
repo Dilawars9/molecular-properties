@@ -30,3 +30,16 @@ Revisit [the research exercises](../RESEARCH.md) to test whether apparent agreem
 | 11 | Tilted N₂, xz response | 1.14796 au | Four mixed field energies, a dipole derivative and a rotated tensor |
 | 12 | Ne at 6 bohr from F, permanent HF dipole only | −45.3116 microhartree | Doubling the separation divides the magnitude by 64 |
 | 12 | Water dimer at 3 Å, point induction and CP-corrected RHF interaction | −0.46823 and −4.73046 millihartree | Distinct observables. Check the induction solver against the variational energy, and the RHF interaction against calculations with ghost atoms. |
+
+## Response and nuclear derivatives
+
+| Chapter | Reference calculation | Checkpoint from the saved run |
+|---|---|---|
+| 13 | CO, RHF/cc-pVDZ | Signed z dipole near −0.09191 au and axial response near 12.1733 au. The best step can vary by platform. |
+| 14 | H₂O, RHF/cc-pVDZ | A 95 by 95 static response matrix gives a diagonal polarizability of approximately (6.90605, 3.04035, 5.08539) au. Compare with Chapter 11. |
+| 15 | PBE0/6-31G, grid level 2 | Axial response near 12.62788 au for CO and 4.71811 au for water. Reference grid, basis and geometry are essential. |
+| 16 | LiH width under x field and simultaneous rotation of the measurement axis | The orbital term is approximately −0.95353 and the explicit term −0.82020 in the chapter's parameter convention. |
+| 17 | RHF water and ammonia, PBE water | All 30 gradient components are checked. The largest change from dropping node and weight derivatives in this water example is about 0.0001065 hartree per bohr. |
+| 18 | RHF/6-31G stationary water and carbon dioxide | Water has six independent external directions. CO₂ has five, with a repeated internal bending curvature near 0.21355 hartree per bohr squared. |
+
+The tests use tolerances on physical quantities, matrix entries and residuals. A solver iteration count, an arbitrary MO phase or a particular basis within a degenerate eigenspace is not a reference value.

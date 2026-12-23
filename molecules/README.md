@@ -35,3 +35,18 @@ All are neutral closed-shell RHF models. Coordinates below are in ångström. Pr
 | Water dimer | Rotate the donor by −52.25° and acceptor by +25° around y. Translate acceptor by +3.00 along z. | aug-cc-pVDZ, including ghost calculations | 12 |
 
 The dimer is a fixed hydrogen-bond geometry. The stability scan changes point-site separations at fixed monomer tensors, extending deliberately into the unphysical short-range regime.
+
+## Response and derivative calculations
+
+Positions in this table refer to the geometry definitions above unless a stationary geometry is specified. Cartesian displacements in the code are in bohr. All models are neutral restricted singlets.
+
+| Chapter | Systems and methods | What varies |
+|---|---|---|
+| 13 | CO and HF, RHF/cc-pVDZ | Field along +z and −z, SCF tolerance and stencil |
+| 14 | H₂O, RHF/cc-pVDZ | Three static fields at the same geometry as Chapter 11 |
+| 15 | CO and H₂O, RKS/6-31G | Local control on CO. PBE with 0%, 25% or 50% HF exchange at PySCF grid levels 0–2 for both species |
+| 16 | LiH and CO, RHF/cc-pVDZ | Three linear and six quadratic one-electron perturbations, projected width along normalized (1, 2, 3) |
+| 17 | H₂O and NH₃, RHF/6-31G. Also H₂O, PBE/6-31G | All Cartesian coordinates, displaced by 0.0002 bohr for verification. PBE uses level 1 and full grid response |
+| 18 | H₂O and CO₂, RHF/6-31G | Solve symmetry-reduced stationarity equations. Initial water H positions are (±1.43, 0, 1.10) bohr and initial CO₂ oxygen positions are (0, 0, ±2.18) bohr. The central atom is at the origin. |
+
+Chapter 18 displaces each stationary geometry along all nine Cartesian coordinates. Do not reuse the original unoptimized coordinates to check for rotational zero modes.

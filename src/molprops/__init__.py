@@ -4,3 +4,6 @@ from .core import (density, expectation, rotate_y, dipole, moments, shift_moment
                    finite_field, curvature)
 from .core import (potential_field, smooth_sites, site_potential, static_tensor,
                    invariants, dipole_coupling, polarization_system, mutual_response)
+from .core import (stencil, occupied_match, orbital_space, singlet_blocks, pair_vectors,
+                   cg_response, grid_pairs, kernel_action, property_adjoint, nuclear_gradient,
+                   overlap_derivatives, gradient_components, nuclear_hessian, external_space)
