@@ -21,6 +21,8 @@ Optimize only symmetry-independent coordinates at RHF/6-31G. For water use the x
 
 **Run the experiment.** Use a fresh CPU session and Run all. The first cell installs the tested PySCF version on Colab if needed. Each notebook is self-contained. The static figure remains visible on GitHub. Run the control cell in a live kernel to explore it.
 
+**Numerical note.** If the default eigensolver reports an internal error in the small DIIS extrapolation, the setup retries that step with the divide-and-conquer driver. The SCF tolerances and physical Hamiltonian stay fixed.
+
 ```python
 import os, sys, subprocess
 from importlib.metadata import version, PackageNotFoundError
@@ -43,6 +45,28 @@ np.set_printoptions(precision=7, suppress=True)
 def check(a, b, tol=1e-8):
     assert_allclose(a, b, atol=tol, rtol=0)
 print("PySCF",version("pyscf"),"NumPy",np.__version__,"SciPy",scipy.__version__)
+
+# Keep standard PySCF DIIS except on a LAPACK internal failure in its small solve.
+class PortableDIIS(scf.diis.CDIIS):
+    def extrapolate(self, nd=None):
+        try:
+            return super().extrapolate(nd)
+        except np.linalg.LinAlgError as err:
+            if "internal error" not in str(err).lower():
+                raise
+        n = self.get_num_vec() if nd is None else nd
+        H = self._H[:n+1,:n+1]
+        values,U = scipy.linalg.eigh(H,driver="evd")
+        keep = abs(values)>1e-14
+        if keep.all():
+            coeff = np.linalg.solve(H,np.eye(n+1)[0])
+        else:
+            coeff = U[:,keep]@(U[0,keep].conj()/values[keep])
+        return sum(c*self.get_vec(i) for i,c in enumerate(coeff[1:]))
+
+def portable(mf):
+    mf.DIIS = PortableDIIS
+    return mf
 ```
 
 ```text
@@ -62,7 +86,7 @@ def geometry(name,p):
 
 def solve_at(labels,R):
     m = gto.M(atom=list(zip(labels,R)),unit="Bohr",basis="6-31g",verbose=0)
-    mf = scf.RHF(m)
+    mf = portable(scf.RHF(m))
     mf.conv_tol,mf.conv_tol_grad = 1e-13,1e-9
     mf.conv_tol_cpscf = 1e-11
     mf.kernel()

@@ -23,6 +23,8 @@ The prime means the selected nuclear coordinate derivative. The integral derivat
 
 **Run the experiment.** Use a fresh CPU session and Run all. The first cell installs the tested PySCF version on Colab if needed. Each notebook is self-contained. The static figure remains visible on GitHub. Run the control cell in a live kernel to explore it.
 
+**Numerical note.** If the default eigensolver reports an internal error in the small DIIS extrapolation, the setup retries that step with the divide-and-conquer driver. The SCF tolerances and physical Hamiltonian stay fixed.
+
 ```python
 import os, sys, subprocess
 from importlib.metadata import version, PackageNotFoundError
@@ -45,6 +47,28 @@ np.set_printoptions(precision=7, suppress=True)
 def check(a, b, tol=1e-8):
     assert_allclose(a, b, atol=tol, rtol=0)
 print("PySCF",version("pyscf"),"NumPy",np.__version__,"SciPy",scipy.__version__)
+
+# Keep standard PySCF DIIS except on a LAPACK internal failure in its small solve.
+class PortableDIIS(scf.diis.CDIIS):
+    def extrapolate(self, nd=None):
+        try:
+            return super().extrapolate(nd)
+        except np.linalg.LinAlgError as err:
+            if "internal error" not in str(err).lower():
+                raise
+        n = self.get_num_vec() if nd is None else nd
+        H = self._H[:n+1,:n+1]
+        values,U = scipy.linalg.eigh(H,driver="evd")
+        keep = abs(values)>1e-14
+        if keep.all():
+            coeff = np.linalg.solve(H,np.eye(n+1)[0])
+        else:
+            coeff = U[:,keep]@(U[0,keep].conj()/values[keep])
+        return sum(c*self.get_vec(i) for i,c in enumerate(coeff[1:]))
+
+def portable(mf):
+    mf.DIIS = PortableDIIS
+    return mf
 ```
 
 ```text
@@ -61,7 +85,7 @@ def water(angle=104.5, length=.9572):
 
 def closed(atoms, basis="cc-pvdz", charge=0):
     mol = gto.M(atom=atoms, unit="Angstrom", basis=basis, charge=charge, verbose=0)
-    mf = scf.RHF(mol)
+    mf = portable(scf.RHF(mol))
     mf.conv_tol = 1e-12
     mf.conv_tol_grad = 1e-8
     mf.kernel()
@@ -251,7 +275,7 @@ def gga_terms(mf):
     return terms
 
 def pbe(m):
-    model = dft.RKS(m)
+    model = portable(dft.RKS(m))
     model.xc = "PBE,PBE"
     model.grids.level = 1
     model.small_rho_cutoff = 0.
@@ -290,7 +314,7 @@ A rigid translation gives $`\sum_A g_A=0`$. For a rotationally invariant energy 
 def displaced_energy(mf,coords,use_grid):
     moved = mf.mol.copy()
     moved.set_geom_(coords,unit="Bohr")
-    f = pbe(moved) if use_grid else scf.RHF(moved)
+    f = pbe(moved) if use_grid else portable(scf.RHF(moved))
     f.conv_tol,f.conv_tol_grad = 1e-12,1e-8
     f.kernel()
     assert f.converged

@@ -31,6 +31,8 @@ Exactness through polynomial degree $n-1$ requires $`\sum_j w_j x_j^k=m!\delta_{
 
 **Run the experiment.** Use a fresh CPU session and Run all. The first cell installs the tested PySCF version on Colab if needed. Each notebook is self-contained. The static figure remains visible on GitHub. Run the control cell in a live kernel to explore it.
 
+**Numerical note.** If the default eigensolver reports an internal error in the small DIIS extrapolation, the setup retries that step with the divide-and-conquer driver. The SCF tolerances and physical Hamiltonian stay fixed.
+
 ```python
 import os, sys, subprocess
 from importlib.metadata import version, PackageNotFoundError
@@ -53,6 +55,28 @@ np.set_printoptions(precision=7, suppress=True)
 def check(a, b, tol=1e-8):
     assert_allclose(a, b, atol=tol, rtol=0)
 print("PySCF",version("pyscf"),"NumPy",np.__version__,"SciPy",scipy.__version__)
+
+# Keep standard PySCF DIIS except on a LAPACK internal failure in its small solve.
+class PortableDIIS(scf.diis.CDIIS):
+    def extrapolate(self, nd=None):
+        try:
+            return super().extrapolate(nd)
+        except np.linalg.LinAlgError as err:
+            if "internal error" not in str(err).lower():
+                raise
+        n = self.get_num_vec() if nd is None else nd
+        H = self._H[:n+1,:n+1]
+        values,U = scipy.linalg.eigh(H,driver="evd")
+        keep = abs(values)>1e-14
+        if keep.all():
+            coeff = np.linalg.solve(H,np.eye(n+1)[0])
+        else:
+            coeff = U[:,keep]@(U[0,keep].conj()/values[keep])
+        return sum(c*self.get_vec(i) for i,c in enumerate(coeff[1:]))
+
+def portable(mf):
+    mf.DIIS = PortableDIIS
+    return mf
 ```
 
 ```text
@@ -107,7 +131,7 @@ A minimum singular value below 0.9 is a deliberately conservative rejection rule
 ```python
 def closed(atoms, basis="cc-pvdz", charge=0):
     mol = gto.M(atom=atoms, unit="Angstrom", basis=basis, charge=charge, verbose=0)
-    mf = scf.RHF(mol)
+    mf = portable(scf.RHF(mol))
     mf.conv_tol = 1e-12
     mf.conv_tol_grad = 1e-8
     mf.kernel()
@@ -156,7 +180,7 @@ def sampler(mf,mode):
     S = mf.get_ovlp()
     @lru_cache(None)
     def evaluate(F):
-        f = scf.RHF(m)
+        f = portable(scf.RHF(m))
         core = mf.get_hcore()+F*z
         f.get_hcore = lambda *args: core
         f.conv_tol,f.conv_tol_grad = (1e-7,1e-4) if mode=="loose" else (1e-13,1e-9)
@@ -175,9 +199,6 @@ for key,f in samples.items():
 
 ```text
 ('CO', 'tight') E, μz, smallest overlap at 0.01 au (np.float64(-112.74898571551877), np.float64(0.030817261606486568), np.float64(0.9999413630061889))
-```
-
-```text
 ('CO', 'loose') E, μz, smallest overlap at 0.01 au (np.float64(-112.74898571523683), np.float64(0.03080826828302108), np.float64(0.9999413102445759))
 ('HF', 'tight') E, μz, smallest overlap at 0.01 au (np.float64(-100.02728606025622), np.float64(0.8064005058855663), np.float64(0.9999515028057298))
 ('HF', 'loose') E, μz, smallest overlap at 0.01 au (np.float64(-100.02728606022905), np.float64(0.8063994300776876), np.float64(0.9999515140236199))

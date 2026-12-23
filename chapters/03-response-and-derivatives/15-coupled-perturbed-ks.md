@@ -26,6 +26,8 @@ PySCF supplies the converged orbitals, Gaussian integrals and Libxc derivatives.
 
 **Run the experiment.** Use a fresh CPU session and Run all. The first cell installs the tested PySCF version on Colab if needed. Each notebook is self-contained. The static figure remains visible on GitHub. Run the control cell in a live kernel to explore it.
 
+**Numerical note.** If the default eigensolver reports an internal error in the small DIIS extrapolation, the setup retries that step with the divide-and-conquer driver. The SCF tolerances and physical Hamiltonian stay fixed.
+
 ```python
 import os, sys, subprocess
 from importlib.metadata import version, PackageNotFoundError
@@ -48,6 +50,28 @@ np.set_printoptions(precision=7, suppress=True)
 def check(a, b, tol=1e-8):
     assert_allclose(a, b, atol=tol, rtol=0)
 print("PySCF",version("pyscf"),"NumPy",np.__version__,"SciPy",scipy.__version__)
+
+# Keep standard PySCF DIIS except on a LAPACK internal failure in its small solve.
+class PortableDIIS(scf.diis.CDIIS):
+    def extrapolate(self, nd=None):
+        try:
+            return super().extrapolate(nd)
+        except np.linalg.LinAlgError as err:
+            if "internal error" not in str(err).lower():
+                raise
+        n = self.get_num_vec() if nd is None else nd
+        H = self._H[:n+1,:n+1]
+        values,U = scipy.linalg.eigh(H,driver="evd")
+        keep = abs(values)>1e-14
+        if keep.all():
+            coeff = np.linalg.solve(H,np.eye(n+1)[0])
+        else:
+            coeff = U[:,keep]@(U[0,keep].conj()/values[keep])
+        return sum(c*self.get_vec(i) for i,c in enumerate(coeff[1:]))
+
+def portable(mf):
+    mf.DIIS = PortableDIIS
+    return mf
 ```
 
 ```text
@@ -92,7 +116,7 @@ def singlet_blocks(eri, gaps, exchange=1.):
 atoms = {"CO":"C 0 0 0; O 0 0 1.1282","H₂O":water()}
 def model(name,level,code):
     m = gto.M(atom=atoms[name],basis="6-31g",verbose=0)
-    f = dft.RKS(m)
+    f = portable(dft.RKS(m))
     f.xc = code
     f.grids.level = level
     f.small_rho_cutoff = 0.
@@ -320,9 +344,6 @@ CO 0.0 0 αzz, Fock error, nodes (np.float64(12.641410166983551), np.float64(5.3
 
 ```text
 CO PBE,PBE tol, iterations, residual 1e-05 6 2.104261878641454e-06
-```
-
-```text
 CO PBE,PBE tol, iterations, residual 1e-09 8 5.393452002642478e-10
 dipole derivative minus analytic z column [ 0.       -0.       -0.000003]
 CO 0.0 1 αzz, Fock error, nodes (np.float64(12.653803281166876), np.float64(5.638505391758475e-10), 10360)
@@ -368,6 +389,9 @@ H₂O 0.25 1 αzz, Fock error, nodes (np.float64(4.718032916581652), np.float64(
 H₂O 0.25 2 αzz, Fock error, nodes (np.float64(4.71811043300662), np.float64(3.0275225382236925e-10), 21952)
 H₂O 0.5 0 αzz, Fock error, nodes (np.float64(4.532251002681547), np.float64(4.5828854600138413e-10), 2328)
 H₂O 0.5 1 αzz, Fock error, nodes (np.float64(4.52882954839287), np.float64(2.336052462581506e-10), 10128)
+```
+
+```text
 H₂O 0.5 2 αzz, Fock error, nodes (np.float64(4.528885534798582), np.float64(2.9362794140563864e-10), 21952)
 ```
 

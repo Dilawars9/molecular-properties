@@ -78,3 +78,34 @@ class Response(unittest.TestCase):
         self.assertEqual(mp.external_space(R).shape,(9,6))
         linear = np.array([[1.,2.,3.],[0.,0.,0.],[-1.,-2.,-3.]])
         self.assertEqual(mp.external_space(linear).shape,(9,5))
+
+    def test_diis_internal_failure(self):
+        """Exercise the alternate LAPACK path on regular and dependent vectors."""
+        import ast
+        from pathlib import Path
+        from unittest.mock import patch
+        import nbformat
+        import scipy
+        books = Path(__file__).resolve().parents[1]/"notebooks"
+        helpers = []
+        for path in sorted(books.glob("1[3-8]-*.ipynb")):
+            cell = nbformat.read(path,as_version=4).cells[1]
+            helpers.append(cell.source.split("class PortableDIIS",1)[1])
+        self.assertEqual(len(set(helpers)),1)
+        namespace = dict(scf=scf,scipy=scipy,np=np)
+        exec(compile(ast.parse("class PortableDIIS"+helpers[0]),"<DIIS test>","exec"),namespace)
+        for diagonal in ([1.,2.,3.],[1.,0.,0.]):
+            obj = namespace["PortableDIIS"]()
+            matrix = np.ones((4,4))
+            matrix[0,0] = 0.
+            matrix[1:,1:] = np.diag(diagonal)
+            obj._H = matrix
+            obj.get_vec = lambda i: np.eye(3)[i]
+            reference = (np.linalg.pinv(matrix,rcond=1e-14)@np.eye(4)[0])[1:]
+            with patch.object(scf.diis.CDIIS,"extrapolate",
+                              side_effect=np.linalg.LinAlgError("Internal Error.")):
+                assert_allclose(obj.extrapolate(3),reference,atol=1e-12)
+            with patch.object(scf.diis.CDIIS,"extrapolate",
+                              side_effect=np.linalg.LinAlgError("Singular matrix")):
+                with self.assertRaises(np.linalg.LinAlgError):
+                    obj.extrapolate(3)
