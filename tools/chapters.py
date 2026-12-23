@@ -1,0 +1,114 @@
+"""Render executed notebooks as GitHub Markdown. Run with --check to detect drift."""
+import argparse
+import base64
+from pathlib import Path
+import re
+import nbformat
+
+root = Path(__file__).resolve().parents[1]
+destination = root / "chapters"
+alt = {
+    "01": "Rotating the molecule changes its projection on the detector",
+    "02": "A density slice and line through triplet oxygen",
+    "03": "H₂ restricted and exact finite-basis energies with natural occupations",
+    "04": "Dipole and quadrupole as the expansion centre moves",
+    "05": "Directional polarizabilities and contributions from successive excited states",
+    "06": "Bond energy and slopes with and without the overlap derivative",
+    "07": "Opposing nuclear and electronic dipoles as water bends",
+    "08": "Moving the origin changes individual moments and the truncated potential",
+}
+
+
+def github_math(text):
+    """Keep GitHub's Markdown layer from rewriting TeX before MathJax sees it."""
+    def display(m):
+        # A terminal double backslash otherwise gains a third slash in the HTML.
+        tex = m[1].strip().replace("\\\\\n", "\\\\[0pt]\n")
+        return "```math\n" + tex + "\n```"
+
+    def inline_tex(expr):
+        # Literal inequalities can become double-escaped HTML entities.
+        tex = expr.replace("<", r"\lt ").replace(">", r"\gt ")
+        return "$`" + tex + "`$" if re.search(r"[\\_*]", tex) else "$" + expr + "$"
+
+    return re.sub(r"\$\$(.*?)\$\$|\$([^$\n`]+)\$",
+                  lambda m: display(m) if m[1] is not None else inline_tex(m[2]), text, flags=re.S)
+
+
+def render(path):
+    book = nbformat.read(path, as_version=4)
+    nbformat.validate(book)
+    blocks = []
+    figures = {}
+    for cell in book.cells:
+        if cell.cell_type == "markdown":
+            # GitHub can mistake a bare less-than sign followed by a letter for HTML.
+            for formula in re.findall(r"\$\$(.*?)\$\$", cell.source, flags=re.S):
+                if re.search(r"<[a-zA-Z]", formula):
+                    raise ValueError(f"Use a LaTeX less-than command in {path.name}, cell {cell.id}")
+            blocks.append(github_math(cell.source).strip())
+        elif cell.cell_type == "code":
+            if cell.execution_count is None:
+                raise ValueError(f"Run all cells in {path} first")
+            blocks.append("```python\n" + cell.source.rstrip() + "\n```")
+            for out in cell.outputs:
+                if out.output_type == "stream":
+                    text = out.text
+                elif out.output_type in ("display_data", "execute_result"):
+                    if "image/png" in out.data:
+                        name = f"figures/{path.stem}-{len(figures)+1}.png"
+                        figures[name] = base64.b64decode(out.data["image/png"])
+                        key = path.stem.split("-")[0]
+                        caption = alt.get(f"{key}-{len(figures)}",alt.get(key,"Notebook figure"))
+                        blocks.append(f"![{caption}]({name})")
+                        continue
+                    text = out.data["text/plain"]
+                else:
+                    raise ValueError(f"Unexpected output in {path.name}: {out.output_type}")
+                blocks.append("```text\n" + "\n".join(line.rstrip() for line in text.rstrip().splitlines()) + "\n```")
+        else:
+            raise ValueError(f"Unsupported cell type {cell.cell_type}")
+    return {path.stem + ".md": ("\n\n".join(blocks) + "\n").encode(), **figures}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--only", nargs="+", help="Run one or more prefixes such as 06 07")
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--run", action="store_true", help="Reexecute locally before rendering")
+    args = parser.parse_args()
+    if args.check and args.run:
+        parser.error("Use --check on saved outputs, or --run to regenerate them")
+    paths = sorted(p for p in (root / "notebooks").rglob("*.ipynb")
+                   if p.stem.startswith(tuple(args.only or [""])))
+    if not paths:
+        parser.error("No matching notebooks")
+    for path in paths:
+        if args.run:
+            from nbclient import NotebookClient
+            book = nbformat.read(path, as_version=4)
+            NotebookClient(book, kernel_name="python3", timeout=180, record_timing=False).execute()
+            book.metadata.pop("language_info", None)
+            # Keep static plots portable. Recreate live controls only on Run all.
+            if any("interactive" in c.metadata.get("tags", []) for c in book.cells):
+                book.metadata.pop("widgets", None)
+                for cell in book.cells:
+                    if "interactive" in cell.metadata.get("tags", []):
+                        if any(o.output_type == "error" or o.output_type == "stream"
+                               for o in cell.outputs):
+                            raise RuntimeError(f"Inspect widget output in {path}")
+                        cell.outputs = []
+            nbformat.write(book, path)
+        for name, data in render(path).items():
+            file = destination / ("01-foundations" if int(path.stem[:2]) <= 6 else "02-electrostatics") / name
+            if args.check:
+                if not file.exists() or file.read_bytes() != data:
+                    raise SystemExit(f"Out of date: {name}")
+            else:
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_bytes(data)
+        print(f"OK  {path.name}")
+
+
+if __name__ == "__main__":
+    main()

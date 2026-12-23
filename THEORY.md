@@ -1,0 +1,66 @@
+# Theory and conventions
+
+[Learning guide](LEARNING.md) · [Numerical kernels](src/molprops/core.py) · [Worked calculations](chapters/README.md)
+
+## 1. Which space does each index live in?
+
+| Symbol | Array shape | Meaning |
+|---|---|---|
+| C | K × L | MO coefficients, basis functions down rows |
+| S, D | K × K | AO overlap and density in the original nonorthogonal basis |
+| A | G × K | Values of K AOs at G points |
+| r | 3 × K × K | Position integrals with Cartesian axis first |
+| g | L × L × L × L | Chemists' two-electron integrals, grouped by electron |
+| Γ | L × L × L × L | Ordered pairs in the same contraction order as g |
+| Q, Ω | 3 × 3 and 3 × 3 × 3 | Traceless moments in the laboratory frame |
+
+In Chapter 03 only, U is the AO-to-MO matrix and C is the two-electron amplitude array. The basis functions in the examples are real. Use a conjugate transpose for complex orbitals. The small pair solver assumes real amplitudes and a two-electron singlet.
+
+```math
+C^\dagger S C=I,\qquad D=C\,\mathrm{diag}(f)\,C^\dagger,\qquad N=\mathrm{Tr}(DS).
+```
+
+An AO operator already contains the overlap of bra and ket with its kernel. The identity operator has AO integrals S. A one-electron property has contraction Tr(DA) with its own matrix A. To obtain natural occupations from an AO density, diagonalize the Hermitian matrix below in a linearly independent space. The reduced matrices in Chapter 03 are already in orthonormal orbitals.
+
+```math
+\widetilde D=S^{1/2}DS^{1/2},\qquad \mathrm{Tr}(\widetilde D)=N.
+```
+
+## 2. Decide whether a property is a derivative
+
+A positive field points in the direction of force on a positive charge. The total energy includes the nuclei. Its first derivative gives the negative dipole, and its second derivative gives the negative static polarizability at fixed geometry.
+
+```math
+E(\mathbf F)=E_0-\sum_i\mu_i F_i-\frac12\sum_{ij}\alpha_{ij}F_iF_j+O(\|\mathbf F\|^3).
+```
+
+The first derivative at a stationary state can avoid explicit orbital derivatives. The second generally requires orbital relaxation. A nuclear displacement also changes atom-centered functions. For a normalized one-electron eigenpair with moving overlap, use
+
+```math
+\frac{d\epsilon}{dR}=c^\dagger\left(\frac{dh}{dR}-\epsilon\frac{dS}{dR}\right)c .
+```
+
+Add the nuclear slope to get a total gradient. Negate the gradient to obtain a force. See [Chapter 05](chapters/01-foundations/05-perturbation-theory.md) and [Chapter 06](chapters/01-foundations/06-stationarity.md).
+
+## 3. Keep the axes and the origin explicit
+
+Active rotations act on column vectors on the left. For a row table of coordinates use `xyz @ U.T`. Shifting the expansion origin by a changes every source coordinate to x − a. These are different operations.
+
+```math
+\mu_{\rm rot}=U\mu,\quad Q_{\rm rot}=UQU^{\mathsf T},\quad
+\mu_{\rm shift}=\mu-qa,\quad
+Q=\frac{3M-I\,\mathrm{Tr}(M)}2 .
+```
+
+Use signed charge moments. Electronic number density is positive. Its contribution to the electric moments has a minus sign. Nuclear charges here correspond to all-electron models. All units below are atomic unless marked otherwise.
+
+| Quantity | Atomic unit | Common mistake |
+|---|---|---|
+| Position | bohr | Reading `atom_coords()` as ångström |
+| Energy | hartree | Comparing electronic energy with total energy |
+| Dipole | e bohr ≈ 2.541746 D | Comparing a signed projection with a magnitude |
+| Quadrupole | e bohr² | Omitting the half factor or a length conversion |
+| Polarizability | e² bohr² per hartree | Confusing clamped nuclei with a relaxed geometry |
+| Force | hartree per bohr | Using the sign of the gradient |
+
+See [Chapter 04](chapters/01-foundations/04-frames-and-origins.md) for the symmetry tests and [Chapter 08](chapters/02-electrostatics/08-higher-moments.md) for a physical check using the potential.

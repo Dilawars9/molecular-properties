@@ -1,0 +1,52 @@
+"""Run clean kernels, scientific assertions and alternate widget settings in memory."""
+from pathlib import Path
+
+import nbformat
+from nbclient import NotebookClient
+
+ROOT = Path(__file__).resolve().parents[1]
+# The calls exercise nondefault controls without requiring a running browser.
+CASES = {
+    "01": "frame_view(180, 'H₂O')",
+    "02": "spin_view(1., 'Total')",
+    "03": "bond_view(.6)",
+    "04": "origin_view('NH₄⁺', 90, -1.)",
+    "05": "spectrum_view(len(groups))",
+    "06": "gradient_view(False, 1.8)",
+    "07": "bend_view(120.)",
+    "08": "probe_view('CO₂', -1.2, 18)",
+}
+
+
+def png(cell):
+    return [o.data["image/png"] for o in cell.outputs if "image/png" in o.get("data", {})]
+
+
+def replay(path):
+    book = nbformat.read(path, as_version=4)
+    for c in book.cells:
+        if c.cell_type == "code":
+            c.outputs = []
+            c.execution_count = None
+    book.cells.append(nbformat.v4.new_code_cell(CASES[path.name[:2]]))
+    NotebookClient(book, kernel_name="python3", timeout=240, record_timing=False).execute()
+    cells = [c for c in book.cells if c.cell_type == "code"]
+    default = [p for c in cells[:-1] for p in png(c)]
+    alternate = png(cells[-1])
+    if len(default) != 1 or len(alternate) != 1 or alternate == default:
+        raise RuntimeError(f"Inspect the default and alternate figures for {path}")
+    for c in cells:
+        if "interactive" in c.metadata.get("tags", []):
+            if not any("application/vnd.jupyter.widget-view+json" in o.get("data", {}) for o in c.outputs):
+                raise RuntimeError(f"Missing widget in {path}")
+            if any(o.output_type == "stream" for o in c.outputs):
+                raise RuntimeError(f"Unexpected widget output in {path}")
+    print("PASS", path.stem, "and", CASES[path.name[:2]], flush=True)
+
+
+if __name__ == "__main__":
+    paths = sorted((ROOT/"notebooks").glob("*.ipynb"))
+    if [p.name[:2] for p in paths] != sorted(CASES):
+        raise RuntimeError("Every chapter needs an alternate interaction test")
+    for path in paths:
+        replay(path)

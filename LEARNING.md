@@ -1,0 +1,176 @@
+# Learning guide
+
+[Home](README.md) · [Theory](THEORY.md) · [Molecular inputs](molecules/README.md) · [Benchmarks](benchmarks/README.md) · [Research exercises](RESEARCH.md)
+
+## Start here
+
+Bring basic matrix algebra, a working knowledge of orbital coefficients and the ability to read a Python loop. The first two chapters establish the metric and sign conventions. Write down a prediction before running each plot, then explain the residual in physical units.
+
+- **Density to dipole** · 01 → 02 → 04 → 06 → 07. Check the sign, electron count, frame and energy derivative.
+- **Wavefunction to response** · 02 → 03 → 05 → 06. Compare an expectation value with a sum over virtual orbitals and a variational derivative.
+- **Electrostatics** · 01 → 04 → 07 → 08. Predict which moments change before touching the origin control.
+
+## Published chapters
+
+| Chapter | Experiment | Notebook | Run |
+|:---|:---|:---:|:---:|
+| [01 · What does a molecular property measure?](chapters/01-foundations/01-measuring-properties.md) | Rotate CO and H₂O and read a detector projection | [ipynb](notebooks/01-measuring-properties.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/01-measuring-properties.ipynb) |
+| [02 · From orbital coefficients to charge and spin](chapters/01-foundations/02-orbital-density.md) | Slice the spin density of triplet O₂ | [ipynb](notebooks/02-orbital-density.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/02-orbital-density.ipynb) |
+| [03 · One electron, two electrons and the energy of a pair](chapters/01-foundations/03-reduced-densities.md) | Stretch H₂ and track its two natural occupations | [ipynb](notebooks/03-reduced-densities.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/03-reduced-densities.ipynb) |
+| [04 · Rotate the molecule or move the origin?](chapters/01-foundations/04-frames-and-origins.md) | Move the origin in NH₃, NH₄⁺ and CO₂ | [ipynb](notebooks/04-frames-and-origins.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/04-frames-and-origins.ipynb) |
+| [05 · How a virtual state polarizes a molecule](chapters/01-foundations/05-perturbation-theory.md) | Truncate the H₂⁺ response and relax LiH | [ipynb](notebooks/05-perturbation-theory.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/05-perturbation-theory.ipynb) |
+| [06 · What survives at stationarity?](chapters/01-foundations/06-stationarity.md) | Switch off the moving-basis correction in H₂⁺ | [ipynb](notebooks/06-stationarity.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/06-stationarity.ipynb) |
+| [07 · A dipole from three independent routes](chapters/02-electrostatics/07-permanent-dipoles.md) | Bend H₂O and audit the small residual in CO | [ipynb](notebooks/07-permanent-dipoles.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/07-permanent-dipoles.ipynb) |
+| [08 · Quadrupoles and the origin of higher moments](chapters/02-electrostatics/08-higher-moments.md) | Move a multipole center while holding a probe fixed | [ipynb](notebooks/08-higher-moments.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/08-higher-moments.ipynb) |
+
+## Check your understanding
+
+### [01 · What does a molecular property measure?](chapters/01-foundations/01-measuring-properties.md)
+
+H₂O, CO · No earlier chapter
+
+Specify geometry, orientation, isotope, state and units. Convert a signed dipole vector from atomic units to debye. Round trip units and reverse the CO axis. The magnitude must survive.
+
+### [02 · From orbital coefficients to charge and spin](chapters/01-foundations/02-orbital-density.md)
+
+H₂O, triplet O₂ · [01](chapters/01-foundations/01-measuring-properties.md)
+
+Build spin-resolved AO densities from occupied columns. Evaluate electron counts with the overlap and recover the density on a grid. Compare Tr(DS), spin counts and quadrature. Rotate equally occupied orbitals.
+
+### [03 · One electron, two electrons and the energy of a pair](chapters/01-foundations/03-reduced-densities.md)
+
+He, stretched H₂ · [02](chapters/01-foundations/02-orbital-density.md)
+
+Contract a one-body operator with the 1-RDM. Evaluate pair repulsion from a tiny full-CI 2-RDM with explicit index conventions. Recover the electronic energy and trace the 2-RDM to the 1-RDM. Include a swapped-index counterexample.
+
+### [04 · Rotate the molecule or move the origin?](chapters/01-foundations/04-frames-and-origins.md)
+
+NH₃, CO₂, NH₄⁺ · [01](chapters/01-foundations/01-measuring-properties.md) · [02](chapters/01-foundations/02-orbital-density.md)
+
+Rotate vectors and rank-two tensors. Translate the multipole origin for a charged molecule and derive the charge term. Compare with a fresh calculation in the transformed frame. Test symmetry zeros and invariant eigenvalues.
+
+### [05 · How a virtual state polarizes a molecule](chapters/01-foundations/05-perturbation-theory.md)
+
+H₂⁺, LiH · [03](chapters/01-foundations/03-reduced-densities.md) · [04](chapters/01-foundations/04-frames-and-origins.md)
+
+Build a one-electron sum over states with a field perturbation. Derive the reduced resolvent and isolate the role of small denominators. Compare the complete finite-basis sum to energy curvature. Vary the virtual cutoff away from degeneracies.
+
+### [06 · What survives at stationarity?](chapters/01-foundations/06-stationarity.md)
+
+CO, H₂⁺ · [03](chapters/01-foundations/03-reduced-densities.md) · [05](chapters/01-foundations/05-perturbation-theory.md)
+
+Separate explicit field derivatives, orbital response and the moving AO metric. Evaluate a fixed-basis field derivative and a bond derivative. Compare displaced energies with and without overlap response. Show which term survives stationarity.
+
+### [07 · A dipole from three independent routes](chapters/02-electrostatics/07-permanent-dipoles.md)
+
+H₂O, CO · [02](chapters/01-foundations/02-orbital-density.md) · [04](chapters/01-foundations/04-frames-and-origins.md) · [06](chapters/01-foundations/06-stationarity.md)
+
+Combine nuclear and electronic terms, integrate the grid density and differentiate field-dependent total energies with signed axes. Compare PySCF and the three paths. Use the equilibrium experimental dipole only at the interpretation stage.
+
+### [08 · Quadrupoles and the origin of higher moments](chapters/02-electrostatics/08-higher-moments.md)
+
+CO₂, H₂O · [04](chapters/01-foundations/04-frames-and-origins.md) · [07](chapters/02-electrostatics/07-permanent-dipoles.md)
+
+Construct raw second moments and the traceless Buckingham tensor with its one-half factor. Derive the octupole translation rule. Compare the quadrupole with PySCF. Check axial degeneracy and trace, then translate polar water.
+
+## Planned chapters 09–60
+
+The following are proposed experiments. **Build** means implementing the central algorithm here. **Hybrid** combines a local implementation with a specialist calculation. **Specialist** uses a dedicated program and focuses on interpretation and independent checks. Each row describes the intended test before the chapter can be published.
+
+
+### Electrostatics and induction
+
+| No. | Topic | Approach | Prerequisites | Molecular test |
+|---|---|---|---|---|
+| 09 | Electrostatic potential and electric field | Build | 02 07 | HF, formaldehyde · Compare against grid integration away from singularities. Check far-field decay and finite-difference sign. |
+| 10 | Distributed multipoles | Build | 08 09 | H₂O, benzene · Require charge and dipole closure, then test on unseen exterior points. Distinguish this partition from Stone DMA. |
+| 11 | Static polarizability from finite fields | Build | 05 07 | H₂O, N₂ · Check tensor symmetry, step convergence, diffuse functions and later the 14 response solve. |
+| 12 | Induction and the limits of a point model | Build | 09 11 | H₂O dimer, Ne near HF · Recover the one-site limit and compare with a direct block solve. Separate induction from the total binding energy. |
+
+### Response and analytic derivatives
+
+| No. | Topic | Approach | Prerequisites | Molecular test |
+|---|---|---|---|---|
+| 13 | Stable numerical differentiation | Build | 05 11 | CO, HF · Show a convergence window across step sizes and SCF tolerances. Reject state switches. |
+| 14 | Coupled-perturbed Hartree–Fock | Build | 05 11 13 | H₂O · Test A and B against get_ab, then compare dipole differences, residuals and the optional iterative solver. |
+| 15 | Coupled-perturbed Kohn–Sham | Build | 14 | CO, H₂O · Test directional changes of the Fock matrix and relaxed field derivatives. Converge both grids and response thresholds. |
+| 16 | Adjoints, Lagrangians and Z-vectors | Build | 14 15 | LiH, CO · Compare direct and adjoint contractions with numerical differentiation of the same target. |
+| 17 | Analytical molecular forces | Build | 06 15 16 | H₂O, NH₃ · Check all Cartesian components against displaced energies, PySCF gradients, net force and torque. |
+| 18 | Nuclear response and Cartesian Hessians | Hybrid | 14 17 | H₂O, CO₂ · Compare to PySCF Hessians and test symmetry. At a stationary geometry check the external-mode null space. |
+
+### Vibrations and spectra
+
+| No. | Topic | Approach | Prerequisites | Molecular test |
+|---|---|---|---|---|
+| 19 | Harmonic normal modes | Build | 18 | H₂O, CO₂ · Recover three water and four linear CO₂ modes, counting degeneracies. Check PySCF with identical masses. |
+| 20 | Isotopes and mode tracking | Build | 19 | H₂O, HDO, D₂O · Verify uniform mass scaling and compare degenerate subspaces. Keep the Born–Oppenheimer limitation visible. |
+| 21 | Infrared intensities | Build | 07 19 | H₂O, CO₂ · Compare analytic and displaced derivatives with identical masses. Test charge conservation and the inactive CO₂ symmetric stretch. |
+| 22 | Raman activities and polarization | Build | 14 19 | H₂O, CO₂ · Test mode sign and rotational invariance. Compare analytic data when available. Separate activities from laser-dependent intensities. |
+| 23 | From sticks to measured spectra | Build | 21 22 | H₂O, acetone · Conserve integrated area with the proper Jacobian. Label phase, scaling and frequency assignment. |
+| 24 | Anharmonicity and resonances | Hybrid | 19 23 | HF, CO₂, water dimer · Compare selected bands with a VPT2 or GVPT2 reference. Follow near-resonant states and flag floppy modes. |
+
+### Magnetic response
+
+| No. | Topic | Approach | Prerequisites | Molecular test |
+|---|---|---|---|---|
+| 25 | Magnetic perturbations and gauge origin | Hybrid | 04 14 | H₂O, benzene · Translate the molecule and vary gauge origin independently. Compare totals at several basis sizes. |
+| 26 | Magnetizability tensors | Hybrid | 25 | N₂, benzene · Test linear-molecule symmetry and signs. Compare with a matched benchmark, retaining the diamagnetic convention. |
+| 27 | Absolute nuclear shielding | Hybrid | 25 | H₂O, CH₄, NH₃ · Test equivalent nuclei, translation and basis convergence. Cross-check an independent GIAO calculation. |
+| 28 | From shielding to chemical shift | Build | 27 | Ethanol, acetone, TMS · Validate by held-out molecule with solvent, temperature, stereochemical assignment and reference recorded. |
+| 29 | Indirect nuclear spin couplings | Hybrid | 25 27 | HF, CH₃F · Check pair reciprocity, isotope scaling and units. Match published signs and element-specific basis conventions. |
+| 30 | Electron paramagnetic resonance | Specialist | 25 27 | CH₃ radical, NO · Check the free-spin and zero-coupling limits, equivalent protons and isotope labels. Require a specialist reference for spin–orbit terms. |
+
+### Optical and nonlinear properties
+
+| No. | Topic | Approach | Prerequisites | Molecular test |
+|---|---|---|---|---|
+| 31 | Frequency-dependent polarizability | Build | 05 14 | H₂O, ethylene · Recover the static tensor and test off-resonant frequency symmetry. Flag poles and record the chosen linewidth. |
+| 32 | From molecular response to refractive index | Build | 31 | Ne, Ar, dilute N₂ · Recover the vacuum and low-density limits. Compare to gas data only at matched temperature, pressure and frequency. |
+| 33 | First hyperpolarizability and second-harmonic generation | Build | 13 14 31 | H₂O, CO₂, urea · Test the inversion zero, static permutation symmetry and Richardson extrapolation. Compare dynamic SHG to published tensors separately. |
+| 34 | Second hyperpolarizability and nonlinear optics | Hybrid | 13 31 33 | H₂, ethylene · Check polynomial convention and origin, precision and diffuse-basis convergence. Distinguish γ from two-photon transition strengths. |
+| 35 | Optical rotation and dispersion | Specialist | 25 31 | Propylene oxide enantiomers · Mirror both structures, compare equal magnitudes and opposite signs, then translate the origin and compare gauges. |
+| 36 | Circular dichroism | Specialist | 31 35 | Methyloxirane, alanine · Reverse handedness and test phase invariance. Check gauge and conformer dependence separately for ECD and VCD. |
+
+### Real-space analysis and bonding
+
+| No. | Topic | Approach | Prerequisites | Molecular test |
+|---|---|---|---|---|
+| 37 | Mulliken and Löwdin populations | Build | 02 04 | H₂O, LiF · Conserve electron number and spin, then quantify basis dependence in stretched LiF. |
+| 38 | Stockholder atoms and Hirshfeld-I | Build | 02 37 | Formaldehyde, NH₄⁺ · Check weight closure and integrated charge. Compare to HORTON-Part with matched reference atoms and tails. |
+| 39 | ESP fits and restrained charges | Build | 09 37 | Methanol, benzene · Check charge constraints, singular values and held-out ESP. Match a published RESP protocol before using its name. |
+| 40 | Mayer and Wiberg bond indices | Build | 02 37 | N₂, ethane, ethylene · Check symmetry and atom permutations. Repeat with a different AO basis and compare matching Psi4 conventions. |
+| 41 | Electron localization function | Build | 02 38 | Ethane, ethylene, acetylene · Test uniform-gas and single-orbital limits under the stated convention. Compare grid values with ChemTools. |
+| 42 | Quantum theory of atoms in molecules | Hybrid | 02 41 | H₂, ethene, water dimer · Check gradient norms, Hessian signatures, integration residuals and agreement with Critic2 on the same density. |
+
+### Electronic transitions and vibronic structure
+
+| No. | Topic | Approach | Prerequisites | Molecular test |
+|---|---|---|---|---|
+| 43 | Transition moments and oscillator strengths | Build | 05 14 | H₂O, formaldehyde · Compare several PySCF roots, norms and oscillator strengths. Test dark-state selection rules and partial sum convergence. |
+| 44 | Transition and difference densities | Build | 03 43 | Formaldehyde, ethylene · Test zero integrated transition density and electron conservation separately. Recover the transition moment by integration. |
+| 45 | Natural transition orbitals | Build | 44 | Formaldehyde, pyridine · Check singular weights and PySCF projectors. Test invariance within degenerate pairs and specify the amplitude convention. |
+| 46 | Excited-state permanent dipoles | Hybrid | 16 44 45 | Formaldehyde, acrolein · Add the ground-state derivative to the excitation-energy derivative. Monitor state overlaps and compare against correlated references. |
+| 47 | Absorption, emission and excited-state absorption | Hybrid | 43 46 | Formaldehyde, coumarin · Check the energy cycle and the wavelength Jacobian. Separate state-to-state absorption from ground-state transitions. |
+| 48 | Franck–Condon envelopes and Duschinsky mixing | Hybrid | 19 20 47 | CO, formaldehyde · Recover the identical-surface limit, sum intensities over increasing quanta and compare selected lines with Psience. |
+
+### Thermochemistry and environment
+
+| No. | Topic | Approach | Prerequisites | Molecular test |
+|---|---|---|---|---|
+| 49 | Molecular partition functions | Build | 19 20 | N₂, H₂O · Check high-temperature limits and distinguish linear and nonlinear rotor counts. Match an independent ideal-gas calculation. |
+| 50 | Enthalpy, entropy, heat capacity and free energy | Build | 49 | H₂O, NH₃ · Check Cp against finite differences of H, G against H−TS and the ideal-gas Cp−Cv identity. Compare PySCF. |
+| 51 | Conformers, low modes and hindered rotors | Hybrid | 49 50 | n-Butane, ethanol · Check degeneracy counting and limiting barriers. Avoid counting the same torsion in both a rotor and conformer degeneracy. |
+| 52 | Solvation and standard states | Hybrid | 50 51 | Methanol, acetone · Check a neutral hydration subset against FreeSolv. Record which terms the solvent model already includes and test conversion signs. |
+| 53 | Redox potentials | Hybrid | 02 52 | Quinone and semiquinone, ferrocene reference · Recover zero for a self-reference pair. Check spin and diffuse functions, then compare only like experimental potentials. |
+| 54 | Acidity and microscopic protonation states | Hybrid | 51 52 | Acetic acid, substituted phenols · Check reference cancellation, cycle closure and the single-site limit. Compare held-out apparent pKa values with matched conditions. |
+
+### Correlated properties and research validation
+
+| No. | Topic | Approach | Prerequisites | Molecular test |
+|---|---|---|---|---|
+| 55 | When an MP2 density gives the wrong dipole | Build | 14 16 | CO, HF · Recover the unrelaxed density contraction and the relaxed total-energy derivative separately. Repeat in an augmented basis. |
+| 56 | Coupled-cluster properties and lambda equations | Hybrid | 16 55 | HF, H₂O · Test lambda residuals and reoptimized energy slopes. Label which orbital and amplitude responses the density contains. |
+| 57 | Relativistic operators and picture change | Specialist | 03 25 56 | HCl, HBr, HI · Isolate operator transformation by holding the state fixed. Require a spin–orbit reference before interpreting heavy-element magnetic tensors. |
+| 58 | Basis and model convergence by property | Build | 07 11 33 55 | CO, water, fluoride ion · Check anion stability, inspect tensor components and compare a held-out dipole and α subset. Keep β convergence separate. |
+| 59 | Experimental data and uncertainty | Build | 23 28 50 58 | Water, ammonia, acetone · Reject mixed units, ambiguous assignments, duplicated conformers and mismatched equilibrium or vibrational averages. Report absolute errors near zero. |
+| 60 | A reproducible property benchmark | Hybrid | 22 43 52 59 | H₂O, CO₂, formaldehyde, blind holdouts · Compare two implementations and an independent reference per scored property. Report per-family errors, failed cases and uncertainty. |

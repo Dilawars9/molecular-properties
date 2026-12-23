@@ -1,0 +1,43 @@
+# Reproducing and maintaining the chapters
+
+[Home](README.md) · [Numerical checkpoints](benchmarks/README.md) · [Validation workflow](.github/workflows/validation.yml)
+
+## Reproduce the notebooks
+
+Use the Python 3.12 setup in the README. [Constraints](environments/reference.txt) pin key packages including PySCF 2.15.0. They are not a full transitive environment lock. Colab uses its provided scientific stack and the setup cell checks the PySCF version. Restart the runtime if replacing an already imported package.
+
+```bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -m unittest discover -s tests -v
+python tools/chapters.py --check
+python tools/validate_links.py
+python tools/replay.py
+```
+
+- The unit suite exercises numerical kernels including complex orbitals, charged translations and a molecular CO₂ regression. It also compares syntax trees of the reusable definitions with the copies embedded in the notebooks.
+- The export check rebuilds Markdown and figure bytes in memory from saved outputs. The link check resolves local paths and the repository targets behind Colab links. It does not sign into Google.
+- Replay starts a fresh Jupyter kernel per notebook with cleared outputs. It runs the scientific assertions and requires a live widget representation. It calls the figure function at a second setting and checks for a changed PNG. It leaves tracked files untouched. Browser layout and the hosted Colab environment need separate inspection.
+- Floating-point differences are tested using explicit tolerances in the cells. Replay does not require pixel identity across platforms.
+
+## Edit a chapter
+
+The notebook is the source. Edit it and update matching shared functions under [src/molprops](src/molprops/core.py). Use one cell tagged `interactive` for the live control and call the plotting function once in a separate cell for the static figure. Keep the numerical assertions outside widget callbacks. For a new notebook, register an alternate callback in [replay.py](tools/replay.py) and add a caption and destination in [chapters.py](tools/chapters.py).
+
+```bash
+python tools/chapters.py --run --only 07
+python tools/chapters.py --check
+```
+
+The first command overwrites the selected notebook, Markdown and figure. It removes transient widget outputs. The renderer protects TeX from Markdown escaping while leaving the notebook equations in standard dollar delimiters.
+
+## Test equation rendering
+
+With Node.js and npm installed, use a temporary dependency directory. The final command is an optional network check after the current commit is public. It compares GitHub's actual math inputs with the source expressions at that commit.
+
+```bash
+tmpdir=$(mktemp -d)
+npm install --ignore-scripts --no-save --prefix "$tmpdir" mathjax-full@3.2.2
+python tools/check_math.py > "$tmpdir/math.json"
+NODE_PATH="$tmpdir/node_modules" node tools/mathjax.cjs < "$tmpdir/math.json"
+python tools/check_published_math.py THEORY.md chapters/*/0*.md
+```
