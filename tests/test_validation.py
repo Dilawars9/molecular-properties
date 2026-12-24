@@ -39,6 +39,12 @@ class Validation(unittest.TestCase):
         assert_allclose(y,[-1.,-.25])
         assert_allclose(np.r_[1,y]@bar,np.r_[1,y])
 
+    def test_halide_basis_available(self):
+        from pyscf import gto
+        for atom in ("H","Cl","Br","I"):
+            with self.subTest(atom=atom):
+                self.assertTrue(gto.basis.load("x2c-svpall",atom))
+
     def test_scalar_free_particle(self):
         S = np.eye(2)
         T = np.diag([.5,2.])

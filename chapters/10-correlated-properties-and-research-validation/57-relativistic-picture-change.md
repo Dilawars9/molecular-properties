@@ -8,19 +8,21 @@
 
 Use all electrons, point nuclei, fixed representative geometries and the same spatial AO basis in both sectors after restricted kinetic balance. The spin-free construction omits spin–orbit coupling and retains the ordinary two-electron Coulomb interaction. We study a zero-field electric expectation. Magnetic response and derivatives of the field-dependent decoupling require additional terms.
 
-**Run the experiment.** Use a fresh CPU session and Run all. The first cell installs the tested PySCF version on Colab if needed. Each notebook is self-contained. The static figure remains visible on GitHub. Run the control cell in a live kernel to explore it.
+**Run the experiment.** Use a fresh CPU session and Run all. The first cell installs PySCF and Basis Set Exchange on Colab if needed. PySCF obtains x2c-svpall from the local Basis Set Exchange package. The static figure remains visible on GitHub. Run the control cell in a live kernel to explore it.
 
 ```python
 import os, sys, subprocess
 from importlib.metadata import version, PackageNotFoundError
 os.environ.setdefault("OMP_NUM_THREADS","1")
 if "google.colab" in sys.modules or "COLAB_RELEASE_TAG" in os.environ:
-    try:
-        installed = version("pyscf")
-    except PackageNotFoundError:
-        installed = None
-    if installed != "2.15.0":
-        subprocess.check_call([sys.executable,"-m","pip","install","-q","pyscf==2.15.0"])
+    for package,wanted in [("pyscf","2.15.0"),("basis-set-exchange","0.12")]:
+        try:
+            installed = version(package)
+        except PackageNotFoundError:
+            installed = None
+        if installed != wanted:
+            subprocess.check_call([sys.executable,"-m","pip","install","-q",package+"=="+wanted])
+print("Basis Set Exchange",version("basis-set-exchange"))
 import numpy as np
 import scipy
 from scipy.linalg import eigh
@@ -54,6 +56,10 @@ class PortableDIIS(scf.diis.CDIIS):
 def portable(mf):
     mf.DIIS = PortableDIIS
     return mf
+```
+
+```text
+Basis Set Exchange 0.12
 ```
 
 ```text

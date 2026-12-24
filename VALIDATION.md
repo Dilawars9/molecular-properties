@@ -4,7 +4,7 @@
 
 ## Reproduce the notebooks
 
-Use the Python 3.12 setup in the README. [Constraints](environments/reference.txt) pin key packages including PySCF 2.15.0. They are not a full transitive environment lock. Colab uses its provided scientific stack and the setup cell checks the PySCF version. Restart the runtime if replacing an already imported package.
+Use the Python 3.12 setup in the README. [Constraints](environments/reference.txt) pin key packages including PySCF 2.15.0. They are not a full transitive environment lock. Chapter 57 also requires Basis Set Exchange 0.12 for x2c-svpall. The requirements and its Colab cell install this package. Colab uses its provided scientific stack and the setup cell checks the PySCF version. Restart the runtime if replacing an already imported package.
 
 ```bash
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1

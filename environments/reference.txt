@@ -2,6 +2,7 @@
 numpy==2.5.5
 scipy==1.18.1
 pyscf==2.15.0
+basis-set-exchange==0.12
 h5py==3.16.0
 matplotlib==3.11.2
 ipython==9.19.1
