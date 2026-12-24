@@ -20,3 +20,5 @@ from .core import (optical_blocks, paired_modes, driven_alpha, spectral_alpha, g
 from .core import (population_matrix, group_map, pair_indices, stock_weights, stock_iteration,
                    surface_points, restrained_fit, orbital_fields, localization,
                    density_jet, density_stationary, ascent_paths)
+from .core import (singlet_lines, cis_densities, transition_pairs, cis_operator,
+                   cis_overlaps, duschinsky, fc_amplitudes)

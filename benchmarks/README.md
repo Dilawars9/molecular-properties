@@ -95,3 +95,18 @@ These are numerical checkpoints for the [listed structures](../molecules/README.
 | 42 | The water-dimer H···O critical point is near (0.025707, 0, 0.169449) Å. Its density is 0.022821 and its Laplacian is +0.094942 in atomic units. | Compare the same stationary point on [the exported density](critic2/saddles.csv). Inspect both [basin populations and integrated Laplacians](critic2/basins.csv). |
 
 H₂ has a symmetry-enforced population of one per atom. An independent cylindrical quadrature recovers that value. Critic2's final polar grid gives 0.999997 on each site. In CO the carbon population ranges from 4.632016 to 4.632255 across the three grids, and oxygen stays near 9.368014. These data support reporting populations to about 0.001 electron. The electron residual alone would understate the uncertainty in an individual basin.
+
+## Electronic transitions and vibronic structure · 43–48
+
+[Read the chapters](../chapters/08-electronic-transitions-and-vibronic-structure) · [Surface records](../molecules/excited) · [Independent reference procedure](../VALIDATION.md)
+
+| Calculation | Numerical checkpoint | Interpretation |
+|:---|:---|:---|
+| 43 · CIS/aug-cc-pVDZ | H₂O first line 8.68154 eV, f = 0.050852. H₂CO first line 4.55637 eV, f below 10⁻¹⁵. | Check the axis convention and the spin factor. |
+| 44 · CIS/6-31G* | Ethylene first moment magnitude 1.70757 au. Level-3 grid positive difference integrates to about 0.306 electrons. | Each attachment and hole integral is one. |
+| 45 · CIS/6-31G | Pyridine root 6 near 8.900 eV, effective pair count 2.327. Two pairs retain 92.43% of the weight. | Compare weights and subspaces independently of phase. |
+| 46 · CIS/6-31G* | Formaldehyde first excited magnitude 0.730 D from fixed orbitals, 1.519 D from the total derivative. | These are computed at a common ground-like geometry, without nuclear relaxation. |
+| 47 · Formaldehyde | Vertical absorption 4.78814 eV, vertical emission 3.97184 eV, adiabatic gap 4.54073 eV and local harmonic origin 4.43823 eV. | The excited and ground relaxation energies sum to 0.81629 eV. |
+| 47 · Coumarin | Vertical absorption 4.93697 eV, vertical emission 3.82441 eV, adiabatic gap 4.36915 eV. | The lowest singlet has an absolute overlap above 0.96 between successive structures. No zero-point correction is included. |
+| 48 · Carbon monoxide | 2442.29 and 1651.09 inverse centimetres. The equal-curvature Huang–Rhys factor is 3.22012. | Use the ground curvature for the Poisson check. |
+| 48 · Formaldehyde | Vacuum probability 0.090753. Through 4, 7 and 9 quanta the sums are 0.94575, 0.99701 and 0.99952. | The tail is measurable because the truncated probability is left unscaled. |

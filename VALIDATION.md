@@ -44,7 +44,7 @@ python tools/check_published_math.py README.md THEORY.md chapters/*/[0-9][0-9]-*
 
 ## SCF extrapolation on different LAPACK builds
 
-During a small-field scan, SciPy's default symmetric eigensolver can signal an internal LAPACK error while PySCF diagonalizes the small DIIS history matrix. Chapters 13–42 use a local subclass of PySCF's SCF DIIS accelerator. It runs PySCF's usual implementation first. Only an internal linear algebra error in that extrapolation selects the alternate `evd` driver for the history matrix. The fallback retains PySCF's linear-dependence cutoff, SCF settings and electronic model. Unrelated failures propagate. The regression test exercises the fallback for regular and linearly dependent histories.
+During a small-field scan, SciPy's default symmetric eigensolver can signal an internal LAPACK error while PySCF diagonalizes the small DIIS history matrix. Chapters 13–47 use a local subclass of PySCF's SCF DIIS accelerator. It runs PySCF's usual implementation first. Only an internal linear algebra error in that extrapolation selects the alternate `evd` driver for the history matrix. The fallback retains PySCF's linear-dependence cutoff, SCF settings and electronic model. Unrelated failures propagate. The regression test exercises the fallback for regular and linearly dependent histories.
 
 The helper uses the history layout of the pinned PySCF version. Review [PySCF's DIIS implementation](https://github.com/pyscf/pyscf/blob/v2.15.0/pyscf/lib/diis.py) before changing versions.
 
@@ -85,3 +85,18 @@ Each chapter contains the input geometries and the numerical targets for offline
 | 42 | [Critic2 inputs and instructions](benchmarks/critic2) | The independent executable computes critical points from the WFN files and performs basin integration for H₂ and CO. The reference runner regenerates both CSVs. The notebook computes its own Hessians, selected roots and paths and integrates an H₂ half-space independently. |
 
 For HORTON-Part or ChemTools, use the matching stack when preparing the molecular fields or transfer the arrays to the reference environment. The routines are optional. Automated validation uses the embedded comparison values without downloading third-party programs.
+
+## Electronic transitions and vibronic structure
+
+The six notebooks include their own functions, inputs and numerical checks. `tests/test_excited_states.py` checks occupied and virtual rotations, all 36 elements of a small cross-frame determinant overlap, the two formaldehyde Hessians, the embedded geometry and mode arrays, harmonic limits and reference probabilities.
+
+| Chapters | Independent comparison | What it establishes |
+|:---|:---|:---|
+| 43 | Dense integral transformation against PySCF `get_ab`, four iterative TDA energies and strengths per molecule | The TDHF contraction uses supplied reconstructed amplitudes. The two paired equations and metric normalization test the eigenvectors separately. |
+| 44 | Direct grid integration against AO matrix elements | A finite dipole in ethylene tests the sign and magnitude. A symmetry zero alone is insufficient. |
+| 45 | PySCF `get_nto` with copies of the same single-spin amplitudes | Compare weights and principal angles of separated subspaces. A joint rotation within a degenerate block is invisible to the kernel. |
+| 46 | Direct determinant replacements, two field scales and the RHF expectation value | Compare with correlated formaldehyde values only as a scale check. The basis and geometry differ. |
+| 47 | Independent endpoint gaps against sums of relaxation energies, determinant overlaps between adjacent structures and numerical integration per eV and nm | The imported CC3 line is an external example. A correspondence between individual CIS and CC3 roots is not assumed. |
+| 48 | Identical wells, equal-curvature Poisson limit, swapped vacuum overlap, explicit Psience probabilities | These test harmonic overlaps at specified coordinates. A transition moment model is required for intensities. |
+
+[Regenerate the structures and reference data](molecules/excited). The distributed arrays keep gradient optimizations outside routine notebook replay. The full matrix solvers intentionally favor inspection over scaling. On larger systems the occupied–virtual response matrix alone requires storage quadratic in the product of occupied and virtual dimensions.

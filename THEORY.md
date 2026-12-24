@@ -285,3 +285,33 @@ This is why an exact electron count need not give an accurate dipole from point 
 ```
 
 ELF and density have different stationary points. A high ELF value can occur at very low density. Use a density mask and report the cutoff. For the density topology in Chapter 42, the Hessian eigenvalue signs classify a stationary point. Integrating the normalized gradient away from a bond saddle checks connectivity. Integrating the density over a basin additionally requires its boundary, where $`\hat n\cdot\nabla\rho=0`$. Report electron-count closure and the integrated Laplacian of each basin separately.
+
+## Electronic transitions and vibronic structure
+
+[Chapters 43–48](chapters/08-electronic-transitions-and-vibronic-structure) use real restricted singlet amplitudes. For a CIS excitation the occupied-by-virtual matrix $`X`$ has unit Frobenius norm. PySCF’s single-spin block for the corresponding TDA state is $`X/\sqrt{2}`$. Use AO overlap $`S`$, occupied columns $`O`$ and virtual columns $`V`$. The directed transition matrix and unrelaxed density change are
+
+```math
+T=\sqrt{2}OXV^\mathsf{T},\qquad
+\Delta D=VX^\mathsf{T}XV^\mathsf{T}-OXX^\mathsf{T}O^\mathsf{T}.
+```
+
+Both have zero metric trace. A phase reversal flips the transition and leaves the density change invariant. The singular vectors of $`X`$ give paired hole and particle orbitals. Squared singular values sum to one. Contract the transition with a position integral to get a transition moment, or contract the density change to obtain the change in a frozen-orbital permanent moment.
+
+```math
+f_{0k}=\frac{2\omega_k}{3}\sum_{u=x,y,z}|\mu_{0k,u}|^2,
+\qquad
+\mu_{kk,u}=\mu_{00,u}-\frac{d\omega_k}{dF_u}.
+```
+
+The derivative includes the change of the RHF orbitals with field. Verify the state at both field signs by many-electron overlaps. In TDHF use the sum of forward and backward amplitudes for a real length moment and enforce $`X^\mathsf{T}X-Y^\mathsf{T}Y=I`$ on columns of flattened amplitudes. The CIS formulas for normalized hole and particle densities cannot be carried over without specifying a density convention.
+
+### Geometry and vibrational coordinates
+
+Vertical absorption and emission are differences at fixed nuclear positions. Add the ground and excited relaxation energies to recover their separation. The harmonic origin shifts the adiabatic gap by the difference of zero-point energies. With aligned mass-weighted coordinates $`q_e=Jq_g+K`$, the cold-band stick positions and overlap factors are
+
+```math
+E_{\mathbf n}=E_{00}+\sum_i n_i\hbar\omega_{e,i},
+\qquad p_{\mathbf n}=\left|\int \psi^e_{\mathbf n}(Jq+K)^*\psi^g_0(q)\,dq\right|^2.
+```
+
+Completeness requires the sum of probabilities over all final states to be one for orthogonal mixing. This tests the vibrational overlap engine. An electronic moment of zero in the Condon approximation still gives zero electric dipole intensity. Terms linear in the normal coordinates can activate otherwise forbidden bands.

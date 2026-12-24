@@ -105,3 +105,10 @@ All inputs are fixed geometries in ångström. Each notebook contains its own co
 | 42 | H₂, ethene, water dimer and CO | RHF/cc-pVDZ. H₂ and ethene as above. O···O 2.910 along z, O–H 0.9572, H–O–H 104.5°. The donor O–H points at the acceptor, whose bisector is tilted 55° toward x from positive z. CO is centered on the bond midpoint with C at z = −0.564 and O at +0.564. |
 
 For a direct topology comparison use the [exported orbital files](../benchmarks/critic2). The coordinates in the WFN files are in bohr. Keep the accompanying atom order when comparing critical points and basin integrals.
+
+## Electronic transitions and vibronic structure · 43–48
+
+- Chapters 43–45 use water with a 104.5° angle and 0.9572 Å bonds, planar formaldehyde with a 1.208 Å carbonyl and planar ethylene with a 1.338 Å carbon backbone. The molecules lie in the xz plane. Each notebook lists its own basis.
+- The pyridine (45) and s-trans acrolein (46) examples use RDKit 2026.09.3, ETKDGv3 seed 338, MMFF94 relaxation and a planar projection in the xy frame. The starting SMILES were `n1ccccc1` and `C=CC=O`. The four heavy atoms of acrolein were set to a trans dihedral before the last minimization. Reuse the six-decimal notebook coordinates for the stated axes.
+- [Two-surface archive](excited) · Formaldehyde and coumarin geometries in bohr, electronic energies, gradients, formaldehyde Hessians and normal modes, plus reference probabilities. The optimized formaldehyde geometries differ from the earlier illustrative geometry.
+- [CO surface calculation](../tools/co_surfaces.py) · Isotopic masses, bond-length optimization and the five-point curvature used in Chapter 48.

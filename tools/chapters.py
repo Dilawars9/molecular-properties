@@ -15,8 +15,15 @@ sections = {
     30: "05-magnetic-response",
     36: "06-optical-and-nonlinear-properties",
     42: "07-real-space-analysis-and-bonding",
+    48: "08-electronic-transitions-and-vibronic-structure",
 }
 alt = {
+    "43": "Singlet oscillator strengths and polarization dependence of a selected transition",
+    "44": "Transition and difference fields in a slice above the molecular plane",
+    "45": "Natural transition orbital weights and error from truncating a transition matrix",
+    "46": "Exchange of electronic character and dipole slopes through an avoided crossing",
+    "47": "Vertical absorption, emission and excited-state absorption at a selected geometry",
+    "48": "Franck–Condon progression and Duschinsky mode mixing",
     "37": "LiF charge versus separation and contributions from individual lithium shells",
     "38": "Atomic stockholder weights along a bond and convergence of the charge iteration",
     "39": "Fitted site charges and out-of-sample electrostatic potential errors",

@@ -6,7 +6,7 @@
 
 [![Open Chapter 01 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/01-measuring-properties.ipynb) [![Validation](https://github.com/Dilawars9/molecular-properties/actions/workflows/validation.yml/badge.svg)](https://github.com/Dilawars9/molecular-properties/actions/workflows/validation.yml)
 
-**42 complete chapters** · [01–06 Foundations](chapters/01-foundations) · [07–12 Electrostatics and induction](chapters/02-electrostatics) · [13–18 Response and derivatives](chapters/03-response-and-derivatives) · [19–24 Vibrations and spectra](chapters/04-vibrations-and-spectra) · [25–30 Magnetic response](chapters/05-magnetic-response) · [31–36 Optical and nonlinear properties](chapters/06-optical-and-nonlinear-properties) · [37–42 Real-space analysis and bonding](chapters/07-real-space-analysis-and-bonding)
+**48 complete chapters** · [01–06 Foundations](chapters/01-foundations) · [07–12 Electrostatics and induction](chapters/02-electrostatics) · [13–18 Response and derivatives](chapters/03-response-and-derivatives) · [19–24 Vibrations and spectra](chapters/04-vibrations-and-spectra) · [25–30 Magnetic response](chapters/05-magnetic-response) · [31–36 Optical and nonlinear properties](chapters/06-optical-and-nonlinear-properties) · [37–42 Real-space analysis and bonding](chapters/07-real-space-analysis-and-bonding) · [43–48 Electronic transitions and vibronic structure](chapters/08-electronic-transitions-and-vibronic-structure)
 
 ## What do molecular properties tell us?
 
@@ -118,6 +118,25 @@ Start with LiF at 1.564 Å. From **one RHF/cc-pVDZ density**, Mulliken analysis 
 
 **How to check the calculations** · The chapters derive the partitions and solvers in NumPy and SciPy using PySCF orbitals and integrals. The [validation guide](VALIDATION.md) describes the comparisons with HORTON-Part, ChemTools and Critic2. The [reference wavefunctions and basin tables](benchmarks/critic2) let you repeat the topology analysis independently.
 
+## Why can a molecule have an excited state but no absorption line?
+
+Follow **formaldehyde** from its electronic wavefunction to a vibrational envelope. The first singlet in the planar model has a finite excitation energy and a vanishing electric transition dipole. [Move a slice above the molecule](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/44-transition-and-difference-densities.ipynb) to see a local transition density whose contributions cancel. Then change the nuclear geometry and ask which selection rules survive.
+
+| Question | What you calculate | What to check |
+|:---|:---|:---|
+| [Which transitions absorb polarized light?](chapters/08-electronic-transitions-and-vibronic-structure/43-transition-moments.md) | Build singlet CIS and TDHF response matrices from two-electron integrals. | Compare water with formaldehyde. Rotate the polarizer and test partial oscillator-strength sums. |
+| [Where did the charge move?](chapters/08-electronic-transitions-and-vibronic-structure/44-transition-and-difference-densities.md) | Evaluate a transition density and an excited-minus-ground density on the same grid. | Recover ethylene’s transition dipole by quadrature. Explain why the positive part of the difference integrates to less than one. |
+| [Can one orbital pair explain a spectrum?](chapters/08-electronic-transitions-and-vibronic-structure/45-natural-transition-orbitals.md) | Decompose the transition matrix into natural transition orbitals. | In pyridine, watch the partial dipole overshoot while the matrix error decreases. |
+| [What dipole would an electric field measure?](chapters/08-electronic-transitions-and-vibronic-structure/46-excited-state-dipoles.md) | Follow an excited state with determinant overlaps and differentiate the total energy. | Separate orbital response from the frozen CIS density. Inspect a projected avoided crossing in acrolein. |
+| [Which state did the photon start from?](chapters/08-electronic-transitions-and-vibronic-structure/47-absorption-and-emission.md) | Compute absorption, emission and excited-state absorption at matched geometries. | Close the energy cycle for formaldehyde and coumarin. Check the area of a spectrum in eV and nm. |
+| [How do the vibrations share intensity?](chapters/08-electronic-transitions-and-vibronic-structure/48-franck-condon-and-duschinsky.md) | Generate displaced CO overlaps and a coupled six-mode progression for formaldehyde. | Turn off mode mixing, increase the quantum cutoff and compare with Psience. |
+
+[Open the Franck–Condon experiment in Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/48-franck-condon-and-duschinsky.ipynb) · [Inspect the surface data and regeneration scripts](molecules/excited) · [Check numerical targets](benchmarks/README.md)
+
+![Formaldehyde overlap progression and squared Duschinsky matrix](chapters/08-electronic-transitions-and-vibronic-structure/figures/48-franck-condon-and-duschinsky-1.png)
+
+The figure shows nuclear overlaps. For a symmetry-forbidden electronic transition, the observed intensity depends on how vibration changes the transition moment. The notebooks distinguish that question from convergence of the overlap calculation.
+
 ## Choose an experiment
 
 Start with [Chapter 01](chapters/01-foundations/01-measuring-properties.md) for the conventions. If you already know Hartree–Fock, try [Chapter 07](chapters/02-electrostatics/07-permanent-dipoles.md) and recover the same dipole from atomic orbitals, grid samples and energy derivatives. For a question about correlation, start with [Chapter 03](chapters/01-foundations/03-reduced-densities.md).
@@ -126,7 +145,7 @@ Start with [Chapter 01](chapters/01-foundations/01-measuring-properties.md) for 
 
 *In minimal-basis H₂ the restricted determinant keeps two electrons in one orbital. The exact finite-basis singlet develops two comparable occupations as the bond stretches. [Move the bond length in Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/03-reduced-densities.ipynb).*
 
-## Read or run Chapters 01–42
+## Read or run Chapters 01–48
 
 Chapter links open the full derivations, Python cells, numerical results, figures, exercises and source references on GitHub. Notebook links open the executed files. In Colab use a fresh CPU runtime and **Run all** to enable the controls. Each notebook includes its own functions and molecular inputs.
 
@@ -174,6 +193,12 @@ Chapter links open the full derivations, Python cells, numerical results, figure
 | [40 · Mayer and Wiberg bond indices](chapters/07-real-space-analysis-and-bonding/40-bond-indices.md) | Stretch N₂, ethane and ethylene and inspect pair matrices | [ipynb](notebooks/40-bond-indices.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/40-bond-indices.ipynb) |
 | [41 · Electron localization function](chapters/07-real-space-analysis-and-bonding/41-electron-localization.md) | Rotate a slice through three C–C bonds | [ipynb](notebooks/41-electron-localization.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/41-electron-localization.ipynb) |
 | [42 · Quantum theory of atoms in molecules](chapters/07-real-space-analysis-and-bonding/42-density-topology.md) | Trace a water-dimer path and audit H₂ and CO basin populations | [ipynb](notebooks/42-density-topology.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/42-density-topology.ipynb) |
+| [43 · Transition moments and oscillator strengths](chapters/08-electronic-transitions-and-vibronic-structure/43-transition-moments.md) | Resolve dark and polarized lines in H₂O and formaldehyde | [ipynb](notebooks/43-transition-moments.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/43-transition-moments.ipynb) |
+| [44 · Transition and difference densities](chapters/08-electronic-transitions-and-vibronic-structure/44-transition-and-difference-densities.md) | Integrate and slice transition, hole and particle densities | [ipynb](notebooks/44-transition-and-difference-densities.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/44-transition-and-difference-densities.ipynb) |
+| [45 · Natural transition orbitals](chapters/08-electronic-transitions-and-vibronic-structure/45-natural-transition-orbitals.md) | Truncate the orbital pairs of pyridine and formaldehyde | [ipynb](notebooks/45-natural-transition-orbitals.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/45-natural-transition-orbitals.ipynb) |
+| [46 · Excited-state permanent dipoles](chapters/08-electronic-transitions-and-vibronic-structure/46-excited-state-dipoles.md) | Track formaldehyde and acrolein singlets through finite fields | [ipynb](notebooks/46-excited-state-dipoles.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/46-excited-state-dipoles.ipynb) |
+| [47 · Absorption, emission and excited-state absorption](chapters/08-electronic-transitions-and-vibronic-structure/47-absorption-and-emission.md) | Close the energy cycle for formaldehyde and coumarin | [ipynb](notebooks/47-absorption-and-emission.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/47-absorption-and-emission.ipynb) |
+| [48 · Franck–Condon envelopes and Duschinsky mixing](chapters/08-electronic-transitions-and-vibronic-structure/48-franck-condon-and-duschinsky.md) | Build CO progressions and six-mode formaldehyde envelopes | [ipynb](notebooks/48-franck-condon-and-duschinsky.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/48-franck-condon-and-duschinsky.ipynb) |
 
 ## Follow the electrostatics experiments
 
@@ -197,7 +222,7 @@ Chapter links open the full derivations, Python cells, numerical results, figure
 
 PySCF supplies Gaussian integrals, SCF orbitals and reference solvers. Libxc supplies local functional derivatives. Chapter 17 uses PySCF’s grid-weight derivatives. Chapter 18 uses its explicit Fock derivatives and partial electronic Hessian. You assemble quantities such as the spin density, two-electron configuration Hamiltonian, reduced resolvent and Cartesian moments. The [numerical kernels](src/molprops/core.py) are also available for reuse. A test checks their definitions against the standalone notebooks.
 
-- [Learning guide and 60-chapter roadmap](LEARNING.md) covers prerequisites, checkpoints and the planned sections. Chapters 43–60 are planned.
+- [Learning guide and 60-chapter roadmap](LEARNING.md) covers prerequisites, checkpoints and the planned sections. Chapters 49–60 are planned.
 - [Theory and conventions](THEORY.md) connects the equations to array shapes and implementation choices.
 - [Geometry records](molecules/README.md) and [numerical checkpoints](benchmarks/README.md) specify what to reproduce.
 - [Research exercises](RESEARCH.md) propose controlled extensions with diagnostic tests.

@@ -79,3 +79,11 @@ Using [17](chapters/03-response-and-derivatives/17-analytical-forces.md), suppre
 3. **Does a restraint transfer?** Fit methanol on a family of training surfaces and reserve one torsion angle for final testing. Select the restraint on a validation surface first. Compare the frozen model with and without equivalent methyl hydrogens.
 4. **Can one number describe a C–C bond?** Across the same ethylene stretches, record the Wiberg and Mayer indices, midpoint ELF, transverse ELF maximum and density Hessian eigenvalues. Test which trends survive a change of basis and which depend on how the viewing plane cuts the π density.
 5. **Which numerical error matters at a weak contact?** Vary the O···O distance in the water dimer. Use continuation and an independent seed at each step. Check both path endpoints and inspect small Hessian eigenvalues. Distinguish disappearance of a stationary point from failure of a local solver.
+
+## Electronic transitions and vibronic structure · 43–48
+
+**Track one state across basis sets.** Repeat the formaldehyde scan in 6-31G*, aug-cc-pVDZ and a larger diffuse basis. Match states by a rectangular AO overlap and determinant minors. For a near-degenerate cluster compare the singular values of the subspace overlap. Report irreducible representations, the NTO participation ratio and component-resolved oscillator strengths. Explain any change of rank.
+
+**An excited dipole error budget.** In s-trans acrolein, vary the field step and SCF tolerance independently. Compare total-energy derivatives with a density expectation. Resolve the difference into an orbital response and a numerical residual. To compare with a correlated calculation use the same geometry and orientation.
+
+**Can vibration activate a dark electronic line?** At the formaldehyde ground structure displace along each normal coordinate in both directions. Track the electronic phase by signed overlaps before differentiating transition moments. Use symmetry to predict which components may change. Compare a first-order Herzberg–Teller model with the Condon limit. Keep the two equivalent excited wells and the missing tunneling treatment explicit.

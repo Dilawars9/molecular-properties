@@ -94,3 +94,15 @@ The [optional reproduction script](tools/magnetic_references.py) uses the [pinne
 | 40 | [Mayer, 1983](https://doi.org/10.1016/0009-2614%2883%2980005-0), [Wiberg, 1968](https://doi.org/10.1016/0040-4020%2868%2988057-3) and [Psi4 implementation](https://github.com/psi4/psi4/blob/45f4a4c9b057223a8fdf38fa19b18ae0a74b4fe7/psi4/src/psi4/libmints/oeprop.cc#L2307-L2506) | Trace the spin factor and the two reversed AO indices. Identify the basis used for Wiberg indices. |
 | 41 | [Becke and Edgecombe, 1990](https://doi.org/10.1063/1.458517), [PySCF grid evaluation](https://pyscf.org/_modules/pyscf/dft/numint.html) and [ChemTools ELF](https://github.com/theochem/chemtools/blob/47c9fe255848b8dbc6f589beb738421f76401885/chemtools/toolbox/interactions.py#L259-L331) | Follow the kinetic energy normalization from the orbital gradient to the uniform-gas ratio. Check the excluded points separately. |
 | 42 | [Bader, 1991](https://doi.org/10.1021/cr00005a013), [Otero-de-la-Roza et al., 2014](https://doi.org/10.1016/j.cpc.2013.10.026), [Critic2 search](https://aoterodelaroza.github.io/critic2/manual/cpsearch/) and [integration](https://aoterodelaroza.github.io/critic2/manual/integrate/) | Match positions in ångström and field derivatives in atomic units. Track quadrature errors even after the topology has stabilized. |
+
+## Electronic transitions and vibronic structure
+
+| Chapters | Source | What to verify |
+|:---|:---|:---|
+| 43–46 | [PySCF response guide](https://pyscf.org/user/tddft.html) and [restricted implementation](https://pyscf.org/_modules/pyscf/tdscf/rhf.html) | Track the spin factor through `get_ab`, `get_nto` and `oscillator_strength`. |
+| 43, 46 | [Chrayteh et al., JCTC 17, 416 (2021)](https://doi.org/10.1021/acs.jctc.0c01111) | Compare formaldehyde permanent moments at fixed and relaxed geometries in Section 3.7. |
+| 44 | [Head-Gordon et al., J. Phys. Chem. 99, 14261 (1995)](https://doi.org/10.1021/j100039a012) | Distinguish spatial cancellation from attachment and detachment defined by a density matrix. |
+| 45 | [Martin, JCP 118, 4775 (2003)](https://doi.org/10.1063/1.1558471) | Why do hole and particle orbitals come in pairs? |
+| 47 | [Širůček et al., JCTC 21, 4688 (2025)](https://doi.org/10.1021/acs.jctc.5c00159) and [Table 5](https://arxiv.org/pdf/2501.17114#page=7) | Read the initial state, final state and gauge before comparing an ESA line. |
+| 47–48 | [PySCF excited gradients](https://pyscf.org/_modules/pyscf/grad/tdrhf.html) | Inspect the response and density contributions behind the supplied excited Hessian. |
+| 48 | [Ruhoff, Chem. Phys. 186, 355 (1994)](https://doi.org/10.1016/0301-0104%2894%2900173-1) and [Psience FranckCondonModel](https://mccoygroup.github.io/Psience/Psience/Vibronic/FCFs/FranckCondonModel.html) | Compare harmonic recurrences and specify the direction of the coordinate transformation. |
