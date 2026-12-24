@@ -228,3 +228,60 @@ f_n=\frac{2}{3}\Omega_n\lVert\boldsymbol\mu_{0n}\rVert^2 .
 ```
 
 An orthogonal transformation $U$ maps a polar vector by $U$ and an axial vector by $`(\det U)U`$. Thus the signed strength changes sign for a reflection while the oscillator strength is invariant. [Optical rotation](chapters/06-optical-and-nonlinear-properties/35-optical-rotation.md) combines the signed strengths with dispersive denominators. [Electronic circular dichroism](chapters/06-optical-and-nonlinear-properties/36-circular-dichroism.md) places them at the transition energies with a frequency factor and a normalized line shape. Gauge agreement, origin dependence and mirror symmetry answer three different questions.
+
+## What makes an atomic charge well defined?
+
+Fix a molecular geometry and an all-electron AO density $D$. The overlap $S$ converts the density matrix into an electron count. Now choose what the assigned numbers must reproduce.
+
+### Population and sharing in an orbital basis
+
+In [Chapter 37](chapters/07-real-space-analysis-and-bonding/37-mulliken-and-lowdin.md), let $G$ have one row per AO and one column per atom, with a one at the parent atom. Two population matrices with the same trace are
+
+```math
+T_\mathrm{M}=DS,\qquad T_\mathrm{L}=S^{1/2}DS^{1/2},\qquad
+N=G^T\mathrm{diag}(T),\quad q=Z-N.
+```
+
+Here `diag` extracts a vector. Symmetric orthogonalization mixes the original centers. Keeping the parent labels is part of this assignment. When measuring spin, apply the same population operator to the difference of spin densities and omit the nuclear term.
+
+[Chapter 40](chapters/07-real-space-analysis-and-bonding/40-bond-indices.md) retains both indices of each interatomic block. For a real spin-paired determinant define
+
+```math
+K=G^T(T\odot T^T)G,\qquad
+K_{AB}=\mathrm{Tr}(T_{AB}T_{BA}),\qquad
+\sum_B K_{AB}=2N_A.
+```
+
+The product inside the parentheses is elementwise. The sum rule follows from $`T^2=2T`$ and includes the same-atom term. For an unrestricted determinant, sum the two spin-specific block products and multiply by two. Do this before removing the diagonal. Fractional occupations can invalidate the determinant sum rule.
+
+### A spatial partition and a potential fit answer different questions
+
+For [stockholder atoms](chapters/07-real-space-analysis-and-bonding/38-stockholder-atoms.md), $`p_A`$ is a spherical reference density. For [QTAIM](chapters/07-real-space-analysis-and-bonding/42-density-topology.md), the weight is the indicator of the basin of an attractor. Both satisfy
+
+```math
+\sum_A w_A(\mathbf r)=1,\qquad
+N_A=\int w_A\rho\,d^3r,\qquad
+w_A^\mathrm{H}=\frac{p_A}{\sum_Bp_B}.
+```
+
+Insert $`\mathbf r=\mathbf R_A+(\mathbf r-\mathbf R_A)`$ into the electronic dipole integral. The point-charge term and the internal fragment dipoles then separate exactly,
+
+```math
+\boldsymbol\mu=\sum_A q_A\mathbf R_A-
+\sum_A\int(\mathbf r-\mathbf R_A)w_A(\mathbf r)\rho(\mathbf r)\,d^3r .
+```
+
+This is why an exact electron count need not give an accurate dipole from point charges. [Chapter 39](chapters/07-real-space-analysis-and-bonding/39-restrained-esp-charges.md) optimizes the potential outside the molecule instead. With equality constraints $Cq=d$, write $q=p+Uz$ where $Cp=d$ and $CU=0$. Inspect the singular values of $AU$ with $`A_{gA}=1/|\mathbf x_g-\mathbf R_A|`$. A small singular value measures poor determination of a feasible charge combination at the chosen sample points.
+
+### Which field are we analyzing?
+
+[Chapter 41](chapters/07-real-space-analysis-and-bonding/41-electron-localization.md) compares the kinetic energy density above the single-orbital limit to a homogeneous gas. With real, doubly occupied spatial orbitals,
+
+```math
+\tau=\sum_{i\in\mathrm{occ}}|\nabla\phi_i|^2,\qquad
+\chi=\frac{\tau-|\nabla\rho|^2/(8\rho)}
+{(3/10)(3\pi^2)^{2/3}\rho^{5/3}},\qquad
+\mathrm{ELF}=\frac{1}{1+\chi^2}.
+```
+
+ELF and density have different stationary points. A high ELF value can occur at very low density. Use a density mask and report the cutoff. For the density topology in Chapter 42, the Hessian eigenvalue signs classify a stationary point. Integrating the normalized gradient away from a bond saddle checks connectivity. Integrating the density over a basin additionally requires its boundary, where $`\hat n\cdot\nabla\rho=0`$. Report electron-count closure and the integrated Laplacian of each basin separately.

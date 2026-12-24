@@ -6,7 +6,7 @@
 
 [![Open Chapter 01 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/01-measuring-properties.ipynb) [![Validation](https://github.com/Dilawars9/molecular-properties/actions/workflows/validation.yml/badge.svg)](https://github.com/Dilawars9/molecular-properties/actions/workflows/validation.yml)
 
-**36 complete chapters** · [01–06 Foundations](chapters/01-foundations) · [07–12 Electrostatics and induction](chapters/02-electrostatics) · [13–18 Response and derivatives](chapters/03-response-and-derivatives) · [19–24 Vibrations and spectra](chapters/04-vibrations-and-spectra) · [25–30 Magnetic response](chapters/05-magnetic-response) · [31–36 Optical and nonlinear properties](chapters/06-optical-and-nonlinear-properties)
+**42 complete chapters** · [01–06 Foundations](chapters/01-foundations) · [07–12 Electrostatics and induction](chapters/02-electrostatics) · [13–18 Response and derivatives](chapters/03-response-and-derivatives) · [19–24 Vibrations and spectra](chapters/04-vibrations-and-spectra) · [25–30 Magnetic response](chapters/05-magnetic-response) · [31–36 Optical and nonlinear properties](chapters/06-optical-and-nonlinear-properties) · [37–42 Real-space analysis and bonding](chapters/07-real-space-analysis-and-bonding)
 
 ## What do molecular properties tell us?
 
@@ -99,6 +99,25 @@ Send light through two pure samples of opposite handedness. An ordinary absorpti
 
 **What you implement** · PySCF provides the restricted Hartree–Fock orbitals and integrals. The notebooks build the time-dependent Hartree–Fock matrices, solve for the response, and turn it into observables. Chapters 33–34 implement the density expansion through the second and third harmonics. Chapters 35–36 use electric and magnetic transition moments. These are fixed-geometry electronic calculations. [Check the basis sets, numerical limits and experimental comparisons](benchmarks/README.md) before using the numbers.
 
+## How much charge belongs to an atom?
+
+Start with LiF at 1.564 Å. From **one RHF/cc-pVDZ density**, Mulliken analysis assigns lithium +0.623 e and symmetric Löwdin analysis gives +0.349 e. Two point charges that reproduce the molecular dipole require +0.862 e on lithium. All three models conserve the molecular charge. [Change the distance and basis in Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/37-mulliken-and-lowdin.ipynb) and watch which numbers move together.
+
+| Question | Method | Experiment |
+|:---|:---|:---|
+| [How do we divide overlapping orbitals?](chapters/07-real-space-analysis-and-bonding/37-mulliken-and-lowdin.md) | Assign overlap contributions to AO rows or symmetrically orthogonalize first. | Resolve the oxygen shells of water and the signed spin populations of OH. |
+| [Can a nitrogen charge change sign?](chapters/07-real-space-analysis-and-bonding/38-stockholder-atoms.md) | Stockholder weights partition the density point by point. Hirshfeld-I updates the free-atom references. | Follow NH₄⁺ through the iterations and check the quadrature error separately. |
+| [Which charges reproduce the field outside a molecule?](chapters/07-real-space-analysis-and-bonding/39-restrained-esp-charges.md) | Constrained least squares fits a molecular electrostatic potential. Hyperbolic restraints penalize large site charges. | Move the fitting surface in methanol and benzene. Measure the error on a surface excluded from the fit. |
+| [Is a bond index an integer?](chapters/07-real-space-analysis-and-bonding/40-bond-indices.md) | Mayer and Wiberg indices contract different representations of the one-particle density. | Stretch N₂, ethane and ethylene. Compare changes of basis and verify the spin factor with H₂⁺. |
+| [Where do like-spin electrons avoid one another?](chapters/07-real-space-analysis-and-bonding/41-electron-localization.md) | The electron localization function (ELF) compares short-range pair probability with a uniform gas. | Rotate the viewing plane and compare the C–C midpoint with off-axis regions. |
+| [Where does one atom end?](chapters/07-real-space-analysis-and-bonding/42-density-topology.md) | QTAIM defines atomic basins through the gradient of the electron density. | Find the water-dimer saddle, trace both paths and check an independent H₂ integral against Critic2. |
+
+![Ethylene ELF map through the molecular plane and a profile across the C–C midpoint](chapters/07-real-space-analysis-and-bonding/figures/41-electron-localization-1.png)
+
+*The midpoint density rises from ethane to ethylene to acetylene. At the same time the midpoint ELF falls from 0.965 to 0.932 to 0.828. [Rotate the plane in Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/41-electron-localization.ipynb) to see where the localized regions lie.*
+
+**How to check the calculations** · The chapters derive the partitions and solvers in NumPy and SciPy using PySCF orbitals and integrals. The [validation guide](VALIDATION.md) describes the comparisons with HORTON-Part, ChemTools and Critic2. The [reference wavefunctions and basin tables](benchmarks/critic2) let you repeat the topology analysis independently.
+
 ## Choose an experiment
 
 Start with [Chapter 01](chapters/01-foundations/01-measuring-properties.md) for the conventions. If you already know Hartree–Fock, try [Chapter 07](chapters/02-electrostatics/07-permanent-dipoles.md) and recover the same dipole from atomic orbitals, grid samples and energy derivatives. For a question about correlation, start with [Chapter 03](chapters/01-foundations/03-reduced-densities.md).
@@ -107,7 +126,7 @@ Start with [Chapter 01](chapters/01-foundations/01-measuring-properties.md) for 
 
 *In minimal-basis H₂ the restricted determinant keeps two electrons in one orbital. The exact finite-basis singlet develops two comparable occupations as the bond stretches. [Move the bond length in Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/03-reduced-densities.ipynb).*
 
-## Read or run Chapters 01–36
+## Read or run Chapters 01–42
 
 Chapter links open the full derivations, Python cells, numerical results, figures, exercises and source references on GitHub. Notebook links open the executed files. In Colab use a fresh CPU runtime and **Run all** to enable the controls. Each notebook includes its own functions and molecular inputs.
 
@@ -149,6 +168,12 @@ Chapter links open the full derivations, Python cells, numerical results, figure
 | [34 · Second hyperpolarizability and nonlinear optics](chapters/06-optical-and-nonlinear-properties/34-second-hyperpolarizability.md) | Find a reliable field window for H₂ and ethylene | [ipynb](notebooks/34-second-hyperpolarizability.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/34-second-hyperpolarizability.ipynb) |
 | [35 · Optical rotation and dispersion](chapters/06-optical-and-nonlinear-properties/35-optical-rotation.md) | Move the origin in both enantiomers of methyloxirane | [ipynb](notebooks/35-optical-rotation.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/35-optical-rotation.ipynb) |
 | [36 · Circular dichroism](chapters/06-optical-and-nonlinear-properties/36-circular-dichroism.md) | Compare mirror spectra and two neutral alanine conformers | [ipynb](notebooks/36-circular-dichroism.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/36-circular-dichroism.ipynb) |
+| [37 · Mulliken and Löwdin populations](chapters/07-real-space-analysis-and-bonding/37-mulliken-and-lowdin.md) | Compare charge assignments in H₂O, OH and stretched LiF | [ipynb](notebooks/37-mulliken-and-lowdin.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/37-mulliken-and-lowdin.ipynb) |
+| [38 · Stockholder atoms and Hirshfeld-I](chapters/07-real-space-analysis-and-bonding/38-stockholder-atoms.md) | Iterate the atomic weights in formaldehyde and NH₄⁺ | [ipynb](notebooks/38-stockholder-atoms.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/38-stockholder-atoms.ipynb) |
+| [39 · ESP fits and restrained charges](chapters/07-real-space-analysis-and-bonding/39-restrained-esp-charges.md) | Fit methanol and benzene and test on a second surface | [ipynb](notebooks/39-restrained-esp-charges.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/39-restrained-esp-charges.ipynb) |
+| [40 · Mayer and Wiberg bond indices](chapters/07-real-space-analysis-and-bonding/40-bond-indices.md) | Stretch N₂, ethane and ethylene and inspect pair matrices | [ipynb](notebooks/40-bond-indices.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/40-bond-indices.ipynb) |
+| [41 · Electron localization function](chapters/07-real-space-analysis-and-bonding/41-electron-localization.md) | Rotate a slice through three C–C bonds | [ipynb](notebooks/41-electron-localization.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/41-electron-localization.ipynb) |
+| [42 · Quantum theory of atoms in molecules](chapters/07-real-space-analysis-and-bonding/42-density-topology.md) | Trace a water-dimer path and audit H₂ and CO basin populations | [ipynb](notebooks/42-density-topology.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/42-density-topology.ipynb) |
 
 ## Follow the electrostatics experiments
 
@@ -172,7 +197,7 @@ Chapter links open the full derivations, Python cells, numerical results, figure
 
 PySCF supplies Gaussian integrals, SCF orbitals and reference solvers. Libxc supplies local functional derivatives. Chapter 17 uses PySCF’s grid-weight derivatives. Chapter 18 uses its explicit Fock derivatives and partial electronic Hessian. You assemble quantities such as the spin density, two-electron configuration Hamiltonian, reduced resolvent and Cartesian moments. The [numerical kernels](src/molprops/core.py) are also available for reuse. A test checks their definitions against the standalone notebooks.
 
-- [Learning guide and 60-chapter roadmap](LEARNING.md) covers prerequisites, checkpoints and the planned sections. Chapters 37–60 are planned.
+- [Learning guide and 60-chapter roadmap](LEARNING.md) covers prerequisites, checkpoints and the planned sections. Chapters 43–60 are planned.
 - [Theory and conventions](THEORY.md) connects the equations to array shapes and implementation choices.
 - [Geometry records](molecules/README.md) and [numerical checkpoints](benchmarks/README.md) specify what to reproduce.
 - [Research exercises](RESEARCH.md) propose controlled extensions with diagnostic tests.

@@ -7,7 +7,7 @@
 Use the Python 3.12 setup in the README. [Constraints](environments/reference.txt) pin key packages including PySCF 2.15.0. They are not a full transitive environment lock. Colab uses its provided scientific stack and the setup cell checks the PySCF version. Restart the runtime if replacing an already imported package.
 
 ```bash
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 python -m unittest discover -s tests -v
 python tools/chapters.py --check
 python tools/validate_links.py
@@ -44,7 +44,7 @@ python tools/check_published_math.py README.md THEORY.md chapters/*/[0-9][0-9]-*
 
 ## SCF extrapolation on different LAPACK builds
 
-During a small-field scan, SciPy's default symmetric eigensolver can signal an internal LAPACK error while PySCF diagonalizes the small DIIS history matrix. Chapters 13–36 use a local subclass of PySCF's SCF DIIS accelerator. It runs PySCF's usual implementation first. Only an internal linear algebra error in that extrapolation selects the alternate `evd` driver for the history matrix. The fallback retains PySCF's linear-dependence cutoff, SCF settings and electronic model. Unrelated failures propagate. The regression test exercises the fallback for regular and linearly dependent histories.
+During a small-field scan, SciPy's default symmetric eigensolver can signal an internal LAPACK error while PySCF diagonalizes the small DIIS history matrix. Chapters 13–42 use a local subclass of PySCF's SCF DIIS accelerator. It runs PySCF's usual implementation first. Only an internal linear algebra error in that extrapolation selects the alternate `evd` driver for the history matrix. The fallback retains PySCF's linear-dependence cutoff, SCF settings and electronic model. Unrelated failures propagate. The regression test exercises the fallback for regular and linearly dependent histories.
 
 The helper uses the history layout of the pinned PySCF version. Review [PySCF's DIIS implementation](https://github.com/pyscf/pyscf/blob/v2.15.0/pyscf/lib/diis.py) before changing versions.
 
@@ -68,3 +68,20 @@ The dense response matrices and four-index derivative integrals are designed for
 Run `python -m unittest discover -s tests -p 'test_optics.py' -v` for the short checks. These include the exact static response of an occupied two-level system, a molecular comparison of driven and spectral solves with the first step of the harmonic recursion, and Gaussian area and phase tests. The notebooks add full molecular comparisons and alternate widget settings through `tools/replay.py`.
 
 Chapter 36 checks the lowest epoxide roots with a dense generalized eigenproblem built from PySCF's response blocks. Its transition-operator checks use the chapter's own excitation vectors with PySCF's restricted normalization. This comparison isolates operator signs and factors of two. It does not provide a second electronic structure model. No external excitation files, geometry packages or online spectral data are needed during replay.
+
+## Real-space calculations
+
+Run `python -m unittest discover -s tests -p 'test_real_space.py' -v` for analytic checks and a small molecular regression. These include a negative Mulliken population, a one-electron bond, charge feasibility, a restrained fit with a known optimum, the single-orbital localization limit, H₂ density derivatives and consistency of the embedded Critic2 tables. On macOS with Accelerate, setting `VECLIB_MAXIMUM_THREADS=1` before starting Jupyter can help when replaying several notebooks.
+
+### Optional independent software checks
+
+Each chapter contains the input geometries and the numerical targets for offline replay. Use separate environments for the following programs. Their dependency constraints can differ from the main environment.
+
+| Chapter | Independent calculation | Scope of comparison |
+|:---|:---|:---|
+| 38 | HORTON-Part 1.2.0, SciPy 1.16.3 and PySCF 2.15.0 | Use the `horton_check` adapter with the fine molecular grid. Keep the atomic UHF density samples, ion order, interpolation and tail floor fixed. The subclass changes only the convergence metric to the maximum charge update because the default on-grid change calculation receives radial arrays. |
+| 40 | Psi4 1.11 | Run `psi4_indices` with `geometry` and `length` in a Psi4 Python session. RHF, conventional PK integrals, spherical functions, C1 and fixed orientation match the PySCF examples. Both complete pair matrices at the starting geometry were compared for each molecule and both bases. Default notebook assertions cover the twelve central-pair values. |
+| 41 | [ChemTools revision 47c9fe2](https://github.com/theochem/chemtools/tree/47c9fe255848b8dbc6f589beb738421f76401885) with qc-grid 0.0.9.post1, SciPy 1.16.3 and Matplotlib | Pass the three input fields to `ELF` as shown in the notebook. Match the zero convention for masked points before comparing all 41,211 points per zero-angle plane. Default assertions use four profile samples per molecule. |
+| 42 | [Critic2 inputs and instructions](benchmarks/critic2) | The independent executable computes critical points from the WFN files and performs basin integration for H₂ and CO. The reference runner regenerates both CSVs. The notebook computes its own Hessians, selected roots and paths and integrates an H₂ half-space independently. |
+
+For HORTON-Part or ChemTools, use the matching stack when preparing the molecular fields or transfer the arrays to the reference environment. The routines are optional. Automated validation uses the embedded comparison values without downloading third-party programs.

@@ -15,6 +15,7 @@ Bring basic matrix algebra, a working knowledge of orbital coefficients and the 
 - **Vibrational spectroscopy** · 18 → 19 → 20, then 07 → 21 and 14 → 22. Compare what IR and Raman measure before combining line strengths with profiles in 23 and nuclear levels in 24.
 - **Magnetic response** · 04 → 14 → 25. Follow 26 for the molecular response, 27 → 28 for NMR assignments, 29 for coupling mechanisms and 30 for open-shell spectroscopy.
 - **Optical properties** · 05 → 14 → 31. Choose 32 for gas measurements, 13 → 33 → 34 for harmonic generation or 25 → 35 → 36 for optical activity.
+- **Charge and bonding** · 02 → 37 → 38 for populations, 09 → 39 for potential fits and 37 → 40 for bond indices. Continue through 41 → 42 to compare localization with density topology.
 
 ## Published chapters
 
@@ -56,6 +57,12 @@ Bring basic matrix algebra, a working knowledge of orbital coefficients and the 
 | [34 · Second hyperpolarizability and nonlinear optics](chapters/06-optical-and-nonlinear-properties/34-second-hyperpolarizability.md) | Find a reliable field window for H₂ and ethylene | [ipynb](notebooks/34-second-hyperpolarizability.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/34-second-hyperpolarizability.ipynb) |
 | [35 · Optical rotation and dispersion](chapters/06-optical-and-nonlinear-properties/35-optical-rotation.md) | Move the origin in both enantiomers of methyloxirane | [ipynb](notebooks/35-optical-rotation.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/35-optical-rotation.ipynb) |
 | [36 · Circular dichroism](chapters/06-optical-and-nonlinear-properties/36-circular-dichroism.md) | Compare mirror spectra and two neutral alanine conformers | [ipynb](notebooks/36-circular-dichroism.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/36-circular-dichroism.ipynb) |
+| [37 · Mulliken and Löwdin populations](chapters/07-real-space-analysis-and-bonding/37-mulliken-and-lowdin.md) | Compare charge assignments in H₂O, OH and stretched LiF | [ipynb](notebooks/37-mulliken-and-lowdin.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/37-mulliken-and-lowdin.ipynb) |
+| [38 · Stockholder atoms and Hirshfeld-I](chapters/07-real-space-analysis-and-bonding/38-stockholder-atoms.md) | Iterate the atomic weights in formaldehyde and NH₄⁺ | [ipynb](notebooks/38-stockholder-atoms.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/38-stockholder-atoms.ipynb) |
+| [39 · ESP fits and restrained charges](chapters/07-real-space-analysis-and-bonding/39-restrained-esp-charges.md) | Fit methanol and benzene and test on a second surface | [ipynb](notebooks/39-restrained-esp-charges.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/39-restrained-esp-charges.ipynb) |
+| [40 · Mayer and Wiberg bond indices](chapters/07-real-space-analysis-and-bonding/40-bond-indices.md) | Stretch N₂, ethane and ethylene and inspect pair matrices | [ipynb](notebooks/40-bond-indices.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/40-bond-indices.ipynb) |
+| [41 · Electron localization function](chapters/07-real-space-analysis-and-bonding/41-electron-localization.md) | Rotate a slice through three C–C bonds | [ipynb](notebooks/41-electron-localization.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/41-electron-localization.ipynb) |
+| [42 · Quantum theory of atoms in molecules](chapters/07-real-space-analysis-and-bonding/42-density-topology.md) | Trace a water-dimer path and audit H₂ and CO basin populations | [ipynb](notebooks/42-density-topology.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/42-density-topology.ipynb) |
 
 ## Check your understanding
 
@@ -275,20 +282,45 @@ Methyloxirane, alanine · [31](chapters/06-optical-and-nonlinear-properties/31-d
 
 Build ordinary and differential absorption from the same states. Check eigenvalues, operator conventions, arbitrary phases and spectral integrals. Compare the effect of changing a conformer with the effect of changing handedness.
 
-## Planned chapters 37–60
+### [37 · Mulliken and Löwdin populations](chapters/07-real-space-analysis-and-bonding/37-mulliken-and-lowdin.md)
+
+H₂O, OH, LiF · [02](chapters/01-foundations/02-orbital-density.md) · [04](chapters/01-foundations/04-frames-and-origins.md)
+
+Start from the metric trace, split one O–H overlap contribution and resolve the oxygen population by contracted shell. Test the OH spin sum. For LiF, explain why a dipole-matched charge differs from either orbital population.
+
+### [38 · Stockholder atoms and Hirshfeld-I](chapters/07-real-space-analysis-and-bonding/38-stockholder-atoms.md)
+
+Formaldehyde, NH₄⁺ · [02](chapters/01-foundations/02-orbital-density.md) · [37](chapters/07-real-space-analysis-and-bonding/37-mulliken-and-lowdin.md)
+
+Derive the local weight by constrained minimization. Generate integer ion densities and iterate fractional references. Reconcile the nitrogen sign change with total charge conservation. Compare against a matched HORTON-Part calculation.
+
+### [39 · ESP fits and restrained charges](chapters/07-real-space-analysis-and-bonding/39-restrained-esp-charges.md)
+
+Methanol, benzene · [09](chapters/02-electrostatics/09-potential-and-field.md) · [37](chapters/07-real-space-analysis-and-bonding/37-mulliken-and-lowdin.md)
+
+Sample exposed molecular surfaces, evaluate the potential and impose charge and equivalence constraints in the null space. Derive the hyperbolic restraint update. Use the least visible singular direction to predict how much charges move.
+
+### [40 · Mayer and Wiberg bond indices](chapters/07-real-space-analysis-and-bonding/40-bond-indices.md)
+
+N₂, ethane, ethylene, H₂⁺ · [02](chapters/01-foundations/02-orbital-density.md) · [37](chapters/07-real-space-analysis-and-bonding/37-mulliken-and-lowdin.md)
+
+Use idempotency to derive the row sum rule. Test a one-electron ion and an atom permutation before comparing the mixed and orthogonalized matrices. Explain why the two ethane slopes can have opposite signs.
+
+### [41 · Electron localization function](chapters/07-real-space-analysis-and-bonding/41-electron-localization.md)
+
+Ethane, ethylene, acetylene · [02](chapters/01-foundations/02-orbital-density.md) · [38](chapters/07-real-space-analysis-and-bonding/38-stockholder-atoms.md)
+
+Expand the same-spin conditional density near coincidence. Test the coefficient using direct orbital projections, check the kinetic energy integral and compare ELF with ChemTools. Rotate the cut through the π system.
+
+### [42 · Quantum theory of atoms in molecules](chapters/07-real-space-analysis-and-bonding/42-density-topology.md)
+
+H₂, ethene, water dimer, CO · [02](chapters/01-foundations/02-orbital-density.md) · [41](chapters/07-real-space-analysis-and-bonding/41-electron-localization.md)
+
+Build the spatial density Hessian, find a saddle and integrate two ascending branches. Compare against Critic2. Integrate half of H₂ independently, then inspect the individual CO populations and their integrated Laplacians.
+
+## Planned chapters 43–60
 
 The following are proposed experiments. **Build** means implementing the central algorithm here. **Hybrid** combines a local implementation with a specialist calculation. **Specialist** uses a dedicated program and focuses on interpretation and independent checks. Each row describes the intended test before the chapter can be published.
-
-### Real-space analysis and bonding
-
-| No. | Topic | Approach | Prerequisites | Molecular test |
-|---|---|---|---|---|
-| 37 | Mulliken and Löwdin populations | Build | 02 04 | H₂O, LiF · Conserve electron number and spin, then quantify basis dependence in stretched LiF. |
-| 38 | Stockholder atoms and Hirshfeld-I | Build | 02 37 | Formaldehyde, NH₄⁺ · Check weight closure and integrated charge. Compare to HORTON-Part with matched reference atoms and tails. |
-| 39 | ESP fits and restrained charges | Build | 09 37 | Methanol, benzene · Check charge constraints, singular values and held-out ESP. Match a published RESP protocol before using its name. |
-| 40 | Mayer and Wiberg bond indices | Build | 02 37 | N₂, ethane, ethylene · Check symmetry and atom permutations. Repeat with a different AO basis and compare matching Psi4 conventions. |
-| 41 | Electron localization function | Build | 02 38 | Ethane, ethylene, acetylene · Test uniform-gas and single-orbital limits under the stated convention. Compare grid values with ChemTools. |
-| 42 | Quantum theory of atoms in molecules | Hybrid | 02 41 | H₂, ethene, water dimer · Check gradient norms, Hessian signatures, integration residuals and agreement with Critic2 on the same density. |
 
 ### Electronic transitions and vibronic structure
 

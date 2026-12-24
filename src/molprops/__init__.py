@@ -17,3 +17,6 @@ from .core import (magnetic_drive, exchange_block, magnetic_response, magnetic_c
 from .core import (optical_blocks, paired_modes, driven_alpha, spectral_alpha, gas_index,
                    harmonic_response, energy_derivatives, chiral_moments, rotatory_strength,
                    specific_rotation, ecd_bands)
+from .core import (population_matrix, group_map, pair_indices, stock_weights, stock_iteration,
+                   surface_points, restrained_fit, orbital_fields, localization,
+                   density_jet, density_stationary, ascent_paths)

@@ -1,0 +1,3 @@
+molecule ethene.wfn
+load ethene.wfn
+auto

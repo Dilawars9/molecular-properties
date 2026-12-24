@@ -1,0 +1,7 @@
+molecule h2.wfn
+load h2.wfn
+auto
+int_radial type gauleg nr 220 prec 1d-7
+integrals gauleg 320 4
+integrals gauleg 640 4
+integrals gauleg 1280 4

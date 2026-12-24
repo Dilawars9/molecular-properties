@@ -90,3 +90,18 @@ All geometries are neutral singlets with coordinates in ångström. The notebook
 The XYZ files preserve the coordinates used for the spectra to eight decimal places. To generate candidates, start from `C[C@H]1CO1` or `N[C@@H](C)C(=O)O` in RDKit 2026.09.3, add explicit hydrogens and embed 24 structures with ETKDGv3, seed 338, one thread. Minimize with MMFF94 for up to 600 iterations. Sort converged structures by energy and skip candidates within 0.001 kcal/mol of any retained energy. The selected conformer IDs in this run were 22 for methyloxirane and 8 and 22 for alanine. This selection supplies distinct examples without specifying equilibrium populations.
 
 Generate the opposite enantiomer by negating every x coordinate. Reflect a displaced origin as well when testing parity. A new geometry optimization could change the conformation and obscure the symmetry test.
+
+## Real-space analysis and bonding · 37–42
+
+All inputs are fixed geometries in ångström. Each notebook contains its own coordinates. The gas-phase models below are controlled examples for comparing partitions at a common geometry. The neutral closed-shell species use RHF. Free atoms and OH use explicit spin populations.
+
+| Chapter | Molecular inputs | Basis and coordinate choices |
+|:---|:---|:---|
+| 37 | H₂O, OH, LiF | Water as in 31, OH doublet at 0.970 Å, both cc-pVDZ. Li at zero, F on z from 1.564 to 2.500 Å in STO-3G, 6-31G, cc-pVDZ and aug-cc-pVDZ. |
+| 38 | CH₂O, NH₄⁺ | 6-31++G for molecules and pro-atoms. C at zero, O at z = 1.208, H at x = ±0.940 and z = −0.584. Tetrahedral ammonium uses four N–H distances of 1.030. H⁺ has an empty density. |
+| 39 | Methanol and benzene | RHF/6-31G* with spherical d functions. C–O 1.43, methyl C–H 1.09, hydroxyl H at (0.907, 0, 0.315) relative to O. The two hexagons in benzene have radii 1.397 and 2.483. |
+| 40 | N₂, ethane, ethylene, H₂⁺ | Heavy nuclei on z. Starting distances 1.098, 1.535 and 1.338 in 6-31G and cc-pVDZ. Stretch by translating intact groups in opposite directions. H₂⁺ at 1.060 uses a single occupied spin orbital in STO-3G. |
+| 41 | Ethane, ethylene, acetylene and H₂ | RHF/cc-pVDZ. Staggered ethane and planar ethylene use Chapter 40 geometries. Acetylene has C–C 1.203 and C–H 1.061. H₂ at 0.740 checks the single-orbital limit. |
+| 42 | H₂, ethene, water dimer and CO | RHF/cc-pVDZ. H₂ and ethene as above. O···O 2.910 along z, O–H 0.9572, H–O–H 104.5°. The donor O–H points at the acceptor, whose bisector is tilted 55° toward x from positive z. CO is centered on the bond midpoint with C at z = −0.564 and O at +0.564. |
+
+For a direct topology comparison use the [exported orbital files](../benchmarks/critic2). The coordinates in the WFN files are in bohr. Keep the accompanying atom order when comparing critical points and basin integrals.

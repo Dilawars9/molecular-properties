@@ -80,3 +80,18 @@ These are rounded **reproduction targets** at the [specified geometries and base
 | 36 | First four methyloxirane singlet energies in eV are 9.67341, 10.26146, 10.68821 and 11.22648. The two alanine first roots are 5.25734 and 5.32658. | Check a separate generalized eigenproblem for the epoxide, compare transition operators and integrate broadened sticks. The conformer differences depend on the small basis. |
 
 For 35–36 the reflected molecule should reverse signed quantities and preserve ordinary absorption. Agreement with that identity alone cannot validate the absolute sign convention or the location of an experimental band.
+
+## Real-space analysis and bonding · 37–42
+
+These are numerical checkpoints for the [listed structures](../molecules/README.md). Partial charges, localization and pair indices depend on the chosen definition. No experimental atomic charges are assumed.
+
+| Chapter | Reproduction target | Diagnostic |
+|:---|:---|:---|
+| 37 | RHF/cc-pVDZ water has an AO density trace near 6.5243 and a metric trace of 10. In OH the Mulliken hydrogen spin population is about −0.04856. | The two atomic spin populations add to one. For LiF at 1.564 Å the cc-pVDZ lithium charges are +0.62274 and +0.34933 e. |
+| 38 | The formaldehyde oxygen charge changes from −0.27003 to −0.47092 e. Ammonium nitrogen changes from +0.08603 to −0.96095 e. | On the fine grid, the total NH₄⁺ charge differs from +1 by under 0.000001 e. Check the original and converged weights with the same ionic library. |
+| 39 | Methanol at a training scale of 1.6 with tied methyl protons has a held-out RMS error near 1.016 thousandths of an atomic unit without restraint. | At strength 0.00001 the error is about 1.034 in the same units. The held-out surface is fixed at scale 2.2. Stronger restraints can worsen prediction. |
+| 40 | At the starting geometries, cc-pVDZ Mayer and Wiberg values are 2.9280 and 3.5167 in N₂, 1.0699 and 1.0969 in ethane, 2.0584 and 2.1105 in ethylene. | Both give 0.5 on the minimal-basis one-electron test by symmetry. Compare atom orders and verify an independent triangular loop. |
+| 41 | Zero-angle ELF at the C–C midpoint is 0.96479 in ethane, 0.93177 in ethylene and 0.82795 in acetylene. | The analytic kinetic energy of ethylene is about 77.87537 hartree. Check the numerical integral as well as the dimensionless ratios. |
+| 42 | The water-dimer H···O critical point is near (0.025707, 0, 0.169449) Å. Its density is 0.022821 and its Laplacian is +0.094942 in atomic units. | Compare the same stationary point on [the exported density](critic2/saddles.csv). Inspect both [basin populations and integrated Laplacians](critic2/basins.csv). |
+
+H₂ has a symmetry-enforced population of one per atom. An independent cylindrical quadrature recovers that value. Critic2's final polar grid gives 0.999997 on each site. In CO the carbon population ranges from 4.632016 to 4.632255 across the three grids, and oxygen stays near 9.368014. These data support reporting populations to about 0.001 electron. The electron residual alone would understate the uncertainty in an individual basin.

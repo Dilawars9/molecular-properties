@@ -7,6 +7,13 @@ from nbclient import NotebookClient
 ROOT = Path(__file__).resolve().parents[1]
 # The calls exercise nondefault controls without requiring a running browser.
 CASES = {
+    "37": "charge_view('Löwdin', 'cc-pvdz', 2)",
+    "38": "stock_view('Ammonium', 3)",
+    "39": "fit_view('Benzene', 1.8, 0.001, False)",
+    "40": "index_view('Ethylene', 'cc-pvdz', 2)",
+    "41": "elf_view('Acetylene', .6, -3)",
+    "42": ("selector.value = 'Ethene'\nprogress.value = .6\n"
+           "assert picture.value != initial_png\ndisplay(Image(data=bytes(picture.value)))"),
     "31": "dispersion_view('Ethylene', 9., .35)",
     "32": "index_view('N₂', 720, .55)",
     "33": "shg_view('Urea', 60, 800)",

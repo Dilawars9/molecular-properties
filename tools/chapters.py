@@ -14,8 +14,15 @@ sections = {
     24: "04-vibrations-and-spectra",
     30: "05-magnetic-response",
     36: "06-optical-and-nonlinear-properties",
+    42: "07-real-space-analysis-and-bonding",
 }
 alt = {
+    "37": "LiF charge versus separation and contributions from individual lithium shells",
+    "38": "Atomic stockholder weights along a bond and convergence of the charge iteration",
+    "39": "Fitted site charges and out-of-sample electrostatic potential errors",
+    "40": "Mayer and Wiberg indices during stretching and an atom pair matrix",
+    "41": "A hydrocarbon localization map and a transverse profile through the bond",
+    "42": "Log density, gradient paths and Hessian eigenvalues at a bond critical point",
     "31": "Real and absorptive parts of a damped water polarizability with a selected photon energy",
     "32": "Gas refractivity as a function of wavelength and pressure",
     "33": "Projected first hyperpolarizability of water for static and second-harmonic fields",
