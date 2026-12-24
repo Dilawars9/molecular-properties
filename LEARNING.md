@@ -17,6 +17,7 @@ Bring basic matrix algebra, a working knowledge of orbital coefficients and the 
 - **Optical properties** · 05 → 14 → 31. Choose 32 for gas measurements, 13 → 33 → 34 for harmonic generation or 25 → 35 → 36 for optical activity.
 - **Charge and bonding** · 02 → 37 → 38 for populations, 09 → 39 for potential fits and 37 → 40 for bond indices. Continue through 41 → 42 to compare localization with density topology.
 - **Excited states** · 05 → 14 → 43 → 44 → 45 for optical lines and density maps. Add 16 → 46 for field derivatives, then 19 → 20 → 47 → 48 for the two energy surfaces and vibronic structure.
+- **Thermochemistry and environment** · 19 → 20 → 49 → 50 for ideal gases. Add 51 for torsional entropy and 52 for solution cycles. Continue to 53 for electron transfer or 54 for proton transfer. Review 02 for spin and density conventions.
 
 ## Published chapters
 
@@ -70,6 +71,12 @@ Bring basic matrix algebra, a working knowledge of orbital coefficients and the 
 | [46 · Excited-state permanent dipoles](chapters/08-electronic-transitions-and-vibronic-structure/46-excited-state-dipoles.md) | Track formaldehyde and acrolein singlets through finite fields | [ipynb](notebooks/46-excited-state-dipoles.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/46-excited-state-dipoles.ipynb) |
 | [47 · Absorption, emission and excited-state absorption](chapters/08-electronic-transitions-and-vibronic-structure/47-absorption-and-emission.md) | Close the energy cycle for formaldehyde and coumarin | [ipynb](notebooks/47-absorption-and-emission.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/47-absorption-and-emission.ipynb) |
 | [48 · Franck–Condon envelopes and Duschinsky mixing](chapters/08-electronic-transitions-and-vibronic-structure/48-franck-condon-and-duschinsky.md) | Build CO progressions and six-mode formaldehyde envelopes | [ipynb](notebooks/48-franck-condon-and-duschinsky.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/48-franck-condon-and-duschinsky.ipynb) |
+| [49 · Molecular partition functions](chapters/09-thermochemistry-and-environment/49-partition-functions.md) | Count rotations and vibrational levels in N₂ and H₂O | [ipynb](notebooks/49-partition-functions.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/49-partition-functions.ipynb) |
+| [50 · Enthalpy, entropy, heat capacity and free energy](chapters/09-thermochemistry-and-environment/50-thermochemistry.md) | Follow water–ammonia association from energy to equilibrium | [ipynb](notebooks/50-thermochemistry.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/50-thermochemistry.ipynb) |
+| [51 · Conformers, low modes and hindered rotors](chapters/09-thermochemistry-and-environment/51-hindered-rotors.md) | Quantize the torsions of n-butane and ethanol | [ipynb](notebooks/51-hindered-rotors.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/51-hindered-rotors.ipynb) |
+| [52 · Solvation and standard states](chapters/09-thermochemistry-and-environment/52-solvation-and-standard-states.md) | Move methanol and acetone into water and reweight ethanol | [ipynb](notebooks/52-solvation-and-standard-states.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/52-solvation-and-standard-states.ipynb) |
+| [53 · Redox potentials](chapters/09-thermochemistry-and-environment/53-redox-potentials.md) | Reference two quinone reductions to ferrocene in acetonitrile | [ipynb](notebooks/53-redox-potentials.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/53-redox-potentials.ipynb) |
+| [54 · Acidity and microscopic protonation states](chapters/09-thermochemistry-and-environment/54-acidity-and-microstates.md) | Transfer a proton and titrate hydroquinone | [ipynb](notebooks/54-acidity-and-microstates.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/54-acidity-and-microstates.ipynb) |
 
 ## Check your understanding
 
@@ -361,20 +368,45 @@ CO, formaldehyde · [19](chapters/04-vibrations-and-spectra/19-harmonic-modes.md
 
 Start from the Poisson progression. Align the two Cartesian mode frames, quantify the orthogonality correction, then derive the multivariate recurrence. Compare 28 final states with Psience and check the missing tail.
 
-## Planned chapters 49–60
+### [49 · Molecular partition functions](chapters/09-thermochemistry-and-environment/49-partition-functions.md)
+
+N₂, H₂O · [19](chapters/04-vibrations-and-spectra/19-harmonic-modes.md) · [20](chapters/04-vibrations-and-spectra/20-isotopes-and-mode-tracking.md)
+
+Recompute the Hessians of N₂ and water. Derive the volume per molecule, remove the missing rotor axis and explain the symmetry number. Verify two temperatures with ASE.
+
+### [50 · Enthalpy, entropy, heat capacity and free energy](chapters/09-thermochemistry-and-environment/50-thermochemistry.md)
+
+H₂O, NH₃ · [49](chapters/09-thermochemistry-and-environment/49-partition-functions.md)
+
+Build H, S, Cp and G from log derivatives. Compare to PySCF using the correct frequency units. Explain how association can be electronically favorable but unfavorable at the chosen standard pressure.
+
+### [51 · Conformers, low modes and hindered rotors](chapters/09-thermochemistry-and-environment/51-hindered-rotors.md)
+
+n-Butane, ethanol · [49](chapters/09-thermochemistry-and-environment/49-partition-functions.md) · [50](chapters/09-thermochemistry-and-environment/50-thermochemistry.md)
+
+Evaluate trans and gauche weights with and without explicit multiplicities. Use the relaxed 72-point scans to build a periodic Hamiltonian. Compare the trans population with a sum of separate minima.
+
+### [52 · Solvation and standard states](chapters/09-thermochemistry-and-environment/52-solvation-and-standard-states.md)
+
+Methanol, acetone · [50](chapters/09-thermochemistry-and-environment/50-thermochemistry.md) · [51](chapters/09-thermochemistry-and-environment/51-hindered-rotors.md)
+
+Reconstruct the C-PCM charges and decompose the total shift. Translate both the FreeSolv and model endpoints, then check whether changing the cavity or only refining the surface changes the residual. Reweight three ethanol wells.
+
+### [53 · Redox potentials](chapters/09-thermochemistry-and-environment/53-redox-potentials.md)
+
+Quinone and semiquinone, ferrocene reference · [02](chapters/01-foundations/02-orbital-density.md) · [52](chapters/09-thermochemistry-and-environment/52-solvation-and-standard-states.md)
+
+Rebuild BQ and its semiquinone radical. Subtract the corresponding ferrocenium reduction term by term. Report the methyl shift separately from absolute errors versus Fc and check its basis dependence.
+
+### [54 · Acidity and microscopic protonation states](chapters/09-thermochemistry-and-environment/54-acidity-and-microstates.md)
+
+Acetic acid, substituted phenols · [51](chapters/09-thermochemistry-and-environment/51-hindered-rotors.md) · [52](chapters/09-thermochemistry-and-environment/52-solvation-and-standard-states.md)
+
+Verify the electron count of acetate. Predict two held-out para-substituted phenols, then derive the multiplicity correction and the full hydroquinone titration curve. Explain why simply changing the reference cannot fix a spacing error.
+
+## Planned chapters 55–60
 
 The following are proposed experiments. **Build** means implementing the central algorithm here. **Hybrid** combines a local implementation with a specialist calculation. **Specialist** uses a dedicated program and focuses on interpretation and independent checks. Each row describes the intended test before the chapter can be published.
-
-### Thermochemistry and environment
-
-| No. | Topic | Approach | Prerequisites | Molecular test |
-|---|---|---|---|---|
-| 49 | Molecular partition functions | Build | 19 20 | N₂, H₂O · Check high-temperature limits and distinguish linear and nonlinear rotor counts. Match an independent ideal-gas calculation. |
-| 50 | Enthalpy, entropy, heat capacity and free energy | Build | 49 | H₂O, NH₃ · Check Cp against finite differences of H, G against H−TS and the ideal-gas Cp−Cv identity. Compare PySCF. |
-| 51 | Conformers, low modes and hindered rotors | Hybrid | 49 50 | n-Butane, ethanol · Check degeneracy counting and limiting barriers. Avoid counting the same torsion in both a rotor and conformer degeneracy. |
-| 52 | Solvation and standard states | Hybrid | 50 51 | Methanol, acetone · Check a neutral hydration subset against FreeSolv. Record which terms the solvent model already includes and test conversion signs. |
-| 53 | Redox potentials | Hybrid | 02 52 | Quinone and semiquinone, ferrocene reference · Recover zero for a self-reference pair. Check spin and diffuse functions, then compare only like experimental potentials. |
-| 54 | Acidity and microscopic protonation states | Hybrid | 51 52 | Acetic acid, substituted phenols · Check reference cancellation, cycle closure and the single-site limit. Compare held-out apparent pKa values with matched conditions. |
 
 ### Correlated properties and research validation
 

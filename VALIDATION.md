@@ -44,7 +44,7 @@ python tools/check_published_math.py README.md THEORY.md chapters/*/[0-9][0-9]-*
 
 ## SCF extrapolation on different LAPACK builds
 
-During a small-field scan, SciPy's default symmetric eigensolver can signal an internal LAPACK error while PySCF diagonalizes the small DIIS history matrix. Chapters 13–47 use a local subclass of PySCF's SCF DIIS accelerator. It runs PySCF's usual implementation first. Only an internal linear algebra error in that extrapolation selects the alternate `evd` driver for the history matrix. The fallback retains PySCF's linear-dependence cutoff, SCF settings and electronic model. Unrelated failures propagate. The regression test exercises the fallback for regular and linearly dependent histories.
+During a small-field scan, SciPy's default symmetric eigensolver can signal an internal LAPACK error while PySCF diagonalizes the small DIIS history matrix. Chapters 13–47, 49 and 52 use a local subclass of PySCF's SCF DIIS accelerator. It runs PySCF's usual implementation first. Only an internal linear algebra error in that extrapolation selects the alternate `evd` driver for the history matrix. The fallback retains PySCF's linear-dependence cutoff, SCF settings and electronic model. Unrelated failures propagate. The regression test exercises the fallback for regular and linearly dependent histories.
 
 The helper uses the history layout of the pinned PySCF version. Review [PySCF's DIIS implementation](https://github.com/pyscf/pyscf/blob/v2.15.0/pyscf/lib/diis.py) before changing versions.
 
@@ -100,3 +100,17 @@ The six notebooks include their own functions, inputs and numerical checks. `tes
 | 48 | Identical wells, equal-curvature Poisson limit, swapped vacuum overlap, explicit Psience probabilities | These test harmonic overlaps at specified coordinates. A transition moment model is required for intensities. |
 
 [Regenerate the structures and reference data](molecules/excited). The distributed arrays keep gradient optimizations outside routine notebook replay. The full matrix solvers intentionally favor inspection over scaling. On larger systems the occupied–virtual response matrix alone requires storage quadratic in the product of occupied and virtual dimensions.
+
+## Thermochemistry and environment
+
+The [input archive and regeneration guide](molecules/thermochemistry) gives calculation settings, optional dependency versions and run commands. RDKit and ASE are needed only to reproduce the scan preparation and independent ASE values. Notebook execution uses PySCF and the normal reference environment.
+
+| Chapters | What is computed during replay | What is supplied |
+|:---|:---|:---|
+| 49–50 | N₂ and water Hessians, statistical factors, species and reaction functions, finite differences and PySCF thermochemistry | Optimized structures, energies, modes and four ASE checkpoints with the same inputs. |
+| 51 | Reduced inertias, periodic Hamiltonians, eigenvectors, partition sums and basin populations | Relaxed MMFF94 scans. Grid convergence tests the rotor solver at fixed input resolution. |
+| 52 | Eleven solution calculations for methanol, acetone and three ethanol structures, explicit surface solves and population changes | Molecular geometries, approximate ethanol well energies and two FreeSolv records. |
+| 53 | Neutral BQ and its semiquinone with diffuse functions, plus all reference cycles, spin diagnostics and basis differences | An archive of gas and solution results for three couples in two basis variants and the experimental peaks. |
+| 54 | Both acetic acid states, reference cycles, explicit and grouped microstates and normalized population curves | Eleven electronic records and four aqueous reference values. The two substituted phenols are reserved for comparison. |
+
+The single-point electronic records use the same nuclei within a redox pair. Acidity calculations delete only the specified protons. These are approximations to Gibbs energies. Measured residuals are reported openly and are never used as passing tolerances for the model. The tests instead check independent identities, numerical limits and agreement between embedded arrays and archived records. See [test_thermochemistry.py](tests/test_thermochemistry.py).

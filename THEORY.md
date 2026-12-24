@@ -315,3 +315,49 @@ E_{\mathbf n}=E_{00}+\sum_i n_i\hbar\omega_{e,i},
 ```
 
 Completeness requires the sum of probabilities over all final states to be one for orthogonal mixing. This tests the vibrational overlap engine. An electronic moment of zero in the Condon approximation still gives zero electric dipole intensity. Terms linear in the normal coordinates can activate otherwise forbidden bands.
+
+## Thermochemistry and environment
+
+[Chapters 49–54](chapters/09-thermochemistry-and-environment) connect a molecular Hamiltonian to an equilibrium measurement. Specify the energy zero, the states included in each sum and the physical reference before combining numbers.
+
+### One molecule and a reaction
+
+Use one molecular volume $`k_BT/p`$ in the translational factor for the ideal-gas chemical potential. Factor out the electronic minimum and the zero-point level. Define $`L`$ as the sum of the remaining translational, rotational, vibrational and electronic log factors. With molar energies and the derivative taken at fixed pressure,
+
+```math
+G=E_{\rm el}+E_{\rm ZP}-RTL,\qquad
+H=E_{\rm el}+E_{\rm ZP}+RT^2 L',\qquad
+S=R(L+TL').
+```
+
+A proper rotational symmetry number divides out orientations that represent the same physical configuration. Distinct equivalent wells can instead contribute multiplicity to a conformer sum. When a full-turn torsion calculation includes the wells explicitly, count each once and remove the superseded harmonic factor.
+
+For signed stoichiometric numbers $`\nu_i`$ with products positive, use dimensionless activities in the quotient. A change of gas standard pressure modifies both the standard reaction free energy and the numerical quotient, leaving the physical driving force invariant.
+
+```math
+\Delta G^\circ=\sum_i \nu_i G_i^\circ,\qquad
+\Delta G=\Delta G^\circ+RT\ln\prod_i a_i^{\nu_i},\qquad
+K=\exp[-\Delta G^\circ/(RT)].
+```
+
+### Solvent transfer and coupled states
+
+The ideal-gas cost of changing the reference from pressure $`p^\circ`$ in Pa to concentration $`c^\circ`$ in mol/L is $`RT\ln(1000c^\circ RT/p^\circ)`$. Add it to an equal-concentration solvation free energy to obtain the gas-pressure to solution-concentration value. If a model already includes that change, do not add it twice.
+
+Let $`p_i`$ be gas probabilities and $`d_i`$ the transfer energies for matching basins. Taking the ratio of partition functions gives
+
+```math
+\Delta G_{\rm ens}=-RT\ln\sum_i p_i\exp[-d_i/(RT)],\qquad
+p_i^{\rm sol}=p_i\exp[(\Delta G_{\rm ens}-d_i)/(RT)] .
+```
+
+### Referencing electrons and protons
+
+For a one-electron reduction define $`D_X=G_{X,\rm red}-G_{X,\rm ox}`$. Subtract the reduction of a second couple to eliminate the electron reference. For a deprotonation define $`B_X=G_{X^-}-G_{\rm HX}`$. Subtract a second acid to eliminate the proton reference. The signs and scales differ,
+
+```math
+E_X-E_Y=-\frac{D_X-D_Y}{F},\qquad
+\mathrm{p}K_a(X)-\mathrm{p}K_a(Y)=\frac{B_X-B_Y}{RT\ln10}.
+```
+
+Group microstates by proton count with a log sum of their Boltzmann weights before evaluating the second equation. A single electronic structure can represent multiple labeled possibilities. Relative cycles cancel shared constants exactly. Structural, spin, solvation and sampling errors cancel only to the extent that the paired calculations share them.

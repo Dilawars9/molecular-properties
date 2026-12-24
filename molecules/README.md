@@ -112,3 +112,7 @@ For a direct topology comparison use the [exported orbital files](../benchmarks/
 - The pyridine (45) and s-trans acrolein (46) examples use RDKit 2026.09.3, ETKDGv3 seed 338, MMFF94 relaxation and a planar projection in the xy frame. The starting SMILES were `n1ccccc1` and `C=CC=O`. The four heavy atoms of acrolein were set to a trans dihedral before the last minimization. Reuse the six-decimal notebook coordinates for the stated axes.
 - [Two-surface archive](excited) · Formaldehyde and coumarin geometries in bohr, electronic energies, gradients, formaldehyde Hessians and normal modes, plus reference probabilities. The optimized formaldehyde geometries differ from the earlier illustrative geometry.
 - [CO surface calculation](../tools/co_surfaces.py) · Isotopic masses, bond-length optimization and the five-point curvature used in Chapter 48.
+
+## Thermochemistry and environment · 49–54
+
+The [thermochemistry archive](thermochemistry) contains optimized RHF gas structures, unscaled frequencies, two periodic torsion scans, the inputs to 23 pairs of vacuum and continuum calculations and explicit regeneration commands. Gas geometries are in bohr. Torsion and solution structures are in Å. Each notebook embeds its own required inputs.

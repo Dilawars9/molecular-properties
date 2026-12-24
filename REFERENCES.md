@@ -106,3 +106,13 @@ The [optional reproduction script](tools/magnetic_references.py) uses the [pinne
 | 47 | [Širůček et al., JCTC 21, 4688 (2025)](https://doi.org/10.1021/acs.jctc.5c00159) and [Table 5](https://arxiv.org/pdf/2501.17114#page=7) | Read the initial state, final state and gauge before comparing an ESA line. |
 | 47–48 | [PySCF excited gradients](https://pyscf.org/_modules/pyscf/grad/tdrhf.html) | Inspect the response and density contributions behind the supplied excited Hessian. |
 | 48 | [Ruhoff, Chem. Phys. 186, 355 (1994)](https://doi.org/10.1016/0301-0104%2894%2900173-1) and [Psience FranckCondonModel](https://mccoygroup.github.io/Psience/Psience/Vibronic/FCFs/FranckCondonModel.html) | Compare harmonic recurrences and specify the direction of the coordinate transformation. |
+
+## Thermochemistry and environment
+
+| Chapter | Source | Use in the calculation |
+|:---|:---|:---|
+| 49–50 | [ASE](https://doi.org/10.1088/1361-648X/aa680e), [IdealGasThermo source](https://docs.ase-lib.org/_modules/ase/thermochemistry.html), [PySCF harmonic analysis and thermochemistry](https://pyscf.org/_modules/pyscf/hessian/thermo.html) | Verify symmetry numbers, molar units, pressure and inclusion of ZPE. |
+| 51 | [Marston and Balint-Kurti (1989)](https://doi.org/10.1063/1.456888), [Grimme (2012)](https://doi.org/10.1002/chem.201200497) and [RDKit constraints](https://www.rdkit.org/docs/source/rdkit.ForceField.rdForceField.html) | Compare a periodic coordinate with an entropy interpolation. Remove the numerical restraint before using a force-field energy. |
+| 52 | [FreeSolv paper](https://doi.org/10.1007/s10822-014-9747-x), [experimental records](https://github.com/MobleyLab/FreeSolv/blob/master/database.txt), [PySCF PCM source](https://pyscf.org/_modules/pyscf/solvent/pcm.html) and [Wittmann et al. (2025)](https://doi.org/10.1039/D5SC06406F) | Compare methanol and acetone on one convention. Distinguish a continuum energy from a transfer free energy over conformers. |
+| 53 | [Huynh et al. (2016)](https://doi.org/10.1021/jacs.6b05797), [SI Tables S1 and S3, Figures S2 and S12](https://doi.org/10.1021/jacs.6b05797.s001), [Hymel et al. (2025)](https://doi.org/10.1021/acs.jpcb.4c08321) | Read the one-electron peaks of compounds 1 and 3 in acetonitrile. Check how electrolyte affects the ferrocene reference. |
+| 54 | [Acetic acid](https://nvlpubs.nist.gov/nistpubs/jres/30/jresv30n5p347_A1b.pdf), [phenol and chlorophenols](https://doi.org/10.6028/jres.071A.028), [nitrophenols](https://doi.org/10.6028/jres.071A.044) and [Fraczkiewicz (2025)](https://doi.org/10.1039/D5CP00165J) | Separate aqueous reference values at 25 °C from two held-out observations and distinguish microscopic and apparent acidities. |

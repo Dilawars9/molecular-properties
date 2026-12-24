@@ -1,0 +1,347 @@
+{
+  "BQ-ox-base": {
+    "gas": -381.00147796564283,
+    "solution": -381.01055549865373,
+    "polarization": -0.010437315985139455,
+    "eps": 35.94,
+    "diffuse": false,
+    "charge": 0,
+    "spin": 0,
+    "nao": 120,
+    "electrons": 56,
+    "s2": [
+      0.0,
+      0.0
+    ]
+  },
+  "BQ-ox-plus": {
+    "gas": -381.0210648632924,
+    "solution": -381.03263682224656,
+    "polarization": -0.013614238523100518,
+    "eps": 35.94,
+    "diffuse": true,
+    "charge": 0,
+    "spin": 0,
+    "nao": 152,
+    "electrons": 56,
+    "s2": [
+      0.0,
+      0.0
+    ]
+  },
+  "BQ-red-base": {
+    "gas": -381.0481996303686,
+    "solution": -381.13318432708604,
+    "polarization": -0.08662604929000958,
+    "eps": 35.94,
+    "diffuse": false,
+    "charge": -1,
+    "spin": 1,
+    "nao": 120,
+    "electrons": 57,
+    "s2": [
+      0.7518205069064159,
+      0.7516532230948627
+    ]
+  },
+  "BQ-red-plus": {
+    "gas": -381.08888624927033,
+    "solution": -381.17329078699174,
+    "polarization": -0.08713020346716428,
+    "eps": 35.94,
+    "diffuse": true,
+    "charge": -1,
+    "spin": 1,
+    "nao": 152,
+    "electrons": 57,
+    "s2": [
+      0.7518685663706499,
+      0.7516419847000861
+    ]
+  },
+  "Fc-ox-base": {
+    "gas": -1649.7276030415173,
+    "solution": -1649.8039385991028,
+    "polarization": -0.07703600853628356,
+    "eps": 35.94,
+    "diffuse": false,
+    "charge": 1,
+    "spin": 1,
+    "nao": 194,
+    "electrons": 95,
+    "s2": [
+      0.7623110886292537,
+      0.7623254171561413
+    ]
+  },
+  "Fc-ox-plus": {
+    "gas": -1649.7348826536208,
+    "solution": -1649.81178077816,
+    "polarization": -0.0778424542354215,
+    "eps": 35.94,
+    "diffuse": true,
+    "charge": 1,
+    "spin": 1,
+    "nao": 234,
+    "electrons": 95,
+    "s2": [
+      0.7625194440810787,
+      0.7625845949579855
+    ]
+  },
+  "Fc-red-base": {
+    "gas": -1649.9721151461604,
+    "solution": -1649.9777581749263,
+    "polarization": -0.006200900757227151,
+    "eps": 35.94,
+    "diffuse": false,
+    "charge": 0,
+    "spin": 0,
+    "nao": 194,
+    "electrons": 96,
+    "s2": [
+      0.0,
+      0.0
+    ]
+  },
+  "Fc-red-plus": {
+    "gas": -1649.9862148751258,
+    "solution": -1649.9920023149443,
+    "polarization": -0.006428014771359061,
+    "eps": 35.94,
+    "diffuse": true,
+    "charge": 0,
+    "spin": 0,
+    "nao": 234,
+    "electrons": 96,
+    "s2": [
+      0.0,
+      0.0
+    ]
+  },
+  "MeBQ-ox-base": {
+    "gas": -420.26613239606684,
+    "solution": -420.2751517259534,
+    "polarization": -0.010348279409517023,
+    "eps": 35.94,
+    "diffuse": false,
+    "charge": 0,
+    "spin": 0,
+    "nao": 138,
+    "electrons": 64,
+    "s2": [
+      0.0,
+      0.0
+    ]
+  },
+  "MeBQ-ox-plus": {
+    "gas": -420.2862373719046,
+    "solution": -420.2977057920235,
+    "polarization": -0.01347638199285892,
+    "eps": 35.94,
+    "diffuse": true,
+    "charge": 0,
+    "spin": 0,
+    "nao": 174,
+    "electrons": 64,
+    "s2": [
+      0.0,
+      0.0
+    ]
+  },
+  "MeBQ-red-base": {
+    "gas": -420.3103878467306,
+    "solution": -420.3946290533984,
+    "polarization": -0.08654796353751484,
+    "eps": 35.94,
+    "diffuse": false,
+    "charge": -1,
+    "spin": 1,
+    "nao": 138,
+    "electrons": 65,
+    "s2": [
+      0.7517842586918349,
+      0.751624606502439
+    ]
+  },
+  "MeBQ-red-plus": {
+    "gas": -420.35079511236677,
+    "solution": -420.43471369031954,
+    "polarization": -0.0874016231792781,
+    "eps": 35.94,
+    "diffuse": true,
+    "charge": -1,
+    "spin": 1,
+    "nao": 174,
+    "electrons": 65,
+    "s2": [
+      0.7518148354645753,
+      0.7516257676994087
+    ]
+  },
+  "acetate-0-plus": {
+    "gas": -228.83283262279656,
+    "solution": -228.84369205158868,
+    "polarization": -0.012237279119788332,
+    "eps": 78.36,
+    "diffuse": true,
+    "charge": 0,
+    "spin": 0,
+    "nao": 80,
+    "electrons": 32,
+    "s2": [
+      0.0,
+      0.0
+    ]
+  },
+  "acetate-1-plus": {
+    "gas": -228.26669576592903,
+    "solution": -228.37726361310817,
+    "polarization": -0.11601621797671918,
+    "eps": 78.36,
+    "diffuse": true,
+    "charge": -1,
+    "spin": 0,
+    "nao": 78,
+    "electrons": 32,
+    "s2": [
+      0.0,
+      0.0
+    ]
+  },
+  "chloro-0-plus": {
+    "gas": -766.4899269255525,
+    "solution": -766.501078426681,
+    "polarization": -0.01284071382703431,
+    "eps": 78.36,
+    "diffuse": true,
+    "charge": 0,
+    "spin": 0,
+    "nao": 154,
+    "electrons": 66,
+    "s2": [
+      0.0,
+      0.0
+    ]
+  },
+  "chloro-1-plus": {
+    "gas": -765.9337662411305,
+    "solution": -766.0260319898326,
+    "polarization": -0.09979484783560155,
+    "eps": 78.36,
+    "diffuse": true,
+    "charge": -1,
+    "spin": 0,
+    "nao": 152,
+    "electrons": 66,
+    "s2": [
+      0.0,
+      0.0
+    ]
+  },
+  "hydroquinone-0-plus": {
+    "gas": -382.2395059124329,
+    "solution": -382.2563661026706,
+    "polarization": -0.019237131168198668,
+    "eps": 78.36,
+    "diffuse": true,
+    "charge": 0,
+    "spin": 0,
+    "nao": 156,
+    "electrons": 58,
+    "s2": [
+      0.0,
+      0.0
+    ]
+  },
+  "hydroquinone-1-plus": {
+    "gas": -381.6707751086003,
+    "solution": -381.7757938554621,
+    "polarization": -0.11570744299640252,
+    "eps": 78.36,
+    "diffuse": true,
+    "charge": -1,
+    "spin": 0,
+    "nao": 154,
+    "electrons": 58,
+    "s2": [
+      0.0,
+      0.0
+    ]
+  },
+  "hydroquinone-2-plus": {
+    "gas": -380.96498588139394,
+    "solution": -381.28462306202624,
+    "polarization": -0.32827218936096325,
+    "eps": 78.36,
+    "diffuse": true,
+    "charge": -2,
+    "spin": 0,
+    "nao": 152,
+    "electrons": 58,
+    "s2": [
+      0.0,
+      0.0
+    ]
+  },
+  "nitro-0-plus": {
+    "gas": -511.4288289385076,
+    "solution": -511.4466463226593,
+    "polarization": -0.02165635389923625,
+    "eps": 78.36,
+    "diffuse": true,
+    "charge": 0,
+    "spin": 0,
+    "nao": 190,
+    "electrons": 72,
+    "s2": [
+      0.0,
+      0.0
+    ]
+  },
+  "nitro-1-plus": {
+    "gas": -510.9004920850977,
+    "solution": -510.9843463326909,
+    "polarization": -0.08800093543378482,
+    "eps": 78.36,
+    "diffuse": true,
+    "charge": -1,
+    "spin": 0,
+    "nao": 188,
+    "electrons": 72,
+    "s2": [
+      0.0,
+      0.0
+    ]
+  },
+  "phenol-0-plus": {
+    "gas": -307.09117635954317,
+    "solution": -307.10180930593845,
+    "polarization": -0.012156678662721456,
+    "eps": 78.36,
+    "diffuse": true,
+    "charge": 0,
+    "spin": 0,
+    "nao": 138,
+    "electrons": 50,
+    "s2": [
+      0.0,
+      0.0
+    ]
+  },
+  "phenol-1-plus": {
+    "gas": -306.52629227965815,
+    "solution": -306.62422493947076,
+    "polarization": -0.10660226577748518,
+    "eps": 78.36,
+    "diffuse": true,
+    "charge": -1,
+    "spin": 0,
+    "nao": 136,
+    "electrons": 50,
+    "s2": [
+      0.0,
+      0.0
+    ]
+  }
+}

@@ -87,3 +87,11 @@ Using [17](chapters/03-response-and-derivatives/17-analytical-forces.md), suppre
 **An excited dipole error budget.** In s-trans acrolein, vary the field step and SCF tolerance independently. Compare total-energy derivatives with a density expectation. Resolve the difference into an orbital response and a numerical residual. To compare with a correlated calculation use the same geometry and orientation.
 
 **Can vibration activate a dark electronic line?** At the formaldehyde ground structure displace along each normal coordinate in both directions. Track the electronic phase by signed overlaps before differentiating transition moments. Use symmetry to predict which components may change. Compare a first-order Herzberg–Teller model with the Condon limit. Keep the two equivalent excited wells and the missing tunneling treatment explicit.
+
+## Thermochemistry and environment · 49–54
+
+**Association entropy.** Reoptimize the water–ammonia complex at a second level of theory. Match normal modes before changing the low-frequency treatment. Report separately the effects of geometry, electronic energy, basis sharing and the softest vibrational coordinate. Convert the dimensionless equilibrium constant to a predicted complex abundance for specified partial pressures.
+
+**Thermal averaging versus a solvent calculation on one structure.** Repeat the ethanol scan from the opposite direction. Determine whether the same basins appear, calculate a continuum shift along the whole path and build gas and solution rotor Hamiltonians. Compare the exact ratio of the two rotor sums with the three-minimum approximation. Avoid including the same torsion twice.
+
+**Reference cancellation.** Design a held-out series of quinones or substituted phenols. Freeze the reference, basis and solvent protocol before calculating the test molecules. Compare the effect of relaxing ions and adding explicit first-shell solvent structures. Report absolute residuals, pairwise spacing errors and sensitivity to the reference. Keep electrochemical medium, protonation and the measured quantity explicit.

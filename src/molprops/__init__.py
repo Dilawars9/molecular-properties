@@ -22,3 +22,6 @@ from .core import (population_matrix, group_map, pair_indices, stock_weights, st
                    density_jet, density_stationary, ascent_paths)
 from .core import (singlet_lines, cis_densities, transition_pairs, cis_operator,
                    cis_overlaps, duschinsky, fc_amplitudes)
+from .core import (gas_logs, gas_thermo, rotor_levels, thermal_levels, cpcm_charge,
+                   standard_shift, transfer_ensemble, redox_terms, relative_voltage,
+                   proton_groups, proton_fractions)

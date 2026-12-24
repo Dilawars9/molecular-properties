@@ -110,3 +110,18 @@ H₂ has a symmetry-enforced population of one per atom. An independent cylindri
 | 47 · Coumarin | Vertical absorption 4.93697 eV, vertical emission 3.82441 eV, adiabatic gap 4.36915 eV. | The lowest singlet has an absolute overlap above 0.96 between successive structures. No zero-point correction is included. |
 | 48 · Carbon monoxide | 2442.29 and 1651.09 inverse centimetres. The equal-curvature Huang–Rhys factor is 3.22012. | Use the ground curvature for the Poisson check. |
 | 48 · Formaldehyde | Vacuum probability 0.090753. Through 4, 7 and 9 quanta the sums are 0.94575, 0.99701 and 0.99952. | The tail is measurable because the truncated probability is left unscaled. |
+
+## Thermochemistry and environment · 49–54
+
+[Read the chapters](../chapters/09-thermochemistry-and-environment) · [Regenerate the data](../molecules/thermochemistry)
+
+| Experiment | Checkpoint | Use |
+|:---|:---|:---|
+| 49 · N₂ and H₂O at 298.15 K, 1 bar | Gibbs corrections to the electronic energy of −31.850 and +14.180 kJ/mol | Compare with ASE including unscaled ZPE and identical isotope-averaged masses. |
+| 50 · Water–ammonia association | Electronic −26.758, zero point +9.046, thermal enthalpy −1.561 and entropy contribution +21.323 kJ/mol | The one-bar reaction Gibbs energy is +2.050 kJ/mol. A 100 inverse centimetre floor raises it to +6.209. |
+| 51 · Three-minimum gas weights at 298.15 K | Trans fractions of 0.65190 for butane and 0.40398 for ethanol | The full periodic calculation has a different partition sum. The reduced moments are 18.7521 and 0.85167 u Å². |
+| 52 · C-PCM, radius scale 1.2 | Electronic shifts of −6.062 and −7.727 kcal/mol for methanol and acetone | FreeSolv gives −5.10 and −3.80 kcal/mol. The reversal survives a common standard-state conversion. |
+| 53 · Quinones versus Fc in MeCN | Plus-basis potentials of −1.0411 and −1.1403 V for BQ and MeBQ. The methyl shift is −99.21 mV. | The experimental midpoint shift is −81.5 mV. The model omits ion pairing and geometry relaxation. |
+| 54 · Aqueous phenol reference | Predicted 4-chloro and 4-nitro values of 8.831 and 2.968 | The measured values are 9.418 and 7.156. A constant reference shift cannot fix the 3.60-unit spacing error. |
+
+The first three rows test statistical assembly and the stated approximations. The last three include experimental comparisons to expose model errors. See [sources](../REFERENCES.md) and [validation scope](../VALIDATION.md) before interpreting agreement.

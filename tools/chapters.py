@@ -16,8 +16,15 @@ sections = {
     36: "06-optical-and-nonlinear-properties",
     42: "07-real-space-analysis-and-bonding",
     48: "08-electronic-transitions-and-vibronic-structure",
+    54: "09-thermochemistry-and-environment",
 }
 alt = {
+    "49": "Ideal-gas partition contributions and vibrational activation with temperature",
+    "50": "Energy contributions and Gibbs energy of gas-phase water–ammonia association",
+    "51": "Torsion scan, quantum levels and conformer populations at a selected temperature",
+    "52": "Cavity sensitivity of continuum solvation and the pressure-to-concentration correction",
+    "53": "Contributions to a one-electron potential and the effect of changing reference",
+    "54": "Hydroquinone charge-state fractions and predictions for substituted phenols",
     "43": "Singlet oscillator strengths and polarization dependence of a selected transition",
     "44": "Transition and difference fields in a slice above the molecular plane",
     "45": "Natural transition orbital weights and error from truncating a transition matrix",

@@ -1,0 +1,14 @@
+# Thermochemistry and environment
+
+[Home](../../README.md) · [Learning guide](../../LEARNING.md) · [Theory](../../THEORY.md) · [References](../../REFERENCES.md) · [Data and reproduction](../../molecules/thermochemistry)
+
+Start from the [molecular Hessian](../../chapters/04-vibrations-and-spectra/19-harmonic-modes.md). Chapters 49–50 build the ideal-gas terms, 51 replaces a low-frequency coordinate, and 52 transfers a molecule to solution. Chapters 53 and 54 close cycles for electrons and protons. Each notebook includes all data required for its default run.
+
+| Chapter | Experiment | Notebook | Run |
+|:---|:---|:---:|:---:|
+| [49 · Molecular partition functions](../../chapters/09-thermochemistry-and-environment/49-partition-functions.md) | Count rotations and vibrational levels in N₂ and H₂O | [ipynb](../../notebooks/49-partition-functions.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/49-partition-functions.ipynb) |
+| [50 · Enthalpy, entropy, heat capacity and free energy](../../chapters/09-thermochemistry-and-environment/50-thermochemistry.md) | Follow water–ammonia association from energy to equilibrium | [ipynb](../../notebooks/50-thermochemistry.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/50-thermochemistry.ipynb) |
+| [51 · Conformers, low modes and hindered rotors](../../chapters/09-thermochemistry-and-environment/51-hindered-rotors.md) | Quantize the torsions of n-butane and ethanol | [ipynb](../../notebooks/51-hindered-rotors.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/51-hindered-rotors.ipynb) |
+| [52 · Solvation and standard states](../../chapters/09-thermochemistry-and-environment/52-solvation-and-standard-states.md) | Move methanol and acetone into water and reweight ethanol | [ipynb](../../notebooks/52-solvation-and-standard-states.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/52-solvation-and-standard-states.ipynb) |
+| [53 · Redox potentials](../../chapters/09-thermochemistry-and-environment/53-redox-potentials.md) | Reference two quinone reductions to ferrocene in acetonitrile | [ipynb](../../notebooks/53-redox-potentials.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/53-redox-potentials.ipynb) |
+| [54 · Acidity and microscopic protonation states](../../chapters/09-thermochemistry-and-environment/54-acidity-and-microstates.md) | Transfer a proton and titrate hydroquinone | [ipynb](../../notebooks/54-acidity-and-microstates.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/54-acidity-and-microstates.ipynb) |

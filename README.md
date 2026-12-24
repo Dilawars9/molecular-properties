@@ -6,7 +6,7 @@
 
 [![Open Chapter 01 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/01-measuring-properties.ipynb) [![Validation](https://github.com/Dilawars9/molecular-properties/actions/workflows/validation.yml/badge.svg)](https://github.com/Dilawars9/molecular-properties/actions/workflows/validation.yml)
 
-**48 complete chapters** · [01–06 Foundations](chapters/01-foundations) · [07–12 Electrostatics and induction](chapters/02-electrostatics) · [13–18 Response and derivatives](chapters/03-response-and-derivatives) · [19–24 Vibrations and spectra](chapters/04-vibrations-and-spectra) · [25–30 Magnetic response](chapters/05-magnetic-response) · [31–36 Optical and nonlinear properties](chapters/06-optical-and-nonlinear-properties) · [37–42 Real-space analysis and bonding](chapters/07-real-space-analysis-and-bonding) · [43–48 Electronic transitions and vibronic structure](chapters/08-electronic-transitions-and-vibronic-structure)
+**54 complete chapters** · [01–06 Foundations](chapters/01-foundations) · [07–12 Electrostatics and induction](chapters/02-electrostatics) · [13–18 Response and derivatives](chapters/03-response-and-derivatives) · [19–24 Vibrations and spectra](chapters/04-vibrations-and-spectra) · [25–30 Magnetic response](chapters/05-magnetic-response) · [31–36 Optical and nonlinear properties](chapters/06-optical-and-nonlinear-properties) · [37–42 Real-space analysis and bonding](chapters/07-real-space-analysis-and-bonding) · [43–48 Electronic transitions and vibronic structure](chapters/08-electronic-transitions-and-vibronic-structure) · [49–54 Thermochemistry and environment](chapters/09-thermochemistry-and-environment)
 
 ## What do molecular properties tell us?
 
@@ -137,6 +137,25 @@ Follow **formaldehyde** from its electronic wavefunction to a vibrational envelo
 
 The figure shows nuclear overlaps. For a symmetry-forbidden electronic transition, the observed intensity depends on how vibration changes the transition moment. The notebooks distinguish that question from convergence of the overlap calculation.
 
+## Will a bound complex form in a gas?
+
+At the RHF/cc-pVDZ level, a water molecule donating a hydrogen bond to ammonia lowers the electronic energy by **26.76 kJ/mol**. Include zero-point motion, thermal excitation and entropy at 298.15 K and a one-bar standard pressure. The calculated standard Gibbs energy becomes **+2.05 kJ/mol**. [Change the temperature and reference pressure in Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/50-thermochemistry.ipynb) and inspect which contribution changes the conclusion.
+
+![Enthalpy and entropy contributions to water–ammonia association and a comparison of low-frequency treatments](chapters/09-thermochemistry-and-environment/figures/50-thermochemistry-1.png)
+
+| Physical question | Calculation | Numerical or experimental check |
+|:---|:---|:---|
+| [How many molecular states contribute?](chapters/09-thermochemistry-and-environment/49-partition-functions.md) | Construct ideal-gas partition functions for nitrogen and water. | Compare the discrete rotor sum with its integral and reproduce ASE free-energy corrections. |
+| [How does temperature change binding?](chapters/09-thermochemistry-and-environment/50-thermochemistry.md) | Differentiate log partition functions for water, ammonia and their complex. | Differentiate enthalpy again to check heat capacity. Change the pressure convention without changing the physical mixture. |
+| [When does a vibration become a rotation?](chapters/09-thermochemistry-and-environment/51-hindered-rotors.md) | Solve a periodic quantum Hamiltonian for n-butane and ethanol. | Compare quantum populations with separate trans and gauche wells. Recover the free-rotor limit. |
+| [How does water stabilize a solute?](chapters/09-thermochemistry-and-environment/52-solvation-and-standard-states.md) | Rebuild the surface charges for methanol and acetone. Reweight ethanol conformers in water. | Compare with FreeSolv and separate cavity-size effects from a change of concentration standard. |
+| [What is a voltage measured against?](chapters/09-thermochemistry-and-environment/53-redox-potentials.md) | Pair quinone reduction with ferrocene oxidation in acetonitrile. | Change the reference and compare the methyl shift with published voltammetry. Inspect spin and diffuse-basis sensitivity. |
+| [How many ways can a molecule lose a proton?](chapters/09-thermochemistry-and-environment/54-acidity-and-microstates.md) | Construct a relative proton-transfer cycle and group hydroquinone microstates. | Compare two held-out phenols with aqueous measurements. Change the reference acid and plot charge fractions against pH. |
+
+**A useful failure to investigate.** The fixed-geometry continuum model predicts a pKa of 2.97 for 4-nitrophenol using phenol as its reference. The [aqueous value at 25 °C](https://pmc.ncbi.nlm.nih.gov/articles/PMC6624718/) is 7.156. The cycle still closes numerically. [Explore the discrepancy](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/54-acidity-and-microstates.ipynb) and decide which additional calculations could distinguish a geometry error from a solvent-model error.
+
+[Inspect the molecular data](molecules/thermochemistry) · [Check numerical targets](benchmarks/README.md) · [Try the research exercises](RESEARCH.md)
+
 ## Choose an experiment
 
 Start with [Chapter 01](chapters/01-foundations/01-measuring-properties.md) for the conventions. If you already know Hartree–Fock, try [Chapter 07](chapters/02-electrostatics/07-permanent-dipoles.md) and recover the same dipole from atomic orbitals, grid samples and energy derivatives. For a question about correlation, start with [Chapter 03](chapters/01-foundations/03-reduced-densities.md).
@@ -145,7 +164,7 @@ Start with [Chapter 01](chapters/01-foundations/01-measuring-properties.md) for 
 
 *In minimal-basis H₂ the restricted determinant keeps two electrons in one orbital. The exact finite-basis singlet develops two comparable occupations as the bond stretches. [Move the bond length in Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/03-reduced-densities.ipynb).*
 
-## Read or run Chapters 01–48
+## Read or run Chapters 01–54
 
 Chapter links open the full derivations, Python cells, numerical results, figures, exercises and source references on GitHub. Notebook links open the executed files. In Colab use a fresh CPU runtime and **Run all** to enable the controls. Each notebook includes its own functions and molecular inputs.
 
@@ -199,6 +218,12 @@ Chapter links open the full derivations, Python cells, numerical results, figure
 | [46 · Excited-state permanent dipoles](chapters/08-electronic-transitions-and-vibronic-structure/46-excited-state-dipoles.md) | Track formaldehyde and acrolein singlets through finite fields | [ipynb](notebooks/46-excited-state-dipoles.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/46-excited-state-dipoles.ipynb) |
 | [47 · Absorption, emission and excited-state absorption](chapters/08-electronic-transitions-and-vibronic-structure/47-absorption-and-emission.md) | Close the energy cycle for formaldehyde and coumarin | [ipynb](notebooks/47-absorption-and-emission.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/47-absorption-and-emission.ipynb) |
 | [48 · Franck–Condon envelopes and Duschinsky mixing](chapters/08-electronic-transitions-and-vibronic-structure/48-franck-condon-and-duschinsky.md) | Build CO progressions and six-mode formaldehyde envelopes | [ipynb](notebooks/48-franck-condon-and-duschinsky.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/48-franck-condon-and-duschinsky.ipynb) |
+| [49 · Molecular partition functions](chapters/09-thermochemistry-and-environment/49-partition-functions.md) | Count rotations and vibrational levels in N₂ and H₂O | [ipynb](notebooks/49-partition-functions.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/49-partition-functions.ipynb) |
+| [50 · Enthalpy, entropy, heat capacity and free energy](chapters/09-thermochemistry-and-environment/50-thermochemistry.md) | Follow water–ammonia association from energy to equilibrium | [ipynb](notebooks/50-thermochemistry.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/50-thermochemistry.ipynb) |
+| [51 · Conformers, low modes and hindered rotors](chapters/09-thermochemistry-and-environment/51-hindered-rotors.md) | Quantize the torsions of n-butane and ethanol | [ipynb](notebooks/51-hindered-rotors.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/51-hindered-rotors.ipynb) |
+| [52 · Solvation and standard states](chapters/09-thermochemistry-and-environment/52-solvation-and-standard-states.md) | Move methanol and acetone into water and reweight ethanol | [ipynb](notebooks/52-solvation-and-standard-states.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/52-solvation-and-standard-states.ipynb) |
+| [53 · Redox potentials](chapters/09-thermochemistry-and-environment/53-redox-potentials.md) | Reference two quinone reductions to ferrocene in acetonitrile | [ipynb](notebooks/53-redox-potentials.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/53-redox-potentials.ipynb) |
+| [54 · Acidity and microscopic protonation states](chapters/09-thermochemistry-and-environment/54-acidity-and-microstates.md) | Transfer a proton and titrate hydroquinone | [ipynb](notebooks/54-acidity-and-microstates.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/54-acidity-and-microstates.ipynb) |
 
 ## Follow the electrostatics experiments
 
@@ -222,7 +247,7 @@ Chapter links open the full derivations, Python cells, numerical results, figure
 
 PySCF supplies Gaussian integrals, SCF orbitals and reference solvers. Libxc supplies local functional derivatives. Chapter 17 uses PySCF’s grid-weight derivatives. Chapter 18 uses its explicit Fock derivatives and partial electronic Hessian. You assemble quantities such as the spin density, two-electron configuration Hamiltonian, reduced resolvent and Cartesian moments. The [numerical kernels](src/molprops/core.py) are also available for reuse. A test checks their definitions against the standalone notebooks.
 
-- [Learning guide and 60-chapter roadmap](LEARNING.md) covers prerequisites, checkpoints and the planned sections. Chapters 49–60 are planned.
+- [Learning guide and 60-chapter roadmap](LEARNING.md) covers prerequisites, checkpoints and the planned sections. Chapters 55–60 are planned.
 - [Theory and conventions](THEORY.md) connects the equations to array shapes and implementation choices.
 - [Geometry records](molecules/README.md) and [numerical checkpoints](benchmarks/README.md) specify what to reproduce.
 - [Research exercises](RESEARCH.md) propose controlled extensions with diagnostic tests.
