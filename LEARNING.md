@@ -1,5 +1,11 @@
 # Learning guide
 
+[Find a system or method](INDEX.md) · [Signs and frames](CONVENTIONS.md) · [Function map](src/molprops/README.md) · [Reuse an XYZ file](examples/README.md)
+
+**Follow one number.** Start with the water dipole in 07, recover its derivative by fields in 11, solve the orbital response in 14, then rotate the molecule in the [worked example](examples/README.md). Predict the sign of the xz component before reading the [cross-program results](benchmarks/tensors/README.md).
+
+**Plan a study.** Use 58 to vary basis completeness, 59 to decide which observations are independent and 60 to compare implementations. The [study protocol](research/README.md) explains how to keep a new evaluation set separate.
+
 [Home](README.md) · [Theory](THEORY.md) · [Molecular inputs](molecules/README.md) · [Benchmarks](benchmarks/README.md) · [Research exercises](RESEARCH.md)
 
 ## Start here

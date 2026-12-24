@@ -42,7 +42,7 @@ def validate(source, text):
                 problems.append((source.name,address))
 
 
-for group in ["", "chapters","notebooks","src","benchmarks","research","molecules","examples"]:
+for group in ["", "chapters","notebooks","src","benchmarks","research","molecules","examples","data","environments"]:
     for file in (root/group).glob("**/*.md" if group else "*.md"):
         validate(file,file.read_text())
 guide = (root/"LEARNING.md").read_text()

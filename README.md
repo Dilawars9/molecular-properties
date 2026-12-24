@@ -1,5 +1,9 @@
 # Molecular Properties
 
+**[Find a property, molecule or method](INDEX.md)** · [Conventions](CONVENTIONS.md) · [Python functions](src/molprops/README.md) · [Use your own XYZ](examples/README.md) · [Changes](CHANGELOG.md)
+
+**Try an independent check.** Rotate water by 31° and predict the x dipole induced by a z field. Then inspect the [PySCF and Psi4 comparison](benchmarks/tensors/README.md) to see why two calculations with the same basis name initially disagreed for LiH. The [coverage table](INDEX.md#checks-and-theory) shows what each lesson checks and links to its derivation.
+
 [Learning guide](LEARNING.md) · [Theory](THEORY.md) · [Source code](src/molprops/core.py) · [References](REFERENCES.md) · [Reproduce the results](VALIDATION.md)
 
 **How does a set of molecular orbitals become a number an experiment can test?** Work through the operators, indices, units and numerical approximations in Python. Derive a formula, implement it with NumPy, then see where it holds and where it fails on a molecule.
@@ -291,3 +295,7 @@ jupyter lab notebooks
 ```
 
 The [validation guide](VALIDATION.md) explains clean-kernel replay, figure generation and equation checks. Electronic calculations use clamped nuclei and finite basis sets. Chapters 19–24 use these surfaces to model nuclear motion. Numerical agreement across routes checks the specified model. Experimental accuracy is a separate question.
+
+## Reuse and attribution
+
+Original code uses MIT. Original teaching text and figures use CC BY 4.0. See [scope, attribution and third-party material](LICENSE.md).

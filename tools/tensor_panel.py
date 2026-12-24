@@ -100,6 +100,11 @@ def calculate(engine,out):
         t = perf_counter()
         try:
             result = run(case,spec)
+            if name=="LiH" and engine=="psi4":
+                # Preserve the name-only comparison. Match PySCF's Li d exponent.
+                original = result
+                result = run(case,dict(spec,basis="cc-pvdz-canonical"))
+                result.update(basis="cc-pvdz-canonical",name_only=original)
             result["seconds"] = round(perf_counter()-t,3)
             records[name] = result
             print(name,result["mu"],result["alpha_z"],flush=True)

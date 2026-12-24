@@ -1,5 +1,7 @@
 # Numerical checkpoints
 
+[Signed vectors and field samples](tensors/README.md) · [Saved evidence](../data/README.md) · [Coverage](../INDEX.md#checks-and-theory)
+
 [Geometry and model definitions](../molecules/README.md) · [Replay instructions](../VALIDATION.md)
 
 These are rounded values from the executed examples. Test the full-precision identities in the notebooks. Rounding, BLAS libraries and equivalent choices within degenerate subspaces may change individual coefficients. An experimental measurement is never used as the acceptance threshold for an SCF implementation.

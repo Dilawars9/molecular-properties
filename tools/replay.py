@@ -1,4 +1,5 @@
 """Run clean kernels, scientific assertions and alternate widget settings in memory."""
+import argparse
 from pathlib import Path
 
 import nbformat
@@ -97,9 +98,19 @@ def replay(path):
     print("PASS", path.stem, "and", CASES[path.name[:2]], flush=True)
 
 
+def shard(paths, number=1, count=1):
+    """Use one-based round-robin groups, validating the full list before slicing."""
+    if not 1 <= number <= count <= len(paths):
+        raise ValueError("Require 1 <= group <= groups <= notebook count")
+    return paths[number-1::count]
+
+
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--shard", type=int, nargs=2, default=(1,1), metavar=("GROUP","GROUPS"))
+    args = parser.parse_args()
     paths = sorted((ROOT/"notebooks").glob("*.ipynb"))
     if [p.name[:2] for p in paths] != sorted(CASES):
         raise RuntimeError("Every chapter needs an alternate interaction test")
-    for path in paths:
+    for path in shard(paths,*args.shard):
         replay(path)

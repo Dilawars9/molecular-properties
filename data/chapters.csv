@@ -1,0 +1,61 @@
+number,molecules,methods,observable,background,check,states,evidence
+01,"H₂O, CO",RHF,Dipole projection · D,Frames,Rotate a molecular dipole without changing its magnitude.,0/1; 0/1,A
+02,"H₂O, O₂","RHF, UHF",Charge and spin · electrons,Frames,Compare AO overlap traces with real-space quadrature.,0/1; 0/3,A
+03,"He, H₂",FCI,Pair repulsion · Eh,Matrices,Recover a two-electron energy and challenge an index swap.,0/1; 0/1,L
+04,"NH₃, CO₂, NH₄⁺",RHF,Origin shift · e bohr,Frames,Test rotations and a charged translation.,0/1; 0/1; 1/1,A
+05,"H₂⁺, LiH","One-electron, RHF",Static response · au,Response,Compare a state sum with a field curvature.,1/2; 0/1,D
+06,"CO, H₂⁺",HF,Energy derivative · Eh/bohr,Response,Recover the missing metric derivative.,0/1; 1/2,D
+07,"H₂O, CO",RHF,Electric dipole · D,Frames,"Compare AO contraction, grid integration and an energy slope.",0/1; 0/1,D
+08,"CO₂, H₂O",RHF,Multipoles · e bohrⁿ,Frames,Translate through rank three and test the far field.,0/1; 0/1,A
+09,"HF, Formaldehyde",RHF,Electrostatic potential and field · au,Matrices,Differentiate Coulomb kernels and compare to quadrature.,0/1; 0/1,D
+10,"H₂O, Benzene","RHF, distributed moments",Site potential · au,Matrices,Recombine local moments and score external probes.,0/1; 0/1,A
+11,"H₂O, N₂","RHF, finite fields",Polarizability · au,Response,Recover a rotated tensor and mixed field derivatives.,0/1; 0/1,D
+12,"Water dimer, Ne, HF","RHF, induction",Induction energy · Eh,Response,Compare mutual polarization with direct solution and test stability.,0/1; 0/1; 0/1,A
+13,"CO, HF","RHF, finite fields",Dipole and polarizability · au,Response,Sweep stencil size and check occupied-space continuity.,0/1; 0/1,D
+14,H₂O,"RHF, CPHF",Polarizability · au,Response,Compare direct and iterative solves with field differences.,0/1,D
+15,"CO, H₂O","RKS, CPKS, LDA, PBE, PBE0",Polarizability · au,Specialist,Check a grid-kernel action against a displaced Fock matrix.,0/1; 0/1,D
+16,"LiH, CO","RHF, adjoints",Second-moment derivative · au,Response,Compare direct and transposed response against displacement.,0/1; 0/1,D
+17,"H₂O, NH₃","RHF, PBE",Gradient · Eh/bohr,Response,Test all components and remove moving-grid terms.,0/1; 0/1,D
+18,"H₂O, CO₂",RHF,Hessian · Eh/bohr²,Response,Compare gradient differences with analytic curvature.,0/1; 0/1,D
+19,"H₂O, CO₂","RHF, harmonic",Wavenumber · cm⁻¹,Matrices,Project translations and rotations and test repeated bends.,0/1; 0/1,L
+20,"H₂O, HDO, D₂O","RHF, isotopes",Modes · cm⁻¹ and GHz,Matrices,Compare isotope shifts and degenerate subspaces.,0/1; 0/1; 0/1,A
+21,"H₂O, CO₂","RHF, CPHF",IR strength · km/mol,Response,Test Cartesian derivatives and the sum rule.,0/1; 0/1,D
+22,"H₂O, CO₂","RHF, CPHF",Raman activity · Å⁴/u,Response,Verify symmetry and compare laser weighting.,0/1; 0/1,D
+23,"H₂O, Acetone","RHF, line profiles",IR spectrum · km/mol,Matrices,Integrate equal spectral windows in two coordinates.,0/1; 0/1,A
+24,"HF, CO₂, Water dimer","PT2, vibrational grid",Resonances · cm⁻¹,Specialist,Compare grid levels and total strength at a crossing.,0/1; 0/1; 0/1,A
+25,"H₂O, Benzene","RHF, GIAO",Gauge dependence · ppm,Specialist,Move the vector-potential origin.,0/1; 0/1,A
+26,"N₂, Benzene","RHF, GIAO",Magnetizability · au,Specialist,Compare tensor response and a common-gauge field curvature.,0/1; 0/1,D
+27,"H₂O, CH₄, NH₃","RHF, GIAO",NMR shielding · ppm,Specialist,Compare equivalent sites and external shielding calculations.,0/1; 0/1; 0/1,L
+28,"Ethanol, Acetone, TMS, Methanol, Acetonitrile","RHF, GIAO, calibration",NMR shifts · ppm,Response,Hold out ethanol and compare two references.,0/1; 0/1; 0/1; 0/1; 0/1,E
+29,"HF, CH₃F","RHF, Ramsey",Spin coupling · Hz,Specialist,Recover reduced tensor traces and change isotope factors.,0/1; 0/1,L
+30,"CH₃, NO","UHF, spin Hamiltonian",EPR · MHz and mT,Specialist,Check contact limits and simulate resonances with supplied tensors.,0/2; 0/2,A
+31,"H₂O, Ethylene",TDHF,Dynamic polarizability · au,Response,Compare driven response with a sum over states.,0/1; 0/1,A
+32,"Ne, Ar, N₂","TDHF, Lorentz–Lorenz",Refractivity · ppm,Response,Compare specified temperatures and pressures with measured fits.,0/1; 0/1; 0/1,E
+33,"H₂O, CO₂, Urea","TDHF, finite fields",Hyperpolarizability β · au,Specialist,Check the static limit before second-harmonic generation.,0/1; 0/1; 0/1,D
+34,"H₂, Ethylene","TDHF, finite fields",Hyperpolarizability γ · au,Specialist,Compare a fourth derivative with response and vary rounding.,0/1; 0/1,D
+35,Methyloxirane,TDHF,Optical rotation · ° mL g⁻¹ dm⁻¹,Specialist,Reflect an enantiomer and move the gauge origin.,0/1,A
+36,"Methyloxirane, Alanine",TDHF,ECD · L mol⁻¹ cm⁻¹,Specialist,Rephase transitions and reverse handedness.,0/1; 0/1,A
+37,"H₂O, LiF, OH","RHF, UHF",Population and spin · electrons,Matrices,Check overlap populations across molecular geometries.,0/1; 0/1; 0/2,A
+38,"Formaldehyde, NH₄⁺","RHF, Hirshfeld-I",Stockholder charge · e,Matrices,Check grid charge and convergence of pro-atoms.,0/1; 1/1,A
+39,"Methanol, Benzene","RHF, ESP fit",Potential residual · au,Matrices,Validate constraints and an unseen probe surface.,0/1; 0/1,A
+40,"N₂, Ethane, Ethylene, H₂⁺","HF, Mayer, Wiberg",Bond index · dimensionless,Matrices,Check relabeling and open-shell spin factors.,0/1; 0/1; 0/1; 1/2,A
+41,"Ethane, Ethylene, Acetylene","RHF, ELF",Localization · dimensionless,Matrices,Compare the kinetic density and ChemTools points.,0/1; 0/1; 0/1,I
+42,"H₂, Ethylene, Water dimer, CO","RHF, QTAIM",Density · electrons/bohr³,Specialist,Check gradient paths and independent Critic2 records.,0/1; 0/1; 0/1; 0/1,I
+43,"H₂O, Formaldehyde","CIS, TDHF",Transitions · eV and oscillator strength,Response,Test oscillator strengths against the library.,0/1; 0/1,L
+44,"Formaldehyde, Ethylene",CIS,Transition and difference densities · electrons/bohr³,Response,Test both population traces and dipole recovery.,0/1; 0/1,A
+45,"Formaldehyde, Pyridine","CIS, SVD",Natural transition orbital weights,Matrices,Reconstruct a transition matrix and truncate its SVD.,0/1; 0/1,A
+46,"Formaldehyde, Acrolein","CIS, finite fields",Excited-state dipole · D,Specialist,Track cross-frame overlaps while differentiating total energy.,0/1; 0/1,D
+47,"Formaldehyde, Coumarin","CIS, CC3 reference",Absorption and emission · eV,Specialist,Check surface energy cycles and spectral area.,0/1; 0/1,A
+48,"CO, Formaldehyde","Harmonic, Franck–Condon",Vibronic probabilities,Specialist,Test Poisson limits and Psience probabilities.,0/1; 0/1,I
+49,"N₂, H₂O","RRHO, RHF",Partition factors · dimensionless,Matrices,Compare discrete levels with analytic limits and ASE.,0/1; 0/1,I
+50,"H₂O, NH₃, Water–ammonia complex","RRHO, RHF",Gas thermochemistry · kJ/mol,Response,Differentiate enthalpy to recover heat capacity.,0/1; 0/1; 0/1,D
+51,"n-Butane, Ethanol","MMFF94, quantum rotor",Torsional populations,Response,Compare a periodic spectrum with the free-rotor limit.,0/1; 0/1,A
+52,"Methanol, Acetone, Ethanol","RHF, C-PCM",Solvation · kcal/mol,Response,Reassemble surface work and change the standard state.,0/1; 0/1; 0/1,L
+53,"Quinone, Methylquinone, Ferrocene","PBE, C-PCM",Redox voltage · V,Specialist,Check reference shifts against peak midpoints.,0/1 -1/2; 0/1 -1/2; 0/1 1/2,E
+54,"Acetic acid, Phenol, 4-chlorophenol, 4-nitrophenol, Hydroquinone","PBE, C-PCM, microstates",Acidity · pKa,Specialist,Compare two held-out acids and sum charge fractions.,0/1 -1/1; 0/1 -1/1; 0/1 -1/1; 0/1 -1/1; 0/1 -1/1 -2/1,E
+55,"CO, HF","MP2, CPHF",Correlated dipole · D,Specialist,"Compare density, rotations and the total field slope.",0/1; 0/1,D
+56,"HF, H₂O","CCSD, adjoints",Correlated dipole · au,Specialist,Check the left state and reoptimized field energies.,0/1; 0/1,D
+57,"HCl, HBr, HI",SFX2C-1e,Relativistic dipole · D,Specialist,Verify the metric and translate the transformed operator.,0/1; 0/1; 0/1,A
+58,"CO, H₂O, F⁻","RHF, MP2, CPHF",Basis increments · au,Specialist,Test anion binding and independent response values.,0/1; 0/1; -1/1,I
+59,"H₂O, NH₃, Acetone","RRHO, paired resampling",Heat capacity · J mol⁻¹ K⁻¹,Matrices,Hold out entire molecules and enumerate paired draws.,0/1; 0/1; 0/1,E
+60,"H₂O, CO₂, Formaldehyde, HF, NH₃, HCN, N₂","RHF, CPHF, Psi4",Dipole and polarizability · au,Specialist,Check 28 targets and retain every failed case.,0/1; 0/1; 0/1; 0/1; 0/1; 0/1; 0/1,I

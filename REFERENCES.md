@@ -124,3 +124,10 @@ The [optional reproduction script](tools/magnetic_references.py) uses the [pinne
 - **58** · Hait and Head-Gordon examine [permanent dipoles](https://doi.org/10.1021/acs.jctc.7b01252) and [static polarizabilities](https://doi.org/10.1039/C8CP03569E). Read the target definitions separately before comparing rankings.
 - **59** · NIST Chemistry WebBook, SRD 69, gas sections for [water](https://webbook.nist.gov/cgi/cbook.cgi?Name=water&cTG=on&cTP=on), [ammonia](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7664417&Units=SI&Mask=1) and [acetone](https://webbook.nist.gov/cgi/cbook.cgi?ID=C67641&Units=SI&Mask=1). The first two use Chase’s 1998 Shomate coefficients and Cox, Wagman et al. for standard entropies. The acetone heat capacities use Chao’s 1986 recommendations.
 - **59–60** · [Pernot and Savin, paired comparisons and ranking uncertainty](https://doi.org/10.1063/5.0006202). [Smith et al., Psi4](https://doi.org/10.1063/5.0006002) describes the software. The [archived numerical panel](benchmarks/panel) uses version 1.11.
+
+## Trace a reference to a value
+
+- For Chapter 53 use the [Huynh et al. supporting information](https://doi.org/10.1021/jacs.6b05797.s001), Table S3. Keep the peak midpoint and separation distinct. Table S1 identifies the reference. Figures S2 and S12 give the acetonitrile conditions, 0.1 M tetrabutylammonium hexafluorophosphate and 50 mV/s.
+- For Chapter 59 the [three source records](data/gas.json) distinguish the two Chase Shomate fits from Chao's recommended acetone rows. Cite the source evaluation and temperature interval.
+- For Chapter 15 compare the implemented kernel with [PySCF's response construction](https://pyscf.org/_modules/pyscf/scf/_response_functions.html) and track the additional exchange term for range separation.
+- For numerical comparisons cite the [archived inputs and raw outputs](benchmarks/tensors/README.md), software versions and your commit. The [section records](data/evidence.json) locate the relevant output cell. Use [CITATION.cff](CITATION.cff) for the project and [BibTeX](REFERENCES.bib) for the source literature.

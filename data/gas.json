@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "chapter": "59",
+  "phase": "ideal gas",
+  "pressure_Pa": 100000,
+  "quantity": "Cp",
+  "units": "J mol^-1 K^-1",
+  "temperatures_K": [500, 600, 700, 800],
+  "uncertainty": "No pointwise uncertainty assigned. Temperatures share a source evaluation.",
+  "records": {
+    "H2O": {
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Units=SI&Mask=1",
+      "evaluation": "Chase 1998",
+      "kind": "Shomate fit",
+      "range_K": [500, 1700],
+      "ABCDE": [30.09200, 6.832514, 6.793435, -2.534480, 0.082139]
+    },
+    "NH3": {
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7664417&Units=SI&Mask=1",
+      "evaluation": "Chase 1998",
+      "kind": "Shomate fit",
+      "range_K": [298, 1400],
+      "ABCDE": [19.99563, 49.77119, -15.37599, 1.921168, 0.189174]
+    },
+    "Acetone": {
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C67641&Units=SI&Mask=1",
+      "evaluation": "Chao 1986",
+      "kind": "recommended rows",
+      "Cp": [108.08, 122.20, 134.43, 145.00]
+    }
+  }
+}

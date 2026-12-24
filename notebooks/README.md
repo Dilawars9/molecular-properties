@@ -1,5 +1,7 @@
 # Google Colab notebooks
 
+[Search by property and system](../INDEX.md) · [Colab and local setup](../environments/README.md) · [Chapter checks](../INDEX.md#checks-and-theory)
+
 [Home](../README.md) · [Learning guide](../LEARNING.md)
 
 | Chapter | Experiment | Notebook | Run |

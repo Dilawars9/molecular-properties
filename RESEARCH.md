@@ -1,5 +1,7 @@
 # Research exercises
 
+[Study design and evaluation](research/README.md) · [Signed response comparison](benchmarks/tensors/README.md) · [Reference records](data/README.md)
+
 [Chapters](chapters/README.md) · [Theory](THEORY.md) · [References](REFERENCES.md)
 
 Start each study with a copy of the linked notebook. Reproduce its baseline first. Preserve the geometry, basis, SCF threshold, state, units, program versions and any failed calculations with each data table.

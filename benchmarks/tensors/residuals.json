@@ -1,0 +1,683 @@
+{
+  "schema": 1,
+  "thresholds": {
+    "mu": 2e-06,
+    "alpha_z": 3e-05
+  },
+  "records": [
+    {
+      "system": "H2O",
+      "group": "development",
+      "geometry_bohr_sha256": "deaba76e03673b6ee565e9058c2806dfdb30fa211840eb10c9cc137e47b895ee",
+      "charge": 0,
+      "spin_2S": 0,
+      "multiplicity": 1,
+      "basis_pyscf": "cc-pvdz",
+      "basis_psi4": "cc-pvdz",
+      "method": "RHF",
+      "state": "ground reference",
+      "phase": "isolated",
+      "origin_bohr": [
+        0,
+        0,
+        0
+      ],
+      "temperature_K": null,
+      "grid": null,
+      "auxiliary_basis": null,
+      "frequency_au": 0,
+      "damping_au": 0,
+      "step_au": 0.001,
+      "units": "atomic",
+      "uncertainty": "numerical acceptance limits",
+      "converged": true,
+      "pyscf_cycles": 11,
+      "pyscf_seconds": 0.112,
+      "psi4_seconds": 0.832,
+      "dense_matrix_bytes": 72200,
+      "signed": {
+        "mu": [
+          0.0,
+          -1.7859203259781687e-16,
+          2.2937023391733646e-09
+        ],
+        "alpha_z": [
+          2.581576467841658e-12,
+          -3.6045281982797896e-13,
+          -9.481552432077933e-09
+        ]
+      },
+      "absolute": {
+        "mu": [
+          0.0,
+          1.7859203259781687e-16,
+          2.2937023391733646e-09
+        ],
+        "alpha_z": [
+          2.581576467841658e-12,
+          3.6045281982797896e-13,
+          9.481552432077933e-09
+        ]
+      },
+      "failures": []
+    },
+    {
+      "system": "CO",
+      "group": "development",
+      "geometry_bohr_sha256": "b18810df745b367fc7bde812a03252ee76cd1f1f38c6627a7fe445d53bfabcd0",
+      "charge": 0,
+      "spin_2S": 0,
+      "multiplicity": 1,
+      "basis_pyscf": "cc-pvdz",
+      "basis_psi4": "cc-pvdz",
+      "method": "RHF",
+      "state": "ground reference",
+      "phase": "isolated",
+      "origin_bohr": [
+        0,
+        0,
+        0
+      ],
+      "temperature_K": null,
+      "grid": null,
+      "auxiliary_basis": null,
+      "frequency_au": 0,
+      "damping_au": 0,
+      "step_au": 0.001,
+      "units": "atomic",
+      "uncertainty": "numerical acceptance limits",
+      "converged": true,
+      "pyscf_cycles": 13,
+      "pyscf_seconds": 0.055,
+      "psi4_seconds": 0.499,
+      "dense_matrix_bytes": 172872,
+      "signed": {
+        "mu": [
+          -2.2335992426035633e-16,
+          1.5484434388156087e-15,
+          -3.993218200548654e-09
+        ],
+        "alpha_z": [
+          8.214262832837733e-14,
+          4.64835738097206e-14,
+          -9.42125844005659e-09
+        ]
+      },
+      "absolute": {
+        "mu": [
+          2.2335992426035633e-16,
+          1.5484434388156087e-15,
+          3.993218200548654e-09
+        ],
+        "alpha_z": [
+          8.214262832837733e-14,
+          4.64835738097206e-14,
+          9.42125844005659e-09
+        ]
+      },
+      "failures": []
+    },
+    {
+      "system": "H2CO",
+      "group": "development",
+      "geometry_bohr_sha256": "c0baf195c79a8b818d9281f11f38fc3a471cec0373b5f5894dd95c2933cd6248",
+      "charge": 0,
+      "spin_2S": 0,
+      "multiplicity": 1,
+      "basis_pyscf": "cc-pvdz",
+      "basis_psi4": "cc-pvdz",
+      "method": "RHF",
+      "state": "ground reference",
+      "phase": "isolated",
+      "origin_bohr": [
+        0,
+        0,
+        0
+      ],
+      "temperature_K": null,
+      "grid": null,
+      "auxiliary_basis": null,
+      "frequency_au": 0,
+      "damping_au": 0,
+      "step_au": 0.001,
+      "units": "atomic",
+      "uncertainty": "numerical acceptance limits",
+      "converged": true,
+      "pyscf_cycles": 16,
+      "pyscf_seconds": 0.116,
+      "psi4_seconds": 0.695,
+      "dense_matrix_bytes": 460800,
+      "signed": {
+        "mu": [
+          2.8131568752376405e-14,
+          1.4190611333430961e-15,
+          1.7050041378752212e-09
+        ],
+        "alpha_z": [
+          1.0687391025219482e-11,
+          1.8700967235463286e-12,
+          6.930459761633756e-09
+        ]
+      },
+      "absolute": {
+        "mu": [
+          2.8131568752376405e-14,
+          1.4190611333430961e-15,
+          1.7050041378752212e-09
+        ],
+        "alpha_z": [
+          1.0687391025219482e-11,
+          1.8700967235463286e-12,
+          6.930459761633756e-09
+        ]
+      },
+      "failures": []
+    },
+    {
+      "system": "NH3",
+      "group": "development",
+      "geometry_bohr_sha256": "6d8594939c070388ee7f53d39f7b6957317e189b9e23c88870df0980ac489f52",
+      "charge": 0,
+      "spin_2S": 0,
+      "multiplicity": 1,
+      "basis_pyscf": "cc-pvdz",
+      "basis_psi4": "cc-pvdz",
+      "method": "RHF",
+      "state": "ground reference",
+      "phase": "isolated",
+      "origin_bohr": [
+        0,
+        0,
+        0
+      ],
+      "temperature_K": null,
+      "grid": null,
+      "auxiliary_basis": null,
+      "frequency_au": 0,
+      "damping_au": 0,
+      "step_au": 0.001,
+      "units": "atomic",
+      "uncertainty": "numerical acceptance limits",
+      "converged": true,
+      "pyscf_cycles": 11,
+      "pyscf_seconds": 0.049,
+      "psi4_seconds": 0.523,
+      "dense_matrix_bytes": 115200,
+      "signed": {
+        "mu": [
+          1.7858789358458947e-19,
+          -1.2434541006795032e-14,
+          2.9511439958440633e-09
+        ],
+        "alpha_z": [
+          1.4008847415936081e-11,
+          -1.799634424473038e-11,
+          3.588995767245251e-10
+        ]
+      },
+      "absolute": {
+        "mu": [
+          1.7858789358458947e-19,
+          1.2434541006795032e-14,
+          2.9511439958440633e-09
+        ],
+        "alpha_z": [
+          1.4008847415936081e-11,
+          1.799634424473038e-11,
+          3.588995767245251e-10
+        ]
+      },
+      "failures": []
+    },
+    {
+      "system": "H2O-31deg",
+      "group": "rotation",
+      "geometry_bohr_sha256": "8b3bcacb11462f629bfe5cb42a0fe8a5f73815ecc6511861429caa0daca066a4",
+      "charge": 0,
+      "spin_2S": 0,
+      "multiplicity": 1,
+      "basis_pyscf": "cc-pvdz",
+      "basis_psi4": "cc-pvdz",
+      "method": "RHF",
+      "state": "ground reference",
+      "phase": "isolated",
+      "origin_bohr": [
+        0,
+        0,
+        0
+      ],
+      "temperature_K": null,
+      "grid": null,
+      "auxiliary_basis": null,
+      "frequency_au": 0,
+      "damping_au": 0,
+      "step_au": 0.001,
+      "units": "atomic",
+      "uncertainty": "numerical acceptance limits",
+      "converged": true,
+      "pyscf_cycles": 11,
+      "pyscf_seconds": 0.035,
+      "psi4_seconds": 0.468,
+      "dense_matrix_bytes": 72200,
+      "signed": {
+        "mu": [
+          1.1813471312294155e-09,
+          5.352005788093052e-16,
+          1.9661130501447133e-09
+        ],
+        "alpha_z": [
+          4.835261224744869e-08,
+          2.532939409963565e-12,
+          -3.8486967390838345e-08
+        ]
+      },
+      "absolute": {
+        "mu": [
+          1.1813471312294155e-09,
+          5.352005788093052e-16,
+          1.9661130501447133e-09
+        ],
+        "alpha_z": [
+          4.835261224744869e-08,
+          2.532939409963565e-12,
+          3.8486967390838345e-08
+        ]
+      },
+      "failures": []
+    },
+    {
+      "system": "CO-31deg",
+      "group": "rotation",
+      "geometry_bohr_sha256": "72aeee49685e2f4ad15d5f940fd4e6595fcc8381ac8872e1864fd882a1727585",
+      "charge": 0,
+      "spin_2S": 0,
+      "multiplicity": 1,
+      "basis_pyscf": "cc-pvdz",
+      "basis_psi4": "cc-pvdz",
+      "method": "RHF",
+      "state": "ground reference",
+      "phase": "isolated",
+      "origin_bohr": [
+        0,
+        0,
+        0
+      ],
+      "temperature_K": null,
+      "grid": null,
+      "auxiliary_basis": null,
+      "frequency_au": 0,
+      "damping_au": 0,
+      "step_au": 0.001,
+      "units": "atomic",
+      "uncertainty": "numerical acceptance limits",
+      "converged": true,
+      "pyscf_cycles": 13,
+      "pyscf_seconds": 0.053,
+      "psi4_seconds": 0.509,
+      "dense_matrix_bytes": 172872,
+      "signed": {
+        "mu": [
+          -2.039335811332421e-09,
+          1.8023227526244676e-15,
+          -3.394029945980037e-09
+        ],
+        "alpha_z": [
+          -2.7097490473693142e-08,
+          1.0231786083078916e-12,
+          1.4821015525967596e-09
+        ]
+      },
+      "absolute": {
+        "mu": [
+          2.039335811332421e-09,
+          1.8023227526244676e-15,
+          3.394029945980037e-09
+        ],
+        "alpha_z": [
+          2.7097490473693142e-08,
+          1.0231786083078916e-12,
+          1.4821015525967596e-09
+        ]
+      },
+      "failures": []
+    },
+    {
+      "system": "water-dimer",
+      "group": "transfer",
+      "geometry_bohr_sha256": "14bb2c0ba289debd2b1160477e538cfe55d28cd1b15d67d94057692e969e1a50",
+      "charge": 0,
+      "spin_2S": 0,
+      "multiplicity": 1,
+      "basis_pyscf": "cc-pvdz",
+      "basis_psi4": "cc-pvdz",
+      "method": "RHF",
+      "state": "ground reference",
+      "phase": "isolated",
+      "origin_bohr": [
+        0,
+        0,
+        0
+      ],
+      "temperature_K": null,
+      "grid": null,
+      "auxiliary_basis": null,
+      "frequency_au": 0,
+      "damping_au": 0,
+      "step_au": 0.001,
+      "units": "atomic",
+      "uncertainty": "numerical acceptance limits",
+      "converged": true,
+      "pyscf_cycles": 13,
+      "pyscf_seconds": 0.194,
+      "psi4_seconds": 0.919,
+      "dense_matrix_bytes": 1155200,
+      "signed": {
+        "mu": [
+          1.749461686628706e-10,
+          6.589776166724734e-16,
+          3.745718402115017e-09
+        ],
+        "alpha_z": [
+          6.341572250656569e-08,
+          -9.394201777853332e-13,
+          -2.9142237067958376e-08
+        ]
+      },
+      "absolute": {
+        "mu": [
+          1.749461686628706e-10,
+          6.589776166724734e-16,
+          3.745718402115017e-09
+        ],
+        "alpha_z": [
+          6.341572250656569e-08,
+          9.394201777853332e-13,
+          2.9142237067958376e-08
+        ]
+      },
+      "failures": []
+    },
+    {
+      "system": "OH",
+      "group": "transfer",
+      "geometry_bohr_sha256": "2c917c01069953f73035ff2f5cd92f43a7da674caec99eebe2d2bdd57cde85ff",
+      "charge": 0,
+      "spin_2S": 1,
+      "multiplicity": 2,
+      "basis_pyscf": "cc-pvdz",
+      "basis_psi4": "cc-pvdz",
+      "method": "UHF",
+      "state": "ground reference",
+      "phase": "isolated",
+      "origin_bohr": [
+        0,
+        0,
+        0
+      ],
+      "temperature_K": null,
+      "grid": null,
+      "auxiliary_basis": null,
+      "frequency_au": 0,
+      "damping_au": 0,
+      "step_au": 0.001,
+      "units": "atomic",
+      "uncertainty": "numerical acceptance limits",
+      "converged": true,
+      "pyscf_cycles": 15,
+      "pyscf_seconds": 0.075,
+      "psi4_seconds": 0.454,
+      "dense_matrix_bytes": null,
+      "signed": {
+        "mu": [
+          4.53197574829877e-16,
+          4.27009175298896e-16,
+          2.320375447339984e-09
+        ],
+        "alpha_z": [
+          5.59976405568855e-13,
+          -4.76156143805566e-13,
+          -1.3080861585024195e-06
+        ]
+      },
+      "absolute": {
+        "mu": [
+          4.53197574829877e-16,
+          4.27009175298896e-16,
+          2.320375447339984e-09
+        ],
+        "alpha_z": [
+          5.59976405568855e-13,
+          4.76156143805566e-13,
+          1.3080861585024195e-06
+        ]
+      },
+      "failures": []
+    },
+    {
+      "system": "epoxide",
+      "group": "reflection",
+      "geometry_bohr_sha256": "481880541357c51182077f46a0a4607a721f3c344a3ac3d03e000f4d92e446cd",
+      "charge": 0,
+      "spin_2S": 0,
+      "multiplicity": 1,
+      "basis_pyscf": "cc-pvdz",
+      "basis_psi4": "cc-pvdz",
+      "method": "RHF",
+      "state": "ground reference",
+      "phase": "isolated",
+      "origin_bohr": [
+        0,
+        0,
+        0
+      ],
+      "temperature_K": null,
+      "grid": null,
+      "auxiliary_basis": null,
+      "frequency_au": 0,
+      "damping_au": 0,
+      "step_au": 0.001,
+      "units": "atomic",
+      "uncertainty": "numerical acceptance limits",
+      "converged": true,
+      "pyscf_cycles": 19,
+      "pyscf_seconds": 1.907,
+      "psi4_seconds": 4.61,
+      "dense_matrix_bytes": 10035200,
+      "signed": {
+        "mu": [
+          1.9945467499837832e-09,
+          -9.845591009138843e-11,
+          5.280824666442641e-10
+        ],
+        "alpha_z": [
+          4.530208430608695e-09,
+          -8.812977236871689e-09,
+          -1.0229427971353289e-08
+        ]
+      },
+      "absolute": {
+        "mu": [
+          1.9945467499837832e-09,
+          9.845591009138843e-11,
+          5.280824666442641e-10
+        ],
+        "alpha_z": [
+          4.530208430608695e-09,
+          8.812977236871689e-09,
+          1.0229427971353289e-08
+        ]
+      },
+      "failures": []
+    },
+    {
+      "system": "mirror",
+      "group": "reflection",
+      "geometry_bohr_sha256": "92c012c8053d66156be5d374b189328193e218c93c71c6b121149a1e548aed62",
+      "charge": 0,
+      "spin_2S": 0,
+      "multiplicity": 1,
+      "basis_pyscf": "cc-pvdz",
+      "basis_psi4": "cc-pvdz",
+      "method": "RHF",
+      "state": "ground reference",
+      "phase": "isolated",
+      "origin_bohr": [
+        0,
+        0,
+        0
+      ],
+      "temperature_K": null,
+      "grid": null,
+      "auxiliary_basis": null,
+      "frequency_au": 0,
+      "damping_au": 0,
+      "step_au": 0.001,
+      "units": "atomic",
+      "uncertainty": "numerical acceptance limits",
+      "converged": true,
+      "pyscf_cycles": 19,
+      "pyscf_seconds": 1.833,
+      "psi4_seconds": 4.599,
+      "dense_matrix_bytes": 10035200,
+      "signed": {
+        "mu": [
+          -1.994642673253111e-09,
+          -9.846257142953618e-11,
+          5.282174697640585e-10
+        ],
+        "alpha_z": [
+          -4.5601105114201346e-09,
+          -8.440238286056001e-09,
+          -1.0267324768165054e-08
+        ]
+      },
+      "absolute": {
+        "mu": [
+          1.994642673253111e-09,
+          9.846257142953618e-11,
+          5.282174697640585e-10
+        ],
+        "alpha_z": [
+          4.5601105114201346e-09,
+          8.440238286056001e-09,
+          1.0267324768165054e-08
+        ]
+      },
+      "failures": []
+    },
+    {
+      "system": "LiH",
+      "group": "reserve",
+      "geometry_bohr_sha256": "dae4da049cdeec7b9dde188c266f184af79c32506d24e5eaa58ac41bc82a5375",
+      "charge": 0,
+      "spin_2S": 0,
+      "multiplicity": 1,
+      "basis_pyscf": "cc-pvdz",
+      "basis_psi4": "cc-pvdz-canonical",
+      "method": "RHF",
+      "state": "ground reference",
+      "phase": "isolated",
+      "origin_bohr": [
+        0,
+        0,
+        0
+      ],
+      "temperature_K": null,
+      "grid": null,
+      "auxiliary_basis": null,
+      "frequency_au": 0,
+      "damping_au": 0,
+      "step_au": 0.001,
+      "units": "atomic",
+      "uncertainty": "numerical acceptance limits",
+      "converged": true,
+      "pyscf_cycles": 10,
+      "pyscf_seconds": 0.029,
+      "psi4_seconds": 0.867,
+      "dense_matrix_bytes": 9248,
+      "signed": {
+        "mu": [
+          -1.1913869890634032e-09,
+          1.0560946926771422e-11,
+          1.2087149059425428e-09
+        ],
+        "alpha_z": [
+          -3.6148198390151265e-07,
+          -1.5834971306154964e-09,
+          1.2553773203194396e-06
+        ]
+      },
+      "absolute": {
+        "mu": [
+          1.1913869890634032e-09,
+          1.0560946926771422e-11,
+          1.2087149059425428e-09
+        ],
+        "alpha_z": [
+          3.6148198390151265e-07,
+          1.5834971306154964e-09,
+          1.2553773203194396e-06
+        ]
+      },
+      "failures": [
+        "name-only basis mismatch"
+      ]
+    },
+    {
+      "system": "H2S",
+      "group": "reserve",
+      "geometry_bohr_sha256": "7dffde5e461231bbcbf7e5b3937b264dea9b1df9548b65cc9ddc6ffc29a38229",
+      "charge": 0,
+      "spin_2S": 0,
+      "multiplicity": 1,
+      "basis_pyscf": "cc-pvdz",
+      "basis_psi4": "cc-pvdz",
+      "method": "RHF",
+      "state": "ground reference",
+      "phase": "isolated",
+      "origin_bohr": [
+        0,
+        0,
+        0
+      ],
+      "temperature_K": null,
+      "grid": null,
+      "auxiliary_basis": null,
+      "frequency_au": 0,
+      "damping_au": 0,
+      "step_au": 0.001,
+      "units": "atomic",
+      "uncertainty": "numerical acceptance limits",
+      "converged": true,
+      "pyscf_cycles": 12,
+      "pyscf_seconds": 0.066,
+      "psi4_seconds": 0.808,
+      "dense_matrix_bytes": 233928,
+      "signed": {
+        "mu": [
+          2.979418024958225e-14,
+          -3.0176114626125575e-16,
+          -2.4984543323114394e-09
+        ],
+        "alpha_z": [
+          5.657540390283277e-11,
+          7.719326210303199e-13,
+          -3.4875995424954453e-09
+        ]
+      },
+      "absolute": {
+        "mu": [
+          2.979418024958225e-14,
+          3.0176114626125575e-16,
+          2.4984543323114394e-09
+        ],
+        "alpha_z": [
+          5.657540390283277e-11,
+          7.719326210303199e-13,
+          3.4875995424954453e-09
+        ]
+      },
+      "failures": []
+    }
+  ]
+}

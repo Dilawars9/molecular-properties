@@ -39,7 +39,7 @@ tmpdir=$(mktemp -d)
 npm install --ignore-scripts --no-save --prefix "$tmpdir" mathjax-full@3.2.2
 python tools/check_math.py > "$tmpdir/math.json"
 NODE_PATH="$tmpdir/node_modules" node tools/mathjax.cjs < "$tmpdir/math.json"
-python tools/check_published_math.py README.md THEORY.md chapters/*/[0-9][0-9]-*.md
+python tools/check_published_math.py README.md THEORY.md CONVENTIONS.md chapters/*/[0-9][0-9]-*.md
 ```
 
 ## SCF extrapolation on different LAPACK builds
@@ -129,3 +129,20 @@ The single-point electronic records use the same nuclei within a redox pair. Aci
 | 60 | All 14 molecule–basis cases, two routes, 28 targets, timing and worst-case replay | Independent Psi4 field series and static moments. The educational holdout is public. |
 
 To replay just this section, use `python tools/chapters.py --run --only 55 56 57 58 59 60`. This rewrites the executed notebooks and Markdown. Use `python tools/replay.py` for an in-memory check of all chapters with alternate figure controls. The independent Psi4 reference generation runs separately from continuous integration.
+
+## Regression and research checks
+
+[Release report](CHANGELOG.md) · [Coverage by chapter](INDEX.md#checks-and-theory) · [Reference provenance](data/README.md) · [CPU environments](environments/README.md)
+
+```bash
+export PYTHONPATH=src
+python tools/catalog.py --check
+python tools/evidence.py
+python tools/tensor_panel.py check
+python examples/response.py
+python -m unittest discover -s tests -v
+```
+
+The [signed comparison](benchmarks/tensors/README.md) checks archived inputs and results. The unit suite also recalculates LiH with an alternate exponent, recomputes reference derivatives from raw field samples, checks rotation and reflection, and rejects missing cases, altered input digests and sign errors. A separate Psi4 installation is needed only to generate fresh reference records.
+
+The workflow splits the full list into four disjoint groups after validating all chapter numbers. For example, `python tools/replay.py --shard 1 4` runs 01, 05 and every fourth chapter through 57. Omit the flag for all chapters. The scheduled compatibility job uses its own dependency constraints and runs every notebook. The [editing guide](CONTRIBUTING.md) describes changes to generated files.

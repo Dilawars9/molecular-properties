@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the repository, chapter and commit you used, plus the original scientific sources."
+title: Molecular Properties
+authors:
+  - name: Molecular Properties contributors
+repository-code: "https://github.com/Dilawars9/molecular-properties"
+url: "https://github.com/Dilawars9/molecular-properties"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - quantum chemistry
+  - response theory
+  - molecular properties
+  - PySCF

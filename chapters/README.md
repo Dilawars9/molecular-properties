@@ -1,5 +1,7 @@
 # Read on GitHub
 
+[Search by property and system](../INDEX.md) · [Conventions](../CONVENTIONS.md) · [Find the Python implementation](../src/molprops/README.md)
+
 [Home](../README.md) · [Learning guide](../LEARNING.md)
 
 | Chapter | Experiment | Notebook | Run |
