@@ -361,3 +361,29 @@ E_X-E_Y=-\frac{D_X-D_Y}{F},\qquad
 ```
 
 Group microstates by proton count with a log sum of their Boltzmann weights before evaluating the second equation. A single electronic structure can represent multiple labeled possibilities. Relative cycles cancel shared constants exactly. Structural, spin, solvation and sampling errors cancel only to the extent that the paired calculations share them.
+
+## Which derivative does the density represent?
+
+[Chapters 55–60](chapters/10-correlated-properties-and-research-validation) use one physical-field convention. Add the electronic position matrix times the field and subtract the nuclear moment times the field. Differentiate the same energy that was optimized, reporting the molecular frame.
+
+```math
+E(s)=E(0)-\mu_zs-\frac{1}{2}\alpha_{zz}s^2-\frac{1}{6}\beta_{zzz}s^3+\cdots .
+```
+
+For a nonvariational energy, denote the defining equations by a residual vector and the unknown orbital or amplitude coordinates by $`x`$. Implicit differentiation and the adjoint give the same result.
+
+```math
+J x_s=-r_s,\qquad J^T y=-E_x,\qquad \frac{dE}{ds}=E_s+y^T r_s,\qquad J=\frac{\partial r}{\partial x}.
+```
+
+At MP2 the occupied–virtual response of the HF reference can change a dipole's sign. At CCSD solve the amplitude adjoint and still account for orbital changes. The right state alone need not yield the energy derivative. In a determinant basis the projected Jacobian shortcut in Chapter 56 assumes converged singles and doubles residuals.
+
+For scalar relativistic decoupling let $`X`$ map the large components to the small components, and let $`K`$ be the small-component overlap. The embedding and a block-diagonal observable obey
+
+```math
+B=\binom{R}{XR},\qquad R^T(S+X^TKX)R=S,\qquad O_+=R^T(O_L+X^TO_SX)R.
+```
+
+Transform the identity and a translated position before comparing physical dipoles. The state and operator contributions depend on the chosen path. Separate a fixed-density operator correction from any change of contraction.
+
+For inference, label each residual by molecule, method, basis, property, units, frame and averaging convention. Compare matched rows before aggregating. Pair model errors within molecules, then resample whole molecules. An independent code checks the specified Hamiltonian. Evaluated gas data additionally probe the physical approximations.

@@ -6,7 +6,9 @@
 
 [![Open Chapter 01 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/01-measuring-properties.ipynb) [![Validation](https://github.com/Dilawars9/molecular-properties/actions/workflows/validation.yml/badge.svg)](https://github.com/Dilawars9/molecular-properties/actions/workflows/validation.yml)
 
-**54 complete chapters** · [01–06 Foundations](chapters/01-foundations) · [07–12 Electrostatics and induction](chapters/02-electrostatics) · [13–18 Response and derivatives](chapters/03-response-and-derivatives) · [19–24 Vibrations and spectra](chapters/04-vibrations-and-spectra) · [25–30 Magnetic response](chapters/05-magnetic-response) · [31–36 Optical and nonlinear properties](chapters/06-optical-and-nonlinear-properties) · [37–42 Real-space analysis and bonding](chapters/07-real-space-analysis-and-bonding) · [43–48 Electronic transitions and vibronic structure](chapters/08-electronic-transitions-and-vibronic-structure) · [49–54 Thermochemistry and environment](chapters/09-thermochemistry-and-environment)
+**60 complete chapters** · [01–06 Foundations](chapters/01-foundations) · [07–12 Electrostatics and induction](chapters/02-electrostatics) · [13–18 Response and derivatives](chapters/03-response-and-derivatives) · [19–24 Vibrations and spectra](chapters/04-vibrations-and-spectra) · [25–30 Magnetic response](chapters/05-magnetic-response) · [31–36 Optical and nonlinear properties](chapters/06-optical-and-nonlinear-properties) · [37–42 Real-space analysis and bonding](chapters/07-real-space-analysis-and-bonding) · [43–48 Electronic transitions and vibronic structure](chapters/08-electronic-transitions-and-vibronic-structure) · [49–54 Thermochemistry and environment](chapters/09-thermochemistry-and-environment) · [55–60 Correlated properties and research validation](chapters/10-correlated-properties-and-research-validation)
+
+**Choose a starting point.** [Derive a dipole from molecular orbitals](chapters/01-foundations/02-orbital-density.md) · [Solve for orbital response](chapters/03-response-and-derivatives/14-coupled-perturbed-hf.md) · [Check a correlated property](chapters/10-correlated-properties-and-research-validation/55-mp2-dipoles.md) · [Run the final benchmark in Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/60-property-benchmark.ipynb)
 
 ## What do molecular properties tell us?
 
@@ -156,6 +158,23 @@ At the RHF/cc-pVDZ level, a water molecule donating a hydrogen bond to ammonia l
 
 [Inspect the molecular data](molecules/thermochemistry) · [Check numerical targets](benchmarks/README.md) · [Try the research exercises](RESEARCH.md)
 
+## Can a correct density give the wrong sign?
+
+Place carbon at the origin and oxygen along positive z. RHF/cc-pVDZ gives **−0.233 D**. Contract the unrelaxed MP2 density with the dipole operator and the result is still negative, **−0.088 D**. Let the occupied orbitals respond to the field and the MP2 energy derivative gives **+0.381 D**. [Rebuild the missing term in Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/55-mp2-dipoles.ipynb) and switch to hydrogen fluoride to see which parts of the explanation transfer.
+
+![CO dipole starting at the RHF value and changing sign after orbital relaxation](chapters/10-correlated-properties-and-research-validation/figures/55-mp2-dipoles-1.png)
+
+| Question | Build | Check |
+|:---|:---|:---|
+| [55 · What does an MP2 density contain?](chapters/10-correlated-properties-and-research-validation/55-mp2-dipoles.md) | Differentiate pair amplitudes and rotate orbitals with coupled HF response. | Compare the density with PySCF and the full derivative with four field energies. |
+| [56 · Why solve a left-state equation?](chapters/10-correlated-properties-and-research-validation/56-coupled-cluster-response.md) | Construct a 441-determinant Hamiltonian for water and solve the projected CCSD adjoint. | Test the exact limit in minimal-basis HF and resolve two distinct corrections in water. |
+| [57 · Which operator belongs to a relativistic state?](chapters/10-correlated-properties-and-research-validation/57-relativistic-picture-change.md) | Build scalar X2C and transform position in three hydrogen halides. | Shift the origin and release the contractions in HI. |
+| [58 · Which basis change matters?](chapters/10-correlated-properties-and-research-validation/58-basis-and-model-convergence.md) | Compare dipoles, linear and nonlinear response in five basis choices. | Test the electron detachment energy of F⁻ and the method dependence of a CO basis correction. |
+| [59 · Does a fitted correction transfer?](chapters/10-correlated-properties-and-research-validation/59-experimental-uncertainty.md) | Build gas heat capacities from molecular vibrations and compare to NIST evaluations. | Withhold every temperature of one molecule and enumerate the paired resamples. |
+| [60 · Can another program reproduce the result?](chapters/10-correlated-properties-and-research-validation/60-property-benchmark.md) | Compare orbital response and energy derivatives for seven molecules in two basis sets. | Audit all 28 targets against [independent Psi4 records](benchmarks/panel) and replay the largest test residual. |
+
+**Two different tests of reliability.** The numerical panel uses the same physical model in both programs. The thermochemistry experiment compares a model with evaluated gas data. In that experiment a frequency correction fitted to water and ammonia increases acetone’s mean absolute error from 0.31 to 12.33 J mol⁻¹ K⁻¹. [Explore the held-out curves](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/59-experimental-uncertainty.ipynb) and [read the validation limits](VALIDATION.md).
+
 ## Choose an experiment
 
 Start with [Chapter 01](chapters/01-foundations/01-measuring-properties.md) for the conventions. If you already know Hartree–Fock, try [Chapter 07](chapters/02-electrostatics/07-permanent-dipoles.md) and recover the same dipole from atomic orbitals, grid samples and energy derivatives. For a question about correlation, start with [Chapter 03](chapters/01-foundations/03-reduced-densities.md).
@@ -164,7 +183,7 @@ Start with [Chapter 01](chapters/01-foundations/01-measuring-properties.md) for 
 
 *In minimal-basis H₂ the restricted determinant keeps two electrons in one orbital. The exact finite-basis singlet develops two comparable occupations as the bond stretches. [Move the bond length in Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/03-reduced-densities.ipynb).*
 
-## Read or run Chapters 01–54
+## Read or run Chapters 01–60
 
 Chapter links open the full derivations, Python cells, numerical results, figures, exercises and source references on GitHub. Notebook links open the executed files. In Colab use a fresh CPU runtime and **Run all** to enable the controls. Each notebook includes its own functions and molecular inputs.
 
@@ -224,6 +243,12 @@ Chapter links open the full derivations, Python cells, numerical results, figure
 | [52 · Solvation and standard states](chapters/09-thermochemistry-and-environment/52-solvation-and-standard-states.md) | Move methanol and acetone into water and reweight ethanol | [ipynb](notebooks/52-solvation-and-standard-states.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/52-solvation-and-standard-states.ipynb) |
 | [53 · Redox potentials](chapters/09-thermochemistry-and-environment/53-redox-potentials.md) | Reference two quinone reductions to ferrocene in acetonitrile | [ipynb](notebooks/53-redox-potentials.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/53-redox-potentials.ipynb) |
 | [54 · Acidity and microscopic protonation states](chapters/09-thermochemistry-and-environment/54-acidity-and-microstates.md) | Transfer a proton and titrate hydroquinone | [ipynb](notebooks/54-acidity-and-microstates.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/54-acidity-and-microstates.ipynb) |
+| [55 · When an MP2 density gives the wrong dipole](chapters/10-correlated-properties-and-research-validation/55-mp2-dipoles.md) | Resolve the sign of the MP2 dipole in CO and compare HF | [ipynb](notebooks/55-mp2-dipoles.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/55-mp2-dipoles.ipynb) |
+| [56 · Coupled-cluster properties and lambda equations](chapters/10-correlated-properties-and-research-validation/56-coupled-cluster-response.md) | Build the CCSD Jacobian and Lambda equations for HF and H₂O | [ipynb](notebooks/56-coupled-cluster-response.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/56-coupled-cluster-response.ipynb) |
+| [57 · Relativistic operators and picture change](chapters/10-correlated-properties-and-research-validation/57-relativistic-picture-change.md) | Transform the dipole operator for HCl, HBr and HI | [ipynb](notebooks/57-relativistic-picture-change.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/57-relativistic-picture-change.ipynb) |
+| [58 · Basis and model convergence by property](chapters/10-correlated-properties-and-research-validation/58-basis-and-model-convergence.md) | Test diffuse, polarization and core functions for CO, water and F⁻ | [ipynb](notebooks/58-basis-and-model-convergence.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/58-basis-and-model-convergence.ipynb) |
+| [59 · Experimental data and uncertainty](chapters/10-correlated-properties-and-research-validation/59-experimental-uncertainty.md) | Hold out entire gas heat-capacity curves and resample by molecule | [ipynb](notebooks/59-experimental-uncertainty.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/59-experimental-uncertainty.ipynb) |
+| [60 · A reproducible property benchmark](chapters/10-correlated-properties-and-research-validation/60-property-benchmark.md) | Audit dipoles and polarizabilities against an independent Psi4 panel | [ipynb](notebooks/60-property-benchmark.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/60-property-benchmark.ipynb) |
 
 ## Follow the electrostatics experiments
 
@@ -247,7 +272,7 @@ Chapter links open the full derivations, Python cells, numerical results, figure
 
 PySCF supplies Gaussian integrals, SCF orbitals and reference solvers. Libxc supplies local functional derivatives. Chapter 17 uses PySCF’s grid-weight derivatives. Chapter 18 uses its explicit Fock derivatives and partial electronic Hessian. You assemble quantities such as the spin density, two-electron configuration Hamiltonian, reduced resolvent and Cartesian moments. The [numerical kernels](src/molprops/core.py) are also available for reuse. A test checks their definitions against the standalone notebooks.
 
-- [Learning guide and 60-chapter roadmap](LEARNING.md) covers prerequisites, checkpoints and the planned sections. Chapters 55–60 are planned.
+- [Learning guide and 60-chapter roadmap](LEARNING.md) connects all ten sections with prerequisites and checkpoints.
 - [Theory and conventions](THEORY.md) connects the equations to array shapes and implementation choices.
 - [Geometry records](molecules/README.md) and [numerical checkpoints](benchmarks/README.md) specify what to reproduce.
 - [Research exercises](RESEARCH.md) propose controlled extensions with diagnostic tests.

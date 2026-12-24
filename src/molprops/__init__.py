@@ -25,3 +25,5 @@ from .core import (singlet_lines, cis_densities, transition_pairs, cis_operator,
 from .core import (gas_logs, gas_thermo, rotor_levels, thermal_levels, cpcm_charge,
                    standard_shift, transfer_ensemble, redox_terms, relative_voltage,
                    proton_groups, proton_fractions)
+from .core import (mp2_pairs, rhf_response, cluster_matrix, similarity, projected_adjoint,
+                   scalar_decoupling, picture_even, paired_interval, axial_stencil)

@@ -114,3 +114,18 @@ The [input archive and regeneration guide](molecules/thermochemistry) gives calc
 | 54 | Both acetic acid states, reference cycles, explicit and grouped microstates and normalized population curves | Eleven electronic records and four aqueous reference values. The two substituted phenols are reserved for comparison. |
 
 The single-point electronic records use the same nuclei within a redox pair. Acidity calculations delete only the specified protons. These are approximations to Gibbs energies. Measured residuals are reported openly and are never used as passing tolerances for the model. The tests instead check independent identities, numerical limits and agreement between embedded arrays and archived records. See [test_thermochemistry.py](tests/test_thermochemistry.py).
+
+## Correlated properties and research validation
+
+[Chapter files](chapters/10-correlated-properties-and-research-validation) · [Independent calculations](benchmarks/panel) · [Numerical and archive tests](tests/test_validation.py)
+
+| Chapter | Recomputed in a clean notebook | External input or limit |
+|:---|:---|:---|
+| 55 | MP2 pairs, density, subspace rotations, orbital response and total field slopes | PySCF integrals and MP2 implementation for comparison |
+| 56 | Signed substitutions, similarity transform, residual Jacobian, adjoint and orbital derivative | PySCF RHF, CCSD amplitudes, determinant integrals and Lambda comparison in STO-3G |
+| 57 | Scalar decoupling, metric, translated operator, density contractions and decontracted HI | One-electron spin-free approximation with ordinary two-electron integrals |
+| 58 | Fifteen basis cases, finite fields, coupled response, neutral atom controls and a two-method CO grid | Six Psi4 comparisons cover the first two response orders. No independent hyperpolarizability target. |
+| 59 | Thermodynamic functions, temperature matching, three grouped fits and exact resampling check | Stored positive-mode Hessian results and evaluated NIST data. Quoted uncertainties are kept separate. |
+| 60 | All 14 molecule–basis cases, two routes, 28 targets, timing and worst-case replay | Independent Psi4 field series and static moments. The educational holdout is public. |
+
+To replay just this section, use `python tools/chapters.py --run --only 55 56 57 58 59 60`. This rewrites the executed notebooks and Markdown. Use `python tools/replay.py` for an in-memory check of all chapters with alternate figure controls. The independent Psi4 reference generation runs separately from continuous integration.

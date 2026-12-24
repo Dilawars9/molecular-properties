@@ -18,6 +18,8 @@ Bring basic matrix algebra, a working knowledge of orbital coefficients and the 
 - **Charge and bonding** · 02 → 37 → 38 for populations, 09 → 39 for potential fits and 37 → 40 for bond indices. Continue through 41 → 42 to compare localization with density topology.
 - **Excited states** · 05 → 14 → 43 → 44 → 45 for optical lines and density maps. Add 16 → 46 for field derivatives, then 19 → 20 → 47 → 48 for the two energy surfaces and vibronic structure.
 - **Thermochemistry and environment** · 19 → 20 → 49 → 50 for ideal gases. Add 51 for torsional entropy and 52 for solution cycles. Continue to 53 for electron transfer or 54 for proton transfer. Review 02 for spin and density conventions.
+- **Correlated properties** · 07 → 14 → 16 → 55 → 56. Compare orbital and amplitude response, then change the representation of the operator in 57.
+- **Research validation** · 11 → 33 → 58 for basis selection. Add 49 → 50 → 59 for experimental comparisons. Use 60 to design a numerical panel and audit an independent implementation.
 
 ## Published chapters
 
@@ -77,6 +79,12 @@ Bring basic matrix algebra, a working knowledge of orbital coefficients and the 
 | [52 · Solvation and standard states](chapters/09-thermochemistry-and-environment/52-solvation-and-standard-states.md) | Move methanol and acetone into water and reweight ethanol | [ipynb](notebooks/52-solvation-and-standard-states.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/52-solvation-and-standard-states.ipynb) |
 | [53 · Redox potentials](chapters/09-thermochemistry-and-environment/53-redox-potentials.md) | Reference two quinone reductions to ferrocene in acetonitrile | [ipynb](notebooks/53-redox-potentials.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/53-redox-potentials.ipynb) |
 | [54 · Acidity and microscopic protonation states](chapters/09-thermochemistry-and-environment/54-acidity-and-microstates.md) | Transfer a proton and titrate hydroquinone | [ipynb](notebooks/54-acidity-and-microstates.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/54-acidity-and-microstates.ipynb) |
+| [55 · When an MP2 density gives the wrong dipole](chapters/10-correlated-properties-and-research-validation/55-mp2-dipoles.md) | Resolve the sign of the MP2 dipole in CO and compare HF | [ipynb](notebooks/55-mp2-dipoles.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/55-mp2-dipoles.ipynb) |
+| [56 · Coupled-cluster properties and lambda equations](chapters/10-correlated-properties-and-research-validation/56-coupled-cluster-response.md) | Build the CCSD Jacobian and Lambda equations for HF and H₂O | [ipynb](notebooks/56-coupled-cluster-response.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/56-coupled-cluster-response.ipynb) |
+| [57 · Relativistic operators and picture change](chapters/10-correlated-properties-and-research-validation/57-relativistic-picture-change.md) | Transform the dipole operator for HCl, HBr and HI | [ipynb](notebooks/57-relativistic-picture-change.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/57-relativistic-picture-change.ipynb) |
+| [58 · Basis and model convergence by property](chapters/10-correlated-properties-and-research-validation/58-basis-and-model-convergence.md) | Test diffuse, polarization and core functions for CO, water and F⁻ | [ipynb](notebooks/58-basis-and-model-convergence.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/58-basis-and-model-convergence.ipynb) |
+| [59 · Experimental data and uncertainty](chapters/10-correlated-properties-and-research-validation/59-experimental-uncertainty.md) | Hold out entire gas heat-capacity curves and resample by molecule | [ipynb](notebooks/59-experimental-uncertainty.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/59-experimental-uncertainty.ipynb) |
+| [60 · A reproducible property benchmark](chapters/10-correlated-properties-and-research-validation/60-property-benchmark.md) | Audit dipoles and polarizabilities against an independent Psi4 panel | [ipynb](notebooks/60-property-benchmark.ipynb) | [Colab](https://colab.research.google.com/github/Dilawars9/molecular-properties/blob/main/notebooks/60-property-benchmark.ipynb) |
 
 ## Check your understanding
 
@@ -404,17 +412,42 @@ Acetic acid, substituted phenols · [51](chapters/09-thermochemistry-and-environ
 
 Verify the electron count of acetate. Predict two held-out para-substituted phenols, then derive the multiplicity correction and the full hydroquinone titration curve. Explain why simply changing the reference cannot fix a spacing error.
 
-## Planned chapters 55–60
+### [55 · When an MP2 density gives the wrong dipole](chapters/10-correlated-properties-and-research-validation/55-mp2-dipoles.md)
 
-The following are proposed experiments. **Build** means implementing the central algorithm here. **Hybrid** combines a local implementation with a specialist calculation. **Specialist** uses a dedicated program and focuses on interpretation and independent checks. Each row describes the intended test before the chapter can be published.
+CO, hydrogen fluoride · [14](chapters/03-response-and-derivatives/14-coupled-perturbed-hf.md) · [16](chapters/03-response-and-derivatives/16-adjoints-and-z-vectors.md)
 
-### Correlated properties and research validation
+Trace the denominator derivative into the occupied and virtual density blocks. Rotate each subspace and test invariance. Identify the contribution that reverses the sign of the CO dipole and close the budget against a field slope.
 
-| No. | Topic | Approach | Prerequisites | Molecular test |
-|---|---|---|---|---|
-| 55 | When an MP2 density gives the wrong dipole | Build | 14 16 | CO, HF · Recover the unrelaxed density contraction and the relaxed total-energy derivative separately. Repeat in an augmented basis. |
-| 56 | Coupled-cluster properties and lambda equations | Hybrid | 16 55 | HF, H₂O · Test lambda residuals and reoptimized energy slopes. Label which orbital and amplitude responses the density contains. |
-| 57 | Relativistic operators and picture change | Specialist | 03 25 56 | HCl, HBr, HI · Isolate operator transformation by holding the state fixed. Require a spin–orbit reference before interpreting heavy-element magnetic tensors. |
-| 58 | Basis and model convergence by property | Build | 07 11 33 55 | CO, water, fluoride ion · Check anion stability, inspect tensor components and compare a held-out dipole and α subset. Keep β convergence separate. |
-| 59 | Experimental data and uncertainty | Build | 23 28 50 58 | Water, ammonia, acetone · Reject mixed units, ambiguous assignments, duplicated conformers and mismatched equilibrium or vibrational averages. Report absolute errors near zero. |
-| 60 | A reproducible property benchmark | Hybrid | 22 43 52 59 | H₂O, CO₂, formaldehyde, blind holdouts · Compare two implementations and an independent reference per scored property. Report per-family errors, failed cases and uncertainty. |
+### [56 · Coupled-cluster properties and lambda equations](chapters/10-correlated-properties-and-research-validation/56-coupled-cluster-response.md)
+
+Hydrogen fluoride, water · [16](chapters/03-response-and-derivatives/16-adjoints-and-z-vectors.md) · [55](chapters/10-correlated-properties-and-research-validation/55-mp2-dipoles.md)
+
+Project the similarity-transformed Hamiltonian onto signed substitutions. Recover the left state and compare with PySCF. Explain why the normalized expectation is sufficient for HF in this space and fails for water.
+
+### [57 · Relativistic operators and picture change](chapters/10-correlated-properties-and-research-validation/57-relativistic-picture-change.md)
+
+HCl, HBr, HI · [03](chapters/01-foundations/03-reduced-densities.md) · [25](chapters/05-magnetic-response/25-magnetic-gauge.md) · [56](chapters/10-correlated-properties-and-research-validation/56-coupled-cluster-response.md)
+
+Derive the small-component metric and renormalizer. Translate the two blocks of the dipole together. Keep the scalar density fixed when isolating the operator correction and test the effect of releasing contractions in HI.
+
+### [58 · Basis and model convergence by property](chapters/10-correlated-properties-and-research-validation/58-basis-and-model-convergence.md)
+
+CO, water, F⁻ · [07](chapters/02-electrostatics/07-permanent-dipoles.md) · [11](chapters/02-electrostatics/11-static-polarizability.md) · [33](chapters/06-optical-and-nonlinear-properties/33-second-harmonic-generation.md) · [55](chapters/10-correlated-properties-and-research-validation/55-mp2-dipoles.md)
+
+Build a response matrix at each basis. Inspect odd and even combinations of the field-dependent dipoles. Use an explicit neutral calculation to decide when the anion is bound within the model. Measure the interaction between method and basis in CO.
+
+### [59 · Experimental data and uncertainty](chapters/10-correlated-properties-and-research-validation/59-experimental-uncertainty.md)
+
+Water, ammonia, acetone · [23](chapters/04-vibrations-and-spectra/23-spectral-lineshapes.md) · [28](chapters/05-magnetic-response/28-chemical-shifts.md) · [50](chapters/09-thermochemistry-and-environment/50-thermochemistry.md) · [58](chapters/10-correlated-properties-and-research-validation/58-basis-and-model-convergence.md)
+
+Match phase, units, averaging, temperature and molecular identity. Fit on two species and predict the third. Distinguish missing table uncertainties from empirical resampling ranges and check all 27 resamples.
+
+### [60 · A reproducible property benchmark](chapters/10-correlated-properties-and-research-validation/60-property-benchmark.md)
+
+Water, CO₂, formaldehyde, HF, NH₃, HCN, N₂ · [22](chapters/04-vibrations-and-spectra/22-raman-activities.md) · [43](chapters/08-electronic-transitions-and-vibronic-structure/43-transition-moments.md) · [52](chapters/09-thermochemistry-and-environment/52-solvation-and-standard-states.md) · [59](chapters/10-correlated-properties-and-research-validation/59-experimental-uncertainty.md)
+
+Freeze a split by molecule, reproduce two properties by two routes and compare with independent archived results. Keep signed residuals, test complete coverage and rerun the largest held-out discrepancy. Explain the difference between reproducing a calculation and predicting a measurement.
+
+## From the last chapter to a research project
+
+Pick a new molecule. Write down the frame, target observable and tolerance before running an electronic calculation. Extend the [panel](benchmarks/panel) with both a successful case and a controlled failure. Record what would make the comparison invalid. The [research exercises](RESEARCH.md) suggest projects for each section.

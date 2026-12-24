@@ -95,3 +95,13 @@ Using [17](chapters/03-response-and-derivatives/17-analytical-forces.md), suppre
 **Thermal averaging versus a solvent calculation on one structure.** Repeat the ethanol scan from the opposite direction. Determine whether the same basins appear, calculate a continuum shift along the whole path and build gas and solution rotor Hamiltonians. Compare the exact ratio of the two rotor sums with the three-minimum approximation. Avoid including the same torsion twice.
 
 **Reference cancellation.** Design a held-out series of quinones or substituted phenols. Freeze the reference, basis and solvent protocol before calculating the test molecules. Compare the effect of relaxing ions and adding explicit first-shell solvent structures. Report absolute residuals, pairwise spacing errors and sensitivity to the reference. Keep electrochemical medium, protonation and the measured quantity explicit.
+
+## Correlated properties and research validation · 55–60
+
+[Read the section](chapters/10-correlated-properties-and-research-validation) · [Independent numerical panel](benchmarks/panel)
+
+1. **Track the CO sign reversal.** Scan five bond lengths around 1.128 Å. Plot the HF, fixed MP2 and orbital terms separately. Confirm the total by field differences at each geometry and compare the basis dependence of the crossing.
+2. **Test the adjoint beyond the minimal space.** For a two-electron system enlarge the virtual space while retaining the complete singles and doubles limit. Compare the left derivative with a normalized right-state expectation and an independent full CI value. Monitor the Jacobian condition number.
+3. **Separate contraction and picture change.** Repeat the HI calculation in a larger basis and compare contracted and uncontracted results with the same nuclear model. Document any direction in which the overlap becomes poorly conditioned.
+4. **Predict a new family.** Add gas heat-capacity curves for at least three related species. Reserve the entire family before fitting. Report paired residuals and sensitivity to low-frequency treatment. Distinguish fitted table values from individual measurements.
+5. **Run a blind extension.** Exchange only geometries and conventions with a second group. Archive your predictions before receiving their field series. Report per-property errors, resource use and all failed cases. Keep solvent or NMR challenges in their own tables.

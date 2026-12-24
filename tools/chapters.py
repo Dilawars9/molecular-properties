@@ -17,6 +17,7 @@ sections = {
     42: "07-real-space-analysis-and-bonding",
     48: "08-electronic-transitions-and-vibronic-structure",
     54: "09-thermochemistry-and-environment",
+    60: "10-correlated-properties-and-research-validation",
 }
 alt = {
     "49": "Ideal-gas partition contributions and vibrational activation with temperature",
@@ -24,6 +25,12 @@ alt = {
     "51": "Torsion scan, quantum levels and conformer populations at a selected temperature",
     "52": "Cavity sensitivity of continuum solvation and the pressure-to-concentration correction",
     "53": "Contributions to a one-electron potential and the effect of changing reference",
+    "55": "Signed CO dipole increments and totals with and without orbital relaxation",
+    "56": "Right-state, adjoint and relaxed CCSD dipoles and their deviations from field slopes",
+    "57": "Hydrogen halide dipoles and isolated operator corrections under scalar X2C",
+    "58": "Basis size versus molecular response and field step sensitivity",
+    "59": "Gas heat capacities and signed errors of two vibrational models",
+    "60": "Held-out deviations by molecule and field convergence for the largest residual",
     "54": "Hydroquinone charge-state fractions and predictions for substituted phenols",
     "43": "Singlet oscillator strengths and polarization dependence of a selected transition",
     "44": "Transition and difference fields in a slice above the molecular plane",

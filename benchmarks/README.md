@@ -125,3 +125,14 @@ H₂ has a symmetry-enforced population of one per atom. An independent cylindri
 | 54 · Aqueous phenol reference | Predicted 4-chloro and 4-nitro values of 8.831 and 2.968 | The measured values are 9.418 and 7.156. A constant reference shift cannot fix the 3.60-unit spacing error. |
 
 The first three rows test statistical assembly and the stated approximations. The last three include experimental comparisons to expose model errors. See [sources](../REFERENCES.md) and [validation scope](../VALIDATION.md) before interpreting agreement.
+
+## Correlated properties and research validation
+
+| Chapter | Reproduce | Diagnostic |
+|:---|:---|:---|
+| 55 | CO/cc-pVDZ MP2 dipole +0.3812 D | Orbital correction +0.4689 D. The unrelaxed sum has the opposite sign. |
+| 56 | Water/STO-3G CCSD dipole 0.636182 au | Fixed-orbital adjoint 0.635260 au, normalized expectation 0.634004 au. |
+| 57 | Contracted HI scalar dipole 0.56838 D | Hold the density fixed. The operator adds about 10.64 microdebye. |
+| 58 | F⁻ axial response 0.8771 → 5.6183 au | Augmenting cc-pVDZ also reverses the predicted sign of the detachment energy. |
+| 59 | Held-out acetone heat capacity MAE 12.33 J mol⁻¹ K⁻¹ | Compare with 0.31 unscaled. Enumerate the 27 paired group draws for the fixed models. |
+| 60 | H₂O/aug-cc-pVDZ axial polarizability 8.04848 au | Inspect all [18 independent records](panel), including two extra species for Chapter 58. |

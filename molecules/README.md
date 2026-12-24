@@ -116,3 +116,11 @@ For a direct topology comparison use the [exported orbital files](../benchmarks/
 ## Thermochemistry and environment · 49–54
 
 The [thermochemistry archive](thermochemistry) contains optimized RHF gas structures, unscaled frequencies, two periodic torsion scans, the inputs to 23 pairs of vacuum and continuum calculations and explicit regeneration commands. Gas geometries are in bohr. Torsion and solution structures are in Å. Each notebook embeds its own required inputs.
+
+## Correlated properties and research validation
+
+[Chapters 55–60](../chapters/10-correlated-properties-and-research-validation) share these inputs.
+
+- The [panel geometries](../benchmarks/panel/inputs.json) are in bohr. Keep the axes fixed. CO places oxygen toward positive z. Hydrogen fluoride places H toward positive z. Water has both H atoms on the positive z side.
+- Chapter 57 places Cl, Br or I at the origin and H on positive z at 1.275, 1.414 or 1.609 Å respectively. Use point nuclei and the same x2c-svpall basis for both Hamiltonians. The HI control releases all contractions.
+- Chapter 59 uses water and ammonia from [the gas archive](thermochemistry/gas.json) and [acetone](validation/acetone.json). Recreate the latter with `PYTHONPATH=src python tools/acetone_modes.py /tmp/acetone-replay.json` from the root. The [starting conformer](thermochemistry/structures.json) is the first neutral acetone entry in Å. The output holds bohr, u, hartree, hartree/bohr and cm⁻¹. The optimizer flagged precision loss. The final gradient norm was 5.23 × 10⁻⁷ hartree/bohr and the 24 projected modes were positive, meeting the same acceptance criteria as the earlier gas calculations.
