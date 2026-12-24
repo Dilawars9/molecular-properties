@@ -249,7 +249,7 @@ Formaldehyde first four weights [0.9987956 0.0011932 0.0000112 0.       ]
 
 ## 3 · How many pairs does a spectrum need?
 
-Among all rank-$r$ matrices the truncated SVD minimizes the Frobenius error. To see why, project onto any $r$-dimensional hole subspace with projector $`\Pi`$. The closest matrix there is $`\Pi X`$ by orthogonality. The captured norm is $`\sum_j w_j u_j^\mathsf{T}\Pi u_j`$. Each coefficient lies between zero and one and the total available projector trace is $r$. The largest possible captured norm therefore comes from the leading $r$ columns.
+Among all matrices of rank $r$ the truncated SVD minimizes the Frobenius error. To see why, project onto any $r$-dimensional hole subspace with projector $`\Pi`$. The closest matrix there is $`\Pi X`$ by orthogonality. The captured norm is $`\sum_j w_j u_j^\mathsf{T}\Pi u_j`$. Each coefficient lies between zero and one and the total available projector trace is $r$. The largest possible captured norm therefore comes from the leading $r$ columns.
 
 ```math
 \frac{\|T-T_r\|_S}{\|T\|_S}=\sqrt{\sum_{j>r} w_j},\qquad

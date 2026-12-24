@@ -34,8 +34,8 @@ def formulas(text, name):
                     raise ValueError(f"{where} protect TeX with inline code delimiters")
                 if "&" in tex:
                     raise ValueError(f"{where} move aligned expressions into a math fence")
-                if m.start() and line[m.start()-1].isalnum():
-                    raise ValueError(f"{where} check unit boundaries and HTML entities")
+                if m.start() and (line[m.start()-1].isalnum() or line[m.start()-1]=="-"):
+                    raise ValueError(f"{where} separate math from words, hyphens and HTML entities")
                 yield where, tex, False
     if fence is not None:
         raise ValueError(f"{start} unclosed fence")
