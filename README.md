@@ -1,6 +1,6 @@
 # Molecular Properties
 
-**[Find a property, molecule or method](INDEX.md)** · [Conventions](CONVENTIONS.md) · [Python functions](src/molprops/README.md) · [Use your own XYZ](examples/README.md) · [Changes](CHANGELOG.md)
+**[Find a property, molecule or method](INDEX.md)** · [Conventions](CONVENTIONS.md) · [Python functions](src/molprops/README.md) · [Use your own XYZ](examples/README.md) · [Changes](CHANGELOG.md) · [Planned Chapters 61–72](PLAN.md)
 
 **Try an independent check.** Rotate water by 31° and predict the x dipole induced by a z field. Then inspect the [PySCF and Psi4 comparison](benchmarks/tensors/README.md) to see why two calculations with the same basis name initially disagreed for LiH. The [coverage table](INDEX.md#checks-and-theory) shows what each lesson checks and links to its derivation.
 
