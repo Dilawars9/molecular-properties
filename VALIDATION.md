@@ -21,7 +21,7 @@ python tools/replay.py
 
 ## Edit a chapter
 
-The notebook is the source. Edit it and update matching shared functions under [src/molprops](src/molprops/core.py). Use one cell tagged `interactive` for the live control and call the plotting function once in a separate cell for the static figure. Keep the numerical assertions outside widget callbacks. For a new notebook, register an alternate callback in [replay.py](tools/replay.py) and add a caption and destination in [chapters.py](tools/chapters.py).
+The notebook is the source. Edit it and update matching shared functions under [src/molprops](src/molprops) and keep the [original API](src/molprops/core.py) available. Use one cell tagged `interactive` for the live control and call the plotting function once in a separate cell for the static figure. Keep the numerical assertions outside widget callbacks. For a new notebook, register an alternate callback in [replay.py](tools/replay.py) and add a caption and destination in [chapters.py](tools/chapters.py).
 
 ```bash
 python tools/chapters.py --run --only 07
@@ -44,7 +44,7 @@ python tools/check_published_math.py README.md THEORY.md chapters/*/[0-9][0-9]-*
 
 ## SCF extrapolation on different LAPACK builds
 
-During a small-field scan, SciPy's default symmetric eigensolver can signal an internal LAPACK error while PySCF diagonalizes the small DIIS history matrix. Chapters 13–47, 49 and 52 use a local subclass of PySCF's SCF DIIS accelerator. It runs PySCF's usual implementation first. Only an internal linear algebra error in that extrapolation selects the alternate `evd` driver for the history matrix. The fallback retains PySCF's linear-dependence cutoff, SCF settings and electronic model. Unrelated failures propagate. The regression test exercises the fallback for regular and linearly dependent histories.
+During a small-field scan, SciPy's default symmetric eigensolver can signal an internal LAPACK error while PySCF diagonalizes the small DIIS history matrix. Chapters 13–47, 49, 52, 55–58 and 60 use a local subclass of PySCF's SCF DIIS accelerator. It runs PySCF's usual implementation first. Only an internal linear algebra error in that extrapolation selects the alternate `evd` driver for the history matrix. The fallback retains PySCF's linear-dependence cutoff, SCF settings and electronic model. Unrelated failures propagate. The regression test exercises the fallback for regular and linearly dependent histories.
 
 The helper uses the history layout of the pinned PySCF version. Review [PySCF's DIIS implementation](https://github.com/pyscf/pyscf/blob/v2.15.0/pyscf/lib/diis.py) before changing versions.
 

@@ -8,6 +8,8 @@
 
 All spatial orbitals use a common real AO basis. The density formula also covers complex coefficients. Collinear unrestricted calculations have separate alpha and beta orbital sets.
 
+**Imported orbitals.** Check every coefficient for a finite value before multiplying by occupations. Even an unoccupied column containing a missing value can contaminate the product because zero times NaN is NaN. Complex coefficients are allowed here. Conjugation in the density preserves populations under orbital rephasing.
+
 **Run the experiment.** Use a fresh CPU session and Run all. The first cell installs the tested PySCF version on Colab if needed. Each notebook is self-contained. The static figure remains visible on GitHub. Run the control cell in a live kernel to explore it.
 
 ```python
@@ -91,8 +93,8 @@ def density(C, occ):
     C, occ = np.asarray(C), np.asarray(occ)
     if C.ndim != 2 or occ.shape != (C.shape[1],) or np.iscomplexobj(occ):
         raise ValueError("Use one real occupation per orbital column")
-    if not (np.isfinite(occ).all() and np.all((0 <= occ) & (occ <= 2))):
-        raise ValueError("Spatial occupations must be in [0, 2]")
+    if not (np.isfinite(C).all() and np.isfinite(occ).all() and np.all((0 <= occ) & (occ <= 2))):
+        raise ValueError("Use finite coefficients and spatial occupations in [0, 2]")
     return (C * occ) @ C.conj().T
 
 C, f, S = hf.mo_coeff, hf.mo_occ, hf.get_ovlp()

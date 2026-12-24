@@ -16,6 +16,8 @@ T=\sqrt{2}\,O X V^\mathsf{T},\qquad D_0=2OO^\mathsf{T}.
 
 We store the hole index first. For a local scalar probe, $T$, its transpose and their average have the same contraction. Keep $T$ directed for orbital analysis. Its trace with $S$ vanishes by $`V^\mathsf{T}SO=0`$. Doubling the symmetrized matrix would double the transition dipole.
 
+**Phase and domain.** This implementation accepts finite real orbitals and amplitudes. Changing the sign of an entire CIS vector changes the transition density sign and preserves both population matrices. A complex phase would require a conjugate amplitude in each quadratic product. The code rejects such input explicitly so a complex phase cannot give negative populations through a real transpose.
+
 **Run the experiment.** Use a fresh CPU session and Run all. The first cell installs the tested PySCF version on Colab if needed. Each notebook is self-contained. The static figure remains visible on GitHub. Run the control cell in a live kernel to explore it.
 
 ```python
@@ -69,7 +71,6 @@ PySCF 2.15.0 NumPy 2.5.5 SciPy 1.18.1
 ```
 
 ```python
-# Keep standard PySCF DIIS except on a LAPACK internal failure in its small solve.
 class PortableDIIS(scf.diis.CDIIS):
     def extrapolate(self, nd=None):
         try:
@@ -138,6 +139,8 @@ def optical_blocks(mf):
 
 def singlet_lines(energies,P,pairs):
     """Real singlet transition dipoles and isotropic length oscillator strengths."""
+    if any(np.iscomplexobj(a) or not np.isfinite(a).all() for a in (energies,P,pairs)):
+        raise ValueError("This real-orbital implementation requires finite real inputs")
     mu = -np.sqrt(2)*P.T@pairs
     return mu,(2./3)*np.asarray(energies)*np.sum(mu**2,axis=1)
 
@@ -197,6 +200,8 @@ $H$ and $P$ are positive semidefinite, with disjoint occupied and empty supports
 ```python
 def cis_densities(O,V,X):
     """Directed singlet transition, hole and particle AO matrices, unit CIS norm."""
+    if any(np.iscomplexobj(a) or not np.isfinite(a).all() for a in (O,V,X)):
+        raise ValueError("This real-orbital implementation requires finite real inputs")
     if X.shape!=(O.shape[1],V.shape[1]) or not np.isclose(np.vdot(X,X),1.,rtol=0,atol=1e-8):
         raise ValueError("Expected a unit occupied-by-virtual CIS amplitude")
     return np.sqrt(2)*O@X@V.T,O@(X@X.T)@O.T,V@(X.T@X)@V.T
@@ -266,10 +271,10 @@ for name,(f,O,V,x,mu) in states.items():
 ```text
 Formaldehyde 1 [-0.         1.0000292  1.0000161 -0.0000131] dipole error 1.4471554176220224e-16 gain 0.7479531522901266
 Formaldehyde 3 [-0.         0.9999996  0.9999992 -0.0000004] dipole error 2.354393575669932e-16 gain 0.7472556046712316
+Ethylene 1 [ 0.         1.0000264  0.999973  -0.0000533] dipole error 2.6062270825022438e-05 gain 0.30532268299759047
 ```
 
 ```text
-Ethylene 1 [ 0.         1.0000264  0.999973  -0.0000533] dipole error 2.6062270825022438e-05 gain 0.30532268299759047
 Ethylene 3 [0.        0.9999955 1.0000004 0.0000048] dipole error 7.170613844920126e-07 gain 0.30586773230501246
 ```
 

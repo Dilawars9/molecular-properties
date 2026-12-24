@@ -20,6 +20,8 @@ V(x)=V_0+\frac{k_2}{2}x^2+\frac{k_3}{6}x^3+\frac{k_4}{24}x^4+\cdots.
 
 Fit a polynomial in the scaled coordinate $t=x/b$. Its coefficient $`c_j`$ gives $`k_j=j!c_j/b^j`$. Keep a linear term as a stationarity check. Subtract the minimum energy before fitting. Tiny windows amplify energy noise as $b^{-4}$ in the quartic term, while wide windows admit higher derivatives. Compare two windows.
 
+**At the crossing.** Set both controls to zero. The Hamiltonian is proportional to the identity. Arbitrary rotations of the eigenvectors redistribute intensity between its two columns, while the sum of the squared amplitudes is invariant. The code returns one line with that summed strength. The plot leaves a gap in the individual branch fractions and marks the sum with a diamond.
+
 **Run the experiment.** Use a fresh CPU session and Run all. The first cell installs the tested PySCF version on Colab if needed. Each notebook is self-contained. The static figure remains visible on GitHub. Run the control cell in a live kernel to explore it.
 
 ```python
@@ -282,10 +284,15 @@ def vibrations(name):
 
 
 def fermi_pair(stretch,overtone,coupling,amplitudes=(1.,0.)):
-    """Sorted mixed levels and squared coherent transition amplitudes."""
+    """Resolved energies and strengths. An exact degeneracy gives one summed line."""
     H = np.array([[stretch,coupling],[coupling,overtone]],float)
+    a = np.asarray(amplitudes)
+    if a.shape!=(2,) or not np.isfinite(a).all() or not np.isfinite(H).all():
+        raise ValueError("Use two finite amplitudes and a finite Hamiltonian")
+    if stretch==overtone and coupling==0:
+        return np.array([stretch],float),np.array([np.vdot(a,a).real])
     E,U = np.linalg.eigh(H)
-    return E,abs(np.asarray(amplitudes)@U)**2
+    return E,abs(a@U)**2
 
 _,labels,R,m,nu,D = vibrations("CO₂")
 def projected_cubic(h):
@@ -303,6 +310,10 @@ print("RHF/6-31G cubic block / Eh (bohr √u)⁻³\n",phi)
 print("coupling magnitude / cm⁻¹",Vcalc)
 print("harmonic origins",nu[2],2*nu[0])
 print("coupling alone on harmonic origins",fermi_pair(nu[2],2*nu[0],Vcalc)[0])
+for amps in ([1.,0.],[.6,.8]):
+    line,total = fermi_pair(1300.,1300.,0.,amps)
+    check(line,[1300.])
+    check(total,[1.])
 ```
 
 ```text
@@ -414,16 +425,27 @@ def fermi_view(detuning=-9,coupling=53):
     grid = np.linspace(-180,180,361)
     def block(d):
         return fermi_pair(center+d/2,center-d/2,coupling)
-    E,I = map(np.array,zip(*(block(d) for d in grid)))
+    def branches(d):
+        energy,weight = block(d)
+        if len(energy)==1:
+            return np.repeat(energy,2),np.full(2,np.nan)
+        return energy,weight
+    E,I = map(np.array,zip(*(branches(d) for d in grid)))
     e,w = block(detuning)
     fig,(a,b) = plt.subplots(1,2,figsize=(9.6,3.8),layout="constrained")
     for sign in (1,-1):
         a.plot(grid,center+sign*grid/2,"--",color="0.75")
     for j,col in enumerate([ink,coral]):
         a.plot(grid,E[:,j],color=col,lw=2)
-        a.scatter(detuning,e[j],color=col,s=60)
+        if len(e)==2:
+            a.scatter(detuning,e[j],color=col,s=60)
         b.plot(grid,I[:,j],color=col,lw=2,label=["Lower","Upper"][j])
-        b.scatter(detuning,w[j],color=col,s=60)
+        if len(w)==2:
+            b.scatter(detuning,w[j],color=col,s=60)
+    if coupling==0:
+        b.scatter(0,block(0)[1][0],marker="D",color=teal,s=60,label="Combined")
+        if len(e)==1:
+            a.scatter(0,e[0],marker="D",color=teal,s=60)
     for ax in (a,b):
         ax.axvline(detuning,color="0.55",ls=":")
         ax.set_xlabel("Stretch minus overtone / cm⁻¹")

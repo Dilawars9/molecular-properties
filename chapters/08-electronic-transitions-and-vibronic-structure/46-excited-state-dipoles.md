@@ -25,6 +25,8 @@ Freeze the orbitals instead. With Chapter 44's hole $H$ and particle $P$, the di
 
 We evaluate this expression twice. In the orbital basis the matrix action of a symmetric one-body operator after subtracting its ground scalar is $`Y b_{vv}^\mathsf{T}-b_{oo}^\mathsf{T}Y`$. Contract with a second amplitude for off-diagonal transitions too.
 
+**Domain of the overlap test.** All orbital frames, amplitudes and Cartesian operator blocks in this derivation are finite and real. The determinant products and excited-state contractions below enforce that restriction before using ordinary transposes.
+
 **Run the experiment.** Use a fresh CPU session and Run all. The first cell installs the tested PySCF version on Colab if needed. Each notebook is self-contained. The static figure remains visible on GitHub. Run the control cell in a live kernel to explore it.
 
 ```python
@@ -78,7 +80,6 @@ PySCF 2.15.0 NumPy 2.5.5 SciPy 1.18.1
 ```
 
 ```python
-# Keep standard PySCF DIIS except on a LAPACK internal failure in its small solve.
 class PortableDIIS(scf.diis.CDIIS):
     def extrapolate(self, nd=None):
         try:
@@ -159,6 +160,8 @@ def optical_blocks(mf):
 
 def singlet_lines(energies,P,pairs):
     """Real singlet transition dipoles and isotropic length oscillator strengths."""
+    if any(np.iscomplexobj(a) or not np.isfinite(a).all() for a in (energies,P,pairs)):
+        raise ValueError("This real-orbital implementation requires finite real inputs")
     mu = -np.sqrt(2)*P.T@pairs
     return mu,(2./3)*np.asarray(energies)*np.sum(mu**2,axis=1)
 
@@ -175,12 +178,16 @@ def cis(f):
 
 def cis_densities(O,V,X):
     """Directed singlet transition, hole and particle AO matrices, unit CIS norm."""
+    if any(np.iscomplexobj(a) or not np.isfinite(a).all() for a in (O,V,X)):
+        raise ValueError("This real-orbital implementation requires finite real inputs")
     if X.shape!=(O.shape[1],V.shape[1]) or not np.isclose(np.vdot(X,X),1.,rtol=0,atol=1e-8):
         raise ValueError("Expected a unit occupied-by-virtual CIS amplitude")
     return np.sqrt(2)*O@X@V.T,O@(X@X.T)@O.T,V@(X.T@X)@V.T
 
 def cis_operator(X,Y,oo,vv):
     """Excited-to-excited one-body matrix element minus the ground scalar times overlap."""
+    if any(np.iscomplexobj(a) or not np.isfinite(a).all() for a in (X,Y,oo,vv)):
+        raise ValueError("This real-orbital implementation requires finite real inputs")
     return np.sum(X*(Y@vv.T-oo.T@Y))
 
 debye = 2.54174647
@@ -229,6 +236,8 @@ At identical frames $L=R=0$ and the result becomes the identity. Check one off-f
 ```python
 def cis_overlaps(left,right,S):
     """Exact real closed-shell singlet CIS overlaps across two orbital frames."""
+    if any(np.iscomplexobj(a) or not np.isfinite(a).all() for a in (*left,*right,S)):
+        raise ValueError("This real-orbital implementation requires finite real inputs")
     O,V,X = left
     U,W,Y = right
     M,A,B = O.T@S@U,V.T@S@U,O.T@S@W

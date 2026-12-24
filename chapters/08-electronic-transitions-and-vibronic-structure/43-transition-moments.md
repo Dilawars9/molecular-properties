@@ -190,6 +190,8 @@ def optical_blocks(mf):
 
 def singlet_lines(energies,P,pairs):
     """Real singlet transition dipoles and isotropic length oscillator strengths."""
+    if any(np.iscomplexobj(a) or not np.isfinite(a).all() for a in (energies,P,pairs)):
+        raise ValueError("This real-orbital implementation requires finite real inputs")
     mu = -np.sqrt(2)*P.T@pairs
     return mu,(2./3)*np.asarray(energies)*np.sum(mu**2,axis=1)
 

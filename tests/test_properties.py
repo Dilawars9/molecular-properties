@@ -9,6 +9,7 @@ import numpy as np
 from numpy.testing import assert_allclose
 from pyscf import gto, scf
 
+import molprops
 from molprops import core as mp
 
 root = Path(__file__).resolve().parents[1]
@@ -86,7 +87,15 @@ class Properties(unittest.TestCase):
 
     def test_standalone_definitions(self):
         functions = {k:ast.dump(ast.parse(inspect.getsource(v)).body[0])
-                     for k,v in inspect.getmembers(mp,inspect.isfunction) if v.__module__==mp.__name__}
+                     for k,v in inspect.getmembers(mp,inspect.isfunction)}
+        self.assertEqual(len(functions),113)
+        self.assertEqual(set(functions),set(dict(inspect.getmembers(molprops,inspect.isfunction))))
+        for name in functions:
+            f = getattr(mp,name)
+            self.assertIs(f,getattr(molprops,name))
+            self.assertTrue(f.__module__.startswith("molprops."))
+            self.assertNotEqual(f.__module__,"molprops.core")
+            self.assertIs(f,getattr(inspect.getmodule(f),name))
         used = set()
         for path in sorted((root/"notebooks").glob("*.ipynb")):
             book = nbformat.read(path,as_version=4)

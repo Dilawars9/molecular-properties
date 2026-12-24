@@ -25,6 +25,8 @@ The derivative convention uses $4!$ in an energy fit and $3!$ in a dipole fit. T
 
 The next cell constructs the reference and displaced RHF states and the frequency-domain recursion from Chapter 33. For longitudinal excitation $r$ is the z position matrix. The shifted one-electron Hamiltonian is $h+Fz$. Include $`-F\sum_A Z_A R_{Az}`$ in the energy, using the same origin.
 
+**Pairing fields.** The even fit averages opposite endpoints. A mismatch leaks a term proportional to the permanent dipole times the field mismatch into the average. Division by the fourth power of the step can amplify even a tiny offset. We allow roundoff only, require one zero and reject duplicate nodes. For an asymmetric experiment fit odd and even terms together and examine the conditioning.
+
 **Run the experiment.** Use a fresh CPU session and Run all. The first cell installs the tested PySCF version on Colab if needed. Each notebook is self-contained. The static figure remains visible on GitHub. Run the control cell in a live kernel to explore it.
 
 ```python
@@ -252,10 +254,16 @@ Use six nonzero magnitudes per window and cache repeated SCF evaluations. In add
 ```python
 def energy_derivatives(fields,energies,degree):
     """Fit the even energy change on a symmetric field grid. Return alpha and gamma."""
+    if np.iscomplexobj(fields) or np.iscomplexobj(energies):
+        raise ValueError("Use real static fields and energies")
     x,E = np.asarray(fields,dtype=float),np.asarray(energies,dtype=float)
     if (x.ndim!=1 or x.shape!=E.shape or degree not in (4,6,8,10)
-            or not np.allclose(x,-x[::-1]) or not np.any(x==0) or not np.any(x>0)):
-        raise ValueError("Require a symmetric field grid with zero and an even degree")
+            or not np.isfinite(x).all() or not np.isfinite(E).all()
+            or np.unique(x).size!=x.size or not np.any(x==0) or x.size<degree+1):
+        raise ValueError("Require distinct finite fields, zero and sufficient paired energies")
+    # Odd terms can dominate a fourth derivative. Allow only roundoff in each pair.
+    if not np.allclose(x,-x[::-1],rtol=16*np.finfo(float).eps,atol=0):
+        raise ValueError("Pair opposite fields exactly before fitting the even energy")
     h = np.max(abs(x))
     y = .5*(E+E[::-1])-E[x==0][0]
     powers = np.arange(2,degree+1,2)
@@ -284,6 +292,17 @@ for name,f in models.items():
     for k,h in enumerate(windows):
         print(np.round([h]+[fits[name,d,k][0] for d in (4,6,8)]+[fits[name,6,k][1]],5))
     check(fits[name,6,3][0]/target[name],1.,.003)
+test_grid = np.arange(-2,3)*.01
+def polar_energy(x):
+    return 2-5*x-2*x**2-3*x**4
+check(energy_derivatives(test_grid,polar_energy(test_grid),4),[4,72],1.e-6)
+test_grid[-1] += 1.e-7
+try:
+    energy_derivatives(test_grid,polar_energy(test_grid),4)
+except ValueError as error:
+    print("Asymmetric test grid rejected.",error)
+else:
+    raise AssertionError("Unequal opposite fields passed the symmetry check")
 ```
 
 ```text
@@ -302,6 +321,7 @@ Ethylene h, degree 4, 6, 8 and degree 6 with rounded energies
 [    0.006   -1377.03628 -1378.04919 -1378.09645 -1391.75411]
 [    0.012   -1373.97939 -1378.05416 -1378.05696 -1379.50269]
 [    0.018   -1368.89275 -1378.04833 -1378.05061 -1378.27541]
+Asymmetric test grid rejected. Pair opposite fields exactly before fitting the even energy
 ```
 
 ## 3 · Differentiate the polarizability and change the basis

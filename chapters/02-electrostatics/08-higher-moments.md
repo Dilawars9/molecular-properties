@@ -75,8 +75,8 @@ def density(C, occ):
     C, occ = np.asarray(C), np.asarray(occ)
     if C.ndim != 2 or occ.shape != (C.shape[1],) or np.iscomplexobj(occ):
         raise ValueError("Use one real occupation per orbital column")
-    if not (np.isfinite(occ).all() and np.all((0 <= occ) & (occ <= 2))):
-        raise ValueError("Spatial occupations must be in [0, 2]")
+    if not (np.isfinite(C).all() and np.isfinite(occ).all() and np.all((0 <= occ) & (occ <= 2))):
+        raise ValueError("Use finite coefficients and spatial occupations in [0, 2]")
     return (C * occ) @ C.conj().T
 
 def expectation(D, operator):

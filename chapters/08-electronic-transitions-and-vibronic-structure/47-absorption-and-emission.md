@@ -27,6 +27,8 @@ This last difference is a model vertical Stokes shift. Experimental peak positio
 
 Use a planar and a puckered structure for formaldehyde and two planar structures of parent coumarin. Both pairs were relaxed with RHF and singlet CIS gradients. The [surface archive](https://github.com/Dilawars9/molecular-properties/tree/main/molecules/excited) gives the numerical diagnostics. Coordinates below are **bohr**. Coumarin uses STO-3G to keep repeated calculations practical. Its restricted virtual space severely limits spectroscopy. We use it to test the energy cycle, without assuming a particular experimental fluorescent state.
 
+**State convention.** The supplied wavefunctions use real orbitals and amplitudes. Cross-frame overlaps and transition contractions reject complex or nonfinite data. A calculation with complex spinors requires a consistent bra and ket convention.
+
 **Run the experiment.** Use a fresh CPU session and Run all. The first cell installs the tested PySCF version on Colab if needed. Each notebook is self-contained. The static figure remains visible on GitHub. Run the control cell in a live kernel to explore it.
 
 ```python
@@ -80,7 +82,6 @@ PySCF 2.15.0 NumPy 2.5.5 SciPy 1.18.1
 ```
 
 ```python
-# Keep standard PySCF DIIS except on a LAPACK internal failure in its small solve.
 class PortableDIIS(scf.diis.CDIIS):
     def extrapolate(self, nd=None):
         try:
@@ -145,6 +146,8 @@ def optical_blocks(mf):
 
 def singlet_lines(energies,P,pairs):
     """Real singlet transition dipoles and isotropic length oscillator strengths."""
+    if any(np.iscomplexobj(a) or not np.isfinite(a).all() for a in (energies,P,pairs)):
+        raise ValueError("This real-orbital implementation requires finite real inputs")
     mu = -np.sqrt(2)*P.T@pairs
     return mu,(2./3)*np.asarray(energies)*np.sum(mu**2,axis=1)
 
@@ -161,10 +164,14 @@ def cis(f):
 
 def cis_operator(X,Y,oo,vv):
     """Excited-to-excited one-body matrix element minus the ground scalar times overlap."""
+    if any(np.iscomplexobj(a) or not np.isfinite(a).all() for a in (X,Y,oo,vv)):
+        raise ValueError("This real-orbital implementation requires finite real inputs")
     return np.sum(X*(Y@vv.T-oo.T@Y))
 
 def cis_overlaps(left,right,S):
     """Exact real closed-shell singlet CIS overlaps across two orbital frames."""
+    if any(np.iscomplexobj(a) or not np.isfinite(a).all() for a in (*left,*right,S)):
+        raise ValueError("This real-orbital implementation requires finite real inputs")
     O,V,X = left
     U,W,Y = right
     M,A,B = O.T@S@U,V.T@S@U,O.T@S@W
@@ -299,10 +306,10 @@ for name,(symbols,start,end,basis) in inputs.items():
 ```text
 Formaldehyde 0.25 overlaps [0.9805628 0.        0.        0.0009801]
 Formaldehyde 0.5 overlaps [0.9806869 0.        0.        0.0155818]
+Formaldehyde 0.75 overlaps [0.9808007 0.        0.        0.0135804]
 ```
 
 ```text
-Formaldehyde 0.75 overlaps [0.9808007 0.        0.        0.0135804]
 Formaldehyde 1.0 overlaps [0.9809053 0.        0.        0.0104217]
 ```
 

@@ -50,28 +50,6 @@ np.set_printoptions(precision=7, suppress=True)
 def check(a, b, tol=1e-8):
     assert_allclose(a, b, atol=tol, rtol=0)
 print("PySCF",version("pyscf"),"NumPy",np.__version__,"SciPy",scipy.__version__)
-
-# Keep standard PySCF DIIS except on a LAPACK internal failure in its small solve.
-class PortableDIIS(scf.diis.CDIIS):
-    def extrapolate(self, nd=None):
-        try:
-            return super().extrapolate(nd)
-        except np.linalg.LinAlgError as err:
-            if "internal error" not in str(err).lower():
-                raise
-        n = self.get_num_vec() if nd is None else nd
-        H = self._H[:n+1,:n+1]
-        values,U = scipy.linalg.eigh(H,driver="evd")
-        keep = abs(values)>1e-14
-        if keep.all():
-            coeff = np.linalg.solve(H,np.eye(n+1)[0])
-        else:
-            coeff = U[:,keep]@(U[0,keep].conj()/values[keep])
-        return sum(c*self.get_vec(i) for i,c in enumerate(coeff[1:]))
-
-def portable(mf):
-    mf.DIIS = PortableDIIS
-    return mf
 ```
 
 ```text

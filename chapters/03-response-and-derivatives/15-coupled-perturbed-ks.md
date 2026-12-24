@@ -24,6 +24,8 @@ H=\Delta+4J_{\rm pair}-c(K_A+K_B)+H^{\rm xc}.
 
 PySCF supplies the converged orbitals, Gaussian integrals and Libxc derivatives. We build the density variables, transition products, induced interaction and solver below. Range separation, kinetic-energy density and unrestricted spin require extra terms.
 
+**Before trying another functional.** The solver checks the functional type and range parameter before starting SCF. In a range-separated hybrid the full Coulomb exchange kernel alone misses a distance-dependent part. Compare the short- and long-range calls in [PySCF’s response code](https://pyscf.org/_modules/pyscf/scf/_response_functions.html). A meta-GGA also needs additional density variables. Both cases require a different response operator.
+
 **Run the experiment.** Use a fresh CPU session and Run all. The first cell installs the tested PySCF version on Colab if needed. Each notebook is self-contained. The static figure remains visible on GitHub. Run the control cell in a live kernel to explore it.
 
 **Numerical note.** If the default eigensolver reports an internal error in the small DIIS extrapolation, the setup retries that step with the divide-and-conquer driver. The SCF tolerances and physical Hamiltonian stay fixed.
@@ -118,6 +120,10 @@ def model(name,level,code):
     m = gto.M(atom=atoms[name],basis="6-31g",verbose=0)
     f = portable(dft.RKS(m))
     f.xc = code
+    ni = f._numint
+    omega,_,_ = ni.rsh_and_hybrid_coeff(code,spin=m.spin)
+    if (omega!=0 or ni._xc_type(code) not in ("LDA","GGA") or ni.libxc.is_nlc(code)):
+        raise ValueError("Use LDA, GGA or a global GGA hybrid without nonlocal correlation")
     f.grids.level = level
     f.small_rho_cutoff = 0.
     f.conv_tol,f.conv_tol_grad = 1e-12,1e-8
@@ -126,6 +132,13 @@ def model(name,level,code):
 def hybrid(c):
     return f"{1-c:.6f}*PBE+{c:.6f}*HF,PBE" if c else "PBE,PBE"
 print("functional used at one quarter exchange",hybrid(.25))
+for unsupported in ("CAM-B3LYP","SCAN"):
+    try:
+        model("CO",1,unsupported)
+    except ValueError as error:
+        assert "global GGA hybrid" in str(error)
+    else:
+        raise AssertionError("Unsupported kernel accepted")
 ```
 
 ```text
@@ -360,24 +373,24 @@ CO 0.750000*PBE+0.250000*HF,PBE tol, iterations, residual 1e-09 9 3.284799125985
 dipole derivative minus analytic z column [0.       0.       0.000007]
 CO 0.25 1 αzz, Fock error, nodes (np.float64(12.627963058069847), np.float64(4.806688796987757e-10), 10360)
 CO 0.25 2 αzz, Fock error, nodes (np.float64(12.627875154045746), np.float64(3.1565675073785826e-10), 22416)
-CO 0.5 0 αzz, Fock error, nodes (np.float64(12.585892196056582), np.float64(3.1555756271894886e-10), 2176)
 ```
 
 ```text
+CO 0.5 0 αzz, Fock error, nodes (np.float64(12.585892196056582), np.float64(3.1555756271894886e-10), 2176)
 CO 0.5 1 αzz, Fock error, nodes (np.float64(12.591306234518374), np.float64(4.1633783920413947e-10), 10360)
+```
+
+```text
 CO 0.5 2 αzz, Fock error, nodes (np.float64(12.591233150052386), np.float64(3.7452704999829667e-10), 22416)
 H₂O 0.0 0 αzz, Fock error, nodes (np.float64(4.959199819646222), np.float64(2.5205076741030563e-10), 2328)
-```
-
-```text
 H₂O PBE,PBE tol, iterations, residual 1e-05 5 2.0790610445230516e-06
 H₂O PBE,PBE tol, iterations, residual 1e-09 7 4.268136945326624e-10
 dipole derivative minus analytic z column [ 0.        -0.         0.0000003]
 H₂O 0.0 1 αzz, Fock error, nodes (np.float64(4.947056058570458), np.float64(4.1864561817206436e-10), 10128)
-H₂O 0.0 2 αzz, Fock error, nodes (np.float64(4.947157977771825), np.float64(5.681397071549688e-10), 21952)
 ```
 
 ```text
+H₂O 0.0 2 αzz, Fock error, nodes (np.float64(4.947157977771825), np.float64(5.681397071549688e-10), 21952)
 H₂O 0.25 0 αzz, Fock error, nodes (np.float64(4.725208889987596), np.float64(2.9444205580653193e-10), 2328)
 H₂O 0.750000*PBE+0.250000*HF,PBE tol, iterations, residual 1e-05 6 4.6375001436556227e-07
 H₂O 0.750000*PBE+0.250000*HF,PBE tol, iterations, residual 1e-09 8 7.75146440235756e-10

@@ -21,6 +21,8 @@ S=\omega_g K^2/2,\qquad F_n=F_0\frac{(\sqrt{\omega_g/2}\,K)^n}{\sqrt{n!}},
 
 This is the Poisson limit. Retain the actual excited curvature for a second calculation.
 
+**Check the dimensions first.** A square Duschinsky transformation needs the same number of active modes on both sides. If an optimization loses a mode, inspect the Hessian and the projected rigid space before assigning modes. A smaller set cannot be matched by silently dropping an index.
+
 **Run the experiment.** Use a fresh CPU session and Run all. The first cell installs the tested PySCF version on Colab if needed. Each notebook is self-contained. The static figure remains visible on GitHub. Run the control cell in a live kernel to explore it.
 
 ```python
@@ -45,28 +47,6 @@ np.set_printoptions(precision=7, suppress=True)
 def check(a, b, tol=1e-8):
     assert_allclose(a, b, atol=tol, rtol=0)
 print("PySCF",version("pyscf"),"NumPy",np.__version__,"SciPy",scipy.__version__)
-
-# Keep standard PySCF DIIS except on a LAPACK internal failure in its small solve.
-class PortableDIIS(scf.diis.CDIIS):
-    def extrapolate(self, nd=None):
-        try:
-            return super().extrapolate(nd)
-        except np.linalg.LinAlgError as err:
-            if "internal error" not in str(err).lower():
-                raise
-        n = self.get_num_vec() if nd is None else nd
-        H = self._H[:n+1,:n+1]
-        values,U = scipy.linalg.eigh(H,driver="evd")
-        keep = abs(values)>1e-14
-        if keep.all():
-            coeff = np.linalg.solve(H,np.eye(n+1)[0])
-        else:
-            coeff = U[:,keep]@(U[0,keep].conj()/values[keep])
-        return sum(c*self.get_vec(i) for i,c in enumerate(coeff[1:]))
-
-def portable(mf):
-    mf.DIIS = PortableDIIS
-    return mf
 ```
 
 ```text
@@ -169,15 +149,24 @@ def align_frame(reference, mobile, weights):
     return U@np.diag([1.,1.,np.sign(np.linalg.det(U@Vh))])@Vh
 
 def match_modes(left,right,weights):
-    """Global assignment in a fixed mass metric. Return order, signs and scores."""
+    """Match equal sets of real Cartesian modes. Return order, signs and squared overlaps."""
     from scipy.optimize import linear_sum_assignment
-    w = np.repeat(np.sqrt(weights),3)
+    left,right,m = map(np.asarray,(left,right,weights))
+    if any(np.iscomplexobj(a) or not np.isfinite(a).all() for a in (left,right,m)):
+        raise ValueError("Use finite real masses and modes")
+    if (m.ndim!=1 or np.any(m<=0) or left.ndim!=2 or left.shape!=right.shape
+            or left.shape[0]!=3*m.size or not left.size):
+        raise ValueError("Require equal 3N by k mode sets and N positive masses")
+    w = np.repeat(np.sqrt(m),3)
     def unit(D):
         x = w[:,None]*D
-        return x/np.linalg.norm(x,axis=0)
+        lengths = np.linalg.norm(x,axis=0)
+        if np.any(lengths==0) or not np.isfinite(lengths).all():
+            raise ValueError("Each mode must have a finite nonzero mass norm")
+        return x/lengths
     overlaps = unit(left).T@unit(right)
-    _,order = linear_sum_assignment(-abs(overlaps)**2)
-    phase = np.where(overlaps[np.arange(len(order)),order]<0,-1.,1.)
+    rows,order = linear_sum_assignment(-abs(overlaps)**2)
+    phase = np.where(overlaps[rows,order]<0,-1.,1.)
     return order,phase,abs(overlaps)**2
 
 def duschinsky(Rg,Re,Lg,Le,masses):

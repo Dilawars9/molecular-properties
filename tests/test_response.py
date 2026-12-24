@@ -88,9 +88,14 @@ class Response(unittest.TestCase):
         import scipy
         books = Path(__file__).resolve().parents[1]/"notebooks"
         helpers = []
-        for path in sorted(books.glob("*.ipynb"))[12:]:
-            cell = nbformat.read(path,as_version=4).cells[1]
-            helpers.append(cell.source.split("class PortableDIIS",1)[1])
+        for path in sorted(books.glob("*.ipynb")):
+            cells = nbformat.read(path,as_version=4).cells
+            code = "\n".join(c.source for c in cells if c.cell_type=="code")
+            calls = any(isinstance(n,ast.Call) and isinstance(n.func,ast.Name)
+                        and n.func.id=="portable" for n in ast.walk(ast.parse(code)))
+            self.assertEqual(calls,"class PortableDIIS" in code,path.name)
+            if calls:
+                helpers.append(cells[1].source.split("class PortableDIIS",1)[1])
         self.assertEqual(len(set(helpers)),1)
         namespace = dict(scf=scf,scipy=scipy,np=np)
         exec(compile(ast.parse("class PortableDIIS"+helpers[0]),"<DIIS test>","exec"),namespace)

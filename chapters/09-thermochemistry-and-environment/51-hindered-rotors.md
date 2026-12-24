@@ -12,6 +12,8 @@ The [scan generator](https://github.com/Dilawars9/molecular-properties/blob/main
 
 The measured coordinate is C–C–C–C in butane and C–C–O–H in ethanol. Use a uniform angle grid for the Hamiltonian. Energies here are force-field values in kcal/mol. Subtract a common minimum before converting to kJ/mol. The first geometry in each scan is the trans structure in Å.
 
+**Incomplete scans.** A missing energy would contaminate all Fourier coefficients. Reject nonfinite samples before interpolation and nonfinite levels before Boltzmann weighting. Recompute any missing scan point using the same constrained geometry protocol.
+
 **Run the experiment.** Use a fresh CPU session and Run all. The first cell installs the tested PySCF version on Colab if needed. Each notebook is self-contained. The static figure remains visible on GitHub. Run the control cell in a live kernel to explore it.
 
 ```python
@@ -36,28 +38,6 @@ np.set_printoptions(precision=7, suppress=True)
 def check(a, b, tol=1e-8):
     assert_allclose(a, b, atol=tol, rtol=0)
 print("PySCF",version("pyscf"),"NumPy",np.__version__,"SciPy",scipy.__version__)
-
-# Keep standard PySCF DIIS except on a LAPACK internal failure in its small solve.
-class PortableDIIS(scf.diis.CDIIS):
-    def extrapolate(self, nd=None):
-        try:
-            return super().extrapolate(nd)
-        except np.linalg.LinAlgError as err:
-            if "internal error" not in str(err).lower():
-                raise
-        n = self.get_num_vec() if nd is None else nd
-        H = self._H[:n+1,:n+1]
-        values,U = scipy.linalg.eigh(H,driver="evd")
-        keep = abs(values)>1e-14
-        if keep.all():
-            coeff = np.linalg.solve(H,np.eye(n+1)[0])
-        else:
-            coeff = U[:,keep]@(U[0,keep].conj()/values[keep])
-        return sum(c*self.get_vec(i) for i,c in enumerate(coeff[1:]))
-
-def portable(mf):
-    mf.DIIS = PortableDIIS
-    return mf
 ```
 
 ```text
@@ -232,7 +212,8 @@ def rotor_levels(scan,inertia,points=181):
     from scipy.signal import resample
     from scipy.linalg import eigh
     V = np.asarray(scan,dtype=float)
-    if V.ndim!=1 or points<len(V) or points%2!=1 or inertia<=0:
+    if (V.ndim!=1 or not V.size or not np.isfinite(V).all() or not np.isfinite(inertia)
+            or points<len(V) or points%2!=1 or inertia<=0):
         raise ValueError("Use a positive inertia and an odd grid covering the scan")
     m = np.rint(np.fft.fftfreq(points)*points)
     factor = c.hbar**2*c.N_A/(2*inertia*c.atomic_mass*1.e-20*1000)
@@ -247,8 +228,8 @@ def thermal_levels(levels,T):
     from scipy.constants import R
     from scipy.special import logsumexp
     e = np.asarray(levels)
-    if T<=0 or e.ndim!=1 or e.size==0:
-        raise ValueError("Use positive kelvin and a list of levels")
+    if T<=0 or not np.isfinite(T) or e.ndim!=1 or not e.size or not np.isfinite(e).all():
+        raise ValueError("Use positive finite kelvin and finite levels")
     rt = .001*R*T
     logq = logsumexp(-e/rt)
     prob = np.exp(-e/rt-logq)

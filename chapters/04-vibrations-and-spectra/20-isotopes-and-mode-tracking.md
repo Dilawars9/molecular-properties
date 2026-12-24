@@ -17,6 +17,8 @@ Under the Born–Oppenheimer approximation the electronic Hamiltonian sees the s
 
 A mode with little hydrogen motion barely feels a hydrogen mass change. For $`M(t)=tM_0`$ the equation integrates exactly to $`\tilde\nu(t)=\tilde\nu(1)/\sqrt t`$. Deuteration of both hydrogens leaves oxygen unchanged, so this simple ratio is only a guide. Test the differential identity on the positive-x hydrogen with a small fictitious mass change before making the full substitution.
 
+**Missing modes.** This assignment assumes two complete mode sets of equal size. Removing a different number of modes on each side changes the row identities returned by the assignment solver. Inspect omitted and imaginary modes first. A partial match requires storing both row and column indices and identifying the unmatched modes.
+
 **Run the experiment.** Use a fresh CPU session and Run all. The first cell installs the tested PySCF version on Colab if needed. Each notebook is self-contained. The static figure remains visible on GitHub. Run the control cell in a live kernel to explore it.
 
 ```python
@@ -233,15 +235,24 @@ def align_frame(reference, mobile, weights):
     return U@np.diag([1.,1.,np.sign(np.linalg.det(U@Vh))])@Vh
 
 def match_modes(left,right,weights):
-    """Global assignment in a fixed mass metric. Return order, signs and scores."""
+    """Match equal sets of real Cartesian modes. Return order, signs and squared overlaps."""
     from scipy.optimize import linear_sum_assignment
-    w = np.repeat(np.sqrt(weights),3)
+    left,right,m = map(np.asarray,(left,right,weights))
+    if any(np.iscomplexobj(a) or not np.isfinite(a).all() for a in (left,right,m)):
+        raise ValueError("Use finite real masses and modes")
+    if (m.ndim!=1 or np.any(m<=0) or left.ndim!=2 or left.shape!=right.shape
+            or left.shape[0]!=3*m.size or not left.size):
+        raise ValueError("Require equal 3N by k mode sets and N positive masses")
+    w = np.repeat(np.sqrt(m),3)
     def unit(D):
         x = w[:,None]*D
-        return x/np.linalg.norm(x,axis=0)
+        lengths = np.linalg.norm(x,axis=0)
+        if np.any(lengths==0) or not np.isfinite(lengths).all():
+            raise ValueError("Each mode must have a finite nonzero mass norm")
+        return x/lengths
     overlaps = unit(left).T@unit(right)
-    _,order = linear_sum_assignment(-abs(overlaps)**2)
-    phase = np.where(overlaps[np.arange(len(order)),order]<0,-1.,1.)
+    rows,order = linear_sum_assignment(-abs(overlaps)**2)
+    phase = np.where(overlaps[rows,order]<0,-1.,1.)
     return order,phase,abs(overlaps)**2
 
 _,nu_hdo,d_hdo = cases[True,False]

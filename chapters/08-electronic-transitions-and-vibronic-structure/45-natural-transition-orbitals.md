@@ -12,6 +12,8 @@ A spin-adapted CIS state has a rectangular coefficient matrix $X$ with one row p
 
 Use the same RHF/6-31G model for both systems. Pyridine is planar here. Its coordinates in Å come from an ETKDGv3 start and MMFF94 optimization followed by projection onto the best-fit plane. The second molecule illustrates many competing orbital pairs even at this modest basis size. Diagonalize the entire CIS matrix to avoid selecting states by an iterative solver's starting guesses.
 
+**Scope.** Use real orbitals and real CIS coefficients throughout this implementation. Phase choices for a complex SVD require explicit conjugation conventions in both the reconstruction and the density products. A complex input is rejected here.
+
 **Run the experiment.** Use a fresh CPU session and Run all. The first cell installs the tested PySCF version on Colab if needed. Each notebook is self-contained. The static figure remains visible on GitHub. Run the control cell in a live kernel to explore it.
 
 ```python
@@ -65,7 +67,6 @@ PySCF 2.15.0 NumPy 2.5.5 SciPy 1.18.1
 ```
 
 ```python
-# Keep standard PySCF DIIS except on a LAPACK internal failure in its small solve.
 class PortableDIIS(scf.diis.CDIIS):
     def extrapolate(self, nd=None):
         try:
@@ -149,6 +150,8 @@ def optical_blocks(mf):
 
 def singlet_lines(energies,P,pairs):
     """Real singlet transition dipoles and isotropic length oscillator strengths."""
+    if any(np.iscomplexobj(a) or not np.isfinite(a).all() for a in (energies,P,pairs)):
+        raise ValueError("This real-orbital implementation requires finite real inputs")
     mu = -np.sqrt(2)*P.T@pairs
     return mu,(2./3)*np.asarray(energies)*np.sum(mu**2,axis=1)
 
@@ -213,6 +216,8 @@ A direct SVD on the AO coefficients would optimize an arbitrary Euclidean coeffi
 ```python
 def transition_pairs(O,V,X):
     """Thin SVD. Return normalized hole and particle orbitals and squared weights."""
+    if any(np.iscomplexobj(a) or not np.isfinite(a).all() for a in (O,V,X)):
+        raise ValueError("This real-orbital implementation requires finite real inputs")
     if not np.isclose(np.vdot(X,X),1.,rtol=0,atol=1e-8):
         raise ValueError("Use a unit CIS amplitude for pair weights")
     U,s,VT = np.linalg.svd(X,full_matrices=False)
@@ -220,6 +225,8 @@ def transition_pairs(O,V,X):
 
 def cis_densities(O,V,X):
     """Directed singlet transition, hole and particle AO matrices, unit CIS norm."""
+    if any(np.iscomplexobj(a) or not np.isfinite(a).all() for a in (O,V,X)):
+        raise ValueError("This real-orbital implementation requires finite real inputs")
     if X.shape!=(O.shape[1],V.shape[1]) or not np.isclose(np.vdot(X,X),1.,rtol=0,atol=1e-8):
         raise ValueError("Expected a unit occupied-by-virtual CIS amplitude")
     return np.sqrt(2)*O@X@V.T,O@(X@X.T)@O.T,V@(X.T@X)@V.T
